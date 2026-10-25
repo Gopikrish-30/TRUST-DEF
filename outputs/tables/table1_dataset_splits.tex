@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\caption{Dataset Partition Summary for Full-Scale Evaluation (NF-ToN-IoT-v2 and NF-UNSW-NB15-v2)}
+\label{tab:dataset_splits}
+\begin{tabular}{llrr}
+\hline
+\textbf{Dataset} & \textbf{Partition Role} & \textbf{Flow Count} & \textbf{Percentage} \\ \hline
+NF-ToN-IoT-v2 & Train (Feature Fitting \& Learning) & 9,234,364 & 54.51\% \\
+NF-ToN-IoT-v2 & Calibration (Post-Hoc Scaling) & 2,066,011 & 12.20\% \\
+NF-ToN-IoT-v2 & Validation (Hyperparameter Tuning) & 1,043,702 & 6.16\% \\
+NF-ToN-IoT-v2 & Test (Primary Evaluation) & 3,199,345 & 18.89\% \\
+NF-ToN-IoT-v2 & Unknown Holdout (\textit{dos} + \textit{injection}) & 1,397,074 & 8.25\% \\
+\textbf{Total Primary} & \textbf{Full Standardized Benchmark} & \textbf{16,940,496} & \textbf{100.00\%} \\ \hline
+NF-UNSW-NB15-v2 & Cross-Dataset Transfer Target & 2,390,275 & Transfer Target \\ \hline
+\end{tabular}
+\end{table}

@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\caption{Line-Rate Computational Latency, Throughput, and Trust Evaluation Overhead}
+\label{tab:efficiency_latency}
+\begin{tabular}{llrrrr}
+\hline
+\textbf{Model Family} & \textbf{Task} & \textbf{Inference Latency} & \textbf{Throughput} & \textbf{Trust Overhead} & \textbf{Peak Memory} \\ \hline
+Logreg & Binary & 0.027 $\mu$s & 37.52M rec/s & 0.014 $\mu$s & 15.2 MB \\
+Logreg & Multiclass & 0.068 $\mu$s & 14.81M rec/s & 0.073 $\mu$s & 18.0 MB \\
+Random Forest & Binary & 1.085 $\mu$s & 0.92M rec/s & -0.027 $\mu$s & 10.2 MB \\
+Random Forest & Multiclass & 1.862 $\mu$s & 0.54M rec/s & -0.235 $\mu$s & 33.8 MB \\
+Lightgbm & Binary & 3.789 $\mu$s & 0.26M rec/s & 0.161 $\mu$s & 1.6 MB \\
+Lightgbm & Multiclass & 24.790 $\mu$s & 0.04M rec/s & -0.113 $\mu$s & 3.2 MB \\
+\hline
+\end{tabular}
+\end{table}

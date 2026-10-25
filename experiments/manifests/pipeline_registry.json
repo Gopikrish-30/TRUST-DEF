@@ -1,0 +1,92 @@
+{
+  "project": "TRUST-DEF",
+  "pipeline_stages": [
+    {
+      "phase": 1,
+      "name": "Literature & Novelty Audit",
+      "target": "Literature gap analysis and taxonomy",
+      "status": "COMPLETED",
+      "artifact": "paper/manuscript/main.tex (Section II)"
+    },
+    {
+      "phase": 2,
+      "name": "Dataset Integrity Audit",
+      "script": "src/trust_def/data_audit.py",
+      "target": "16,940,496 rows of NF-ToN-IoT-v2",
+      "status": "COMPLETED",
+      "artifact": "data/manifests/audit_NF-ToN-IoT-v2.json"
+    },
+    {
+      "phase": 3,
+      "name": "Grouped Leakage-Free Splitting & Preprocessing",
+      "script": "src/trust_def/splitting.py, src/trust_def/preprocessing.py",
+      "target": "5-way host-pair partition + 1.40M zero-day holdout",
+      "status": "COMPLETED",
+      "artifact": "data/manifests/splits_NF-ToN-IoT-v2.npz, data/processed/preprocessor_NF-ToN-IoT-v2.joblib"
+    },
+    {
+      "phase": 4,
+      "name": "Baseline Model Training & Discrimination",
+      "script": "src/trust_def/train_baselines.py, src/trust_def/evaluation.py",
+      "target": "6 models across 9.23M train flows & 3.20M test flows",
+      "status": "COMPLETED",
+      "artifact": "outputs/metrics/detection_NF-ToN-IoT-v2_test.json"
+    },
+    {
+      "phase": 5,
+      "name": "Post-Hoc Probability Calibration & Uncertainty",
+      "script": "src/trust_def/calibration.py, src/trust_def/uncertainty.py",
+      "target": "Temperature scaling & entropy error detection",
+      "status": "COMPLETED",
+      "artifact": "outputs/metrics/calibration_NF-ToN-IoT-v2.json, outputs/metrics/uncertainty_NF-ToN-IoT-v2_test.json"
+    },
+    {
+      "phase": 6,
+      "name": "Covariate Drift & Unknown Attack Isolation",
+      "script": "src/trust_def/drift.py, src/trust_def/unknown_attack.py",
+      "target": "1.40M held-out attack flows (dos + injection)",
+      "status": "COMPLETED",
+      "artifact": "outputs/metrics/unknown_attack_NF-ToN-IoT-v2.json, outputs/metrics/drift_NF-ToN-IoT-v2.json"
+    },
+    {
+      "phase": 7,
+      "name": "Selective Prediction & Risk-Coverage Policy",
+      "script": "src/trust_def/decision_policy.py",
+      "target": "Risk-coverage curves & abstention thresholds",
+      "status": "COMPLETED",
+      "artifact": "outputs/metrics/risk_coverage_NF-ToN-IoT-v2.json"
+    },
+    {
+      "phase": 8,
+      "name": "Controlled Perturbation Robustness Probes",
+      "script": "src/trust_def/robustness.py",
+      "target": "Feature noise & volume inflation sensitivity",
+      "status": "COMPLETED",
+      "artifact": "outputs/metrics/robustness_NF-ToN-IoT-v2_random_forest_binary.json"
+    },
+    {
+      "phase": 9,
+      "name": "Cross-Dataset Zero-Shot Transfer",
+      "script": "src/trust_def/cross_dataset.py",
+      "target": "2,390,275 flows of NF-UNSW-NB15-v2",
+      "status": "COMPLETED",
+      "artifact": "outputs/metrics/cross_dataset_NF-ToN-IoT-v2_to_NF-UNSW-NB15-v2_random_forest_binary.json, outputs/metrics/cross_dataset_NF-ToN-IoT-v2_to_NF-UNSW-NB15-v2_lightgbm_binary.json"
+    },
+    {
+      "phase": 10,
+      "name": "Full Multi-Component Ablation & Efficiency",
+      "script": "src/trust_def/ablation.py, src/trust_def/efficiency.py",
+      "target": "Leave-one-out ablation table & line-rate throughput",
+      "status": "COMPLETED",
+      "artifact": "outputs/metrics/ablation_NF-ToN-IoT-v2.json, outputs/metrics/efficiency_NF-ToN-IoT-v2.json"
+    },
+    {
+      "phase": 11,
+      "name": "Publication Artifacts & Camera-Ready Manuscript",
+      "script": "scripts/generate_publication_artifacts.py",
+      "target": "6 publication figures, 6 LaTeX tables, main.tex, references.bib",
+      "status": "COMPLETED",
+      "artifact": "outputs/figures/, outputs/tables/, paper/manuscript/main.tex, paper/manuscript/MANUSCRIPT.md"
+    }
+  ]
+}

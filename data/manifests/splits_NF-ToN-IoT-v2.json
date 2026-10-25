@@ -1,0 +1,75 @@
+{
+  "dataset": "NF-ToN-IoT-v2",
+  "strategy": "grouped",
+  "seed": 42,
+  "fractions": {
+    "train": 0.6,
+    "calibration": 0.15,
+    "validation": 0.1,
+    "test": 0.15
+  },
+  "held_out_classes": [
+    "dos",
+    "injection"
+  ],
+  "n_rows_considered": 16940496,
+  "partition_stats": {
+    "train": {
+      "n": 9234364,
+      "class_counts": {
+        "Benign": 3668304,
+        "scanning": 2404588,
+        "xss": 1424580,
+        "ddos": 1157366,
+        "password": 551817,
+        "backdoor": 16797,
+        "mitm": 7496,
+        "ransomware": 3416
+      }
+    },
+    "calibration": {
+      "n": 2066011,
+      "class_counts": {
+        "Benign": 1287073,
+        "scanning": 539799,
+        "xss": 150658,
+        "password": 57673,
+        "ddos": 30726,
+        "mitm": 76,
+        "backdoor": 6
+      }
+    },
+    "validation": {
+      "n": 1043702,
+      "class_counts": {
+        "Benign": 553813,
+        "scanning": 190118,
+        "xss": 145819,
+        "ddos": 118122,
+        "password": 35785,
+        "mitm": 45
+      }
+    },
+    "test": {
+      "n": 3199345,
+      "class_counts": {
+        "xss": 733963,
+        "ddos": 720020,
+        "scanning": 646914,
+        "Benign": 590279,
+        "password": 508048,
+        "mitm": 106,
+        "ransomware": 9,
+        "backdoor": 6
+      }
+    },
+    "unknown_holdout": {
+      "n": 1397074,
+      "class_counts": {
+        "dos": 712609,
+        "injection": 684465
+      }
+    }
+  },
+  "index_file": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\manifests\\splits_NF-ToN-IoT-v2.npz"
+}

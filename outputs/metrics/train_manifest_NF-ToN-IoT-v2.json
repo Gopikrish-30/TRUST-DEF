@@ -1,0 +1,119 @@
+{
+  "dataset": "NF-ToN-IoT-v2",
+  "runs": [
+    {
+      "model": "logreg",
+      "task": "binary",
+      "seed": 42,
+      "classes": [
+        "0",
+        "1"
+      ],
+      "partitions": {
+        "calibration": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_logreg_binary_seed42_calibration.npz",
+        "validation": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_logreg_binary_seed42_validation.npz",
+        "test": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_logreg_binary_seed42_test.npz",
+        "unknown_holdout": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_logreg_binary_seed42_unknown_holdout.npz"
+      },
+      "model_path": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_logreg_binary_seed42.joblib"
+    },
+    {
+      "model": "random_forest",
+      "task": "binary",
+      "seed": 42,
+      "classes": [
+        "0",
+        "1"
+      ],
+      "partitions": {
+        "calibration": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_random_forest_binary_seed42_calibration.npz",
+        "validation": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_random_forest_binary_seed42_validation.npz",
+        "test": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_random_forest_binary_seed42_test.npz",
+        "unknown_holdout": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_random_forest_binary_seed42_unknown_holdout.npz"
+      },
+      "model_path": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_random_forest_binary_seed42.joblib"
+    },
+    {
+      "model": "lightgbm",
+      "task": "binary",
+      "seed": 42,
+      "classes": [
+        "0",
+        "1"
+      ],
+      "partitions": {
+        "calibration": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_lightgbm_binary_seed42_calibration.npz",
+        "validation": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_lightgbm_binary_seed42_validation.npz",
+        "test": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_lightgbm_binary_seed42_test.npz",
+        "unknown_holdout": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_lightgbm_binary_seed42_unknown_holdout.npz"
+      },
+      "model_path": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_lightgbm_binary_seed42.joblib"
+    },
+    {
+      "model": "logreg",
+      "task": "multiclass",
+      "seed": 42,
+      "classes": [
+        "Benign",
+        "backdoor",
+        "ddos",
+        "mitm",
+        "password",
+        "ransomware",
+        "scanning",
+        "xss"
+      ],
+      "partitions": {
+        "calibration": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_logreg_multiclass_seed42_calibration.npz",
+        "validation": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_logreg_multiclass_seed42_validation.npz",
+        "test": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_logreg_multiclass_seed42_test.npz",
+        "unknown_holdout": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_logreg_multiclass_seed42_unknown_holdout.npz"
+      },
+      "model_path": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_logreg_multiclass_seed42.joblib"
+    },
+    {
+      "model": "random_forest",
+      "task": "multiclass",
+      "seed": 42,
+      "classes": [
+        "Benign",
+        "backdoor",
+        "ddos",
+        "mitm",
+        "password",
+        "ransomware",
+        "scanning",
+        "xss"
+      ],
+      "partitions": {
+        "calibration": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_random_forest_multiclass_seed42_calibration.npz",
+        "validation": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_random_forest_multiclass_seed42_validation.npz",
+        "test": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_random_forest_multiclass_seed42_test.npz",
+        "unknown_holdout": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_random_forest_multiclass_seed42_unknown_holdout.npz"
+      },
+      "model_path": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_random_forest_multiclass_seed42.joblib"
+    },
+    {
+      "model": "lightgbm",
+      "task": "multiclass",
+      "seed": 42,
+      "classes": [
+        "Benign",
+        "backdoor",
+        "ddos",
+        "mitm",
+        "password",
+        "ransomware",
+        "scanning",
+        "xss"
+      ],
+      "partitions": {
+        "calibration": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_lightgbm_multiclass_seed42_calibration.npz",
+        "validation": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_lightgbm_multiclass_seed42_validation.npz",
+        "test": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_lightgbm_multiclass_seed42_test.npz",
+        "unknown_holdout": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_lightgbm_multiclass_seed42_unknown_holdout.npz"
+      },
+      "model_path": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_lightgbm_multiclass_seed42.joblib"
+    }
+  ]
+}

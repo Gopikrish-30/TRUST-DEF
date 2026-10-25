@@ -1,0 +1,148 @@
+{
+  "dataset": "NF-ToN-IoT-v2",
+  "held_out_classes": [
+    "dos",
+    "injection"
+  ],
+  "note": "Detection as unknown/suspicious, not attack-family naming.",
+  "models": [
+    {
+      "model": "logreg",
+      "task": "binary",
+      "seed": 42,
+      "scores": {
+        "entropy": {
+          "auroc": 0.34696254826093736,
+          "auprc": 0.2250201207423979,
+          "threshold_at_val_fpr": 0.6898290514945984,
+          "target_fpr": 0.05,
+          "unknown_recall": 0.00957143286611876,
+          "known_false_positive_rate": 0.138089515197642
+        },
+        "one_minus_msp": {
+          "auroc": 0.34696259042967004,
+          "auprc": 0.2250189960038333,
+          "threshold_at_val_fpr": 0.4592907428741455,
+          "target_fpr": 0.05,
+          "unknown_recall": 0.00957143286611876,
+          "known_false_positive_rate": 0.138089515197642
+        }
+      }
+    },
+    {
+      "model": "random_forest",
+      "task": "binary",
+      "seed": 42,
+      "scores": {
+        "entropy": {
+          "auroc": 0.8193965047984699,
+          "auprc": 0.6394046657636198,
+          "threshold_at_val_fpr": 0.5005396604537964,
+          "target_fpr": 0.05,
+          "unknown_recall": 0.13659405299934005,
+          "known_false_positive_rate": 0.008188551094052064
+        },
+        "one_minus_msp": {
+          "auroc": 0.8193964675968253,
+          "auprc": 0.6394058147928827,
+          "threshold_at_val_fpr": 0.20009899139404297,
+          "target_fpr": 0.05,
+          "unknown_recall": 0.13659405299934005,
+          "known_false_positive_rate": 0.008188551094052064
+        }
+      }
+    },
+    {
+      "model": "lightgbm",
+      "task": "binary",
+      "seed": 42,
+      "scores": {
+        "entropy": {
+          "auroc": 0.7902974281320206,
+          "auprc": 0.598783174170347,
+          "threshold_at_val_fpr": 0.31367433071136475,
+          "target_fpr": 0.05,
+          "unknown_recall": 0.1212233568157449,
+          "known_false_positive_rate": 0.02029102831985922
+        },
+        "one_minus_msp": {
+          "auroc": 0.7902955172514242,
+          "auprc": 0.5987819948628671,
+          "threshold_at_val_fpr": 0.09487515687942505,
+          "target_fpr": 0.05,
+          "unknown_recall": 0.1212233568157449,
+          "known_false_positive_rate": 0.02029102831985922
+        }
+      }
+    },
+    {
+      "model": "logreg",
+      "task": "multiclass",
+      "seed": 42,
+      "scores": {
+        "entropy": {
+          "auroc": 0.5330716264263895,
+          "auprc": 0.3197901018636316,
+          "threshold_at_val_fpr": 1.0720747709274292,
+          "target_fpr": 0.05,
+          "unknown_recall": 0.02459211179937498,
+          "known_false_positive_rate": 0.048703406478513574
+        },
+        "one_minus_msp": {
+          "auroc": 0.4751952731284192,
+          "auprc": 0.2774610213922888,
+          "threshold_at_val_fpr": 0.5116513967514038,
+          "target_fpr": 0.05,
+          "unknown_recall": 0.017848016640492917,
+          "known_false_positive_rate": 0.046097873158412114
+        }
+      }
+    },
+    {
+      "model": "random_forest",
+      "task": "multiclass",
+      "seed": 42,
+      "scores": {
+        "entropy": {
+          "auroc": 0.920763700834389,
+          "auprc": 0.8156379767752734,
+          "threshold_at_val_fpr": 1.255549430847168,
+          "target_fpr": 0.05,
+          "unknown_recall": 0.18113714806803363,
+          "known_false_positive_rate": 0.002854646810519028
+        },
+        "one_minus_msp": {
+          "auroc": 0.9260668443144043,
+          "auprc": 0.8297677076587145,
+          "threshold_at_val_fpr": 0.45640432834625244,
+          "target_fpr": 0.05,
+          "unknown_recall": 0.28517744944075973,
+          "known_false_positive_rate": 0.008069464218457216
+        }
+      }
+    },
+    {
+      "model": "lightgbm",
+      "task": "multiclass",
+      "seed": 42,
+      "scores": {
+        "entropy": {
+          "auroc": 0.5158653682949087,
+          "auprc": 0.31827842932824574,
+          "threshold_at_val_fpr": 1.9341714341258864e-10,
+          "target_fpr": 0.05,
+          "unknown_recall": 0.05243172516273297,
+          "known_false_positive_rate": 0.02102149033630321
+        },
+        "one_minus_msp": {
+          "auroc": 0.5164654692946153,
+          "auprc": 0.3189050136984364,
+          "threshold_at_val_fpr": 0.0,
+          "target_fpr": 0.05,
+          "unknown_recall": 0.052320778999537604,
+          "known_false_positive_rate": 0.019654335496797
+        }
+      }
+    }
+  ]
+}

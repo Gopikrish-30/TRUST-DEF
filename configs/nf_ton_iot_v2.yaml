@@ -1,0 +1,195 @@
+# =============================================================================
+# TRUST-DEF experiment configuration: NF-ToN-IoT-v2
+# NetFlow v2 standardized 43-feature schema (Sarhan, Layeghy & Portmann, 2022).
+# Single source of truth for schema, feature policy, splits, seeds, and paths.
+# =============================================================================
+
+dataset:
+  name: NF-ToN-IoT-v2
+  # Path to the raw CSV (UQ BagIt release). Verified authentic: Sarhan et al.
+  # Provenance (BagIt metadata + feature dictionary): data/raw/NF-ToN-IoT-v2_provenance/
+  raw_csv: data/raw/NF-ToN-IoT-v2.csv
+  expected_rows: 16940496          # from official dataset page (for audit check)
+  # Two label columns shipped with the dataset:
+  binary_label_col: Label          # 0 = benign, 1 = attack
+  multiclass_label_col: Attack     # attack family (actual casing below) or 'Benign'
+  benign_class_name: Benign
+  classes:                         # official taxonomy + counts (ACTUAL dataset casing)
+    Benign: 6099469
+    backdoor: 16809
+    dos: 712609
+    ddos: 2026234
+    injection: 684465
+    mitm: 7723
+    password: 1153323
+    ransomware: 3425
+    scanning: 3781419
+    xss: 2455020
+
+schema:
+  # The full 43 NetFlow v2 features (nProbe v9 extraction). Source: Sarhan et al. 2022, Table 1.
+  all_features:
+    - IPV4_SRC_ADDR
+    - IPV4_DST_ADDR
+    - L4_SRC_PORT
+    - L4_DST_PORT
+    - PROTOCOL
+    - L7_PROTO
+    - IN_BYTES
+    - OUT_BYTES
+    - IN_PKTS
+    - OUT_PKTS
+    - FLOW_DURATION_MILLISECONDS
+    - TCP_FLAGS
+    - CLIENT_TCP_FLAGS
+    - SERVER_TCP_FLAGS
+    - DURATION_IN
+    - DURATION_OUT
+    - MIN_TTL
+    - MAX_TTL
+    - LONGEST_FLOW_PKT
+    - SHORTEST_FLOW_PKT
+    - MIN_IP_PKT_LEN
+    - MAX_IP_PKT_LEN
+    - SRC_TO_DST_SECOND_BYTES
+    - DST_TO_SRC_SECOND_BYTES
+    - RETRANSMITTED_IN_BYTES
+    - RETRANSMITTED_IN_PKTS
+    - RETRANSMITTED_OUT_BYTES
+    - RETRANSMITTED_OUT_PKTS
+    - SRC_TO_DST_AVG_THROUGHPUT
+    - DST_TO_SRC_AVG_THROUGHPUT
+    - NUM_PKTS_UP_TO_128_BYTES
+    - NUM_PKTS_128_TO_256_BYTES
+    - NUM_PKTS_256_TO_512_BYTES
+    - NUM_PKTS_512_TO_1024_BYTES
+    - NUM_PKTS_1024_TO_1514_BYTES
+    - TCP_WIN_MAX_IN
+    - TCP_WIN_MAX_OUT
+    - ICMP_TYPE
+    - ICMP_IPV4_TYPE
+    - DNS_QUERY_ID
+    - DNS_QUERY_TYPE
+    - DNS_TTL_ANSWER
+    - FTP_COMMAND_RET_CODE
+
+  # LEAKAGE POLICY (research-plan Section 5.4 + Sarhan et al. preprocessing note).
+  # Identifiers trivially encode attacker/victim node identity -> dropped.
+  identifier_features:
+    - IPV4_SRC_ADDR
+    - IPV4_DST_ADDR
+    - L4_SRC_PORT
+    - L4_DST_PORT
+  # TTL features are reported as *extremely* correlated with the label in this
+  # dataset family (Sarhan et al. 2022, Section 4). Dropping them prevents the
+  # classifier from shortcutting on a near-label feature.
+  leakage_features:
+    - MIN_TTL
+    - MAX_TTL
+  # Grouping key used for leakage-aware (grouped) splitting so flows sharing a
+  # host pair cannot straddle train/test. Built from identifier columns at
+  # audit/split time; not used as a model feature.
+  group_key_features:
+    - IPV4_SRC_ADDR
+    - IPV4_DST_ADDR
+
+  # Features actually fed to models = all_features - identifiers - leakage.
+  # Computed in code (config_loader.model_features) to stay consistent.
+
+preprocessing:
+  # Load as float32 to halve memory on a 16 GB machine.
+  float_dtype: float32
+  scaler: standard            # one of: standard | minmax | none
+  # NUM_PKTS_* / RETRANSMITTED_* are heavy-tailed counts; log1p stabilises them.
+  log1p_features:
+    - IN_BYTES
+    - OUT_BYTES
+    - IN_PKTS
+    - OUT_PKTS
+    - FLOW_DURATION_MILLISECONDS
+    - SRC_TO_DST_SECOND_BYTES
+    - DST_TO_SRC_SECOND_BYTES
+    - SRC_TO_DST_AVG_THROUGHPUT
+    - DST_TO_SRC_AVG_THROUGHPUT
+    - LONGEST_FLOW_PKT
+    - SHORTEST_FLOW_PKT
+  # Low-cardinality categorical-like numerics kept as-is (tree models handle them;
+  # linear model relies on scaler). No one-hot by default to control dimensionality.
+
+split:
+  strategy: grouped           # one of: random | grouped | temporal
+  # Fractions must sum to 1.0. Calibration + validation are kept strictly
+  # separate from test (research-plan: never tune on test labels).
+  fractions:
+    train: 0.60
+    calibration: 0.15
+    validation: 0.10
+    test: 0.15
+  stratify_by: multiclass     # stratify on attack family where split allows
+  # Development subsample: cap rows for fast iteration. Set to null for full run.
+  dev_subsample_rows: null
+  dev_subsample_stratified: true
+
+unknown_attack:
+  # Classes held out ENTIRELY from train/calibration/validation; used only in the
+  # unknown-attack evaluation. Chosen to be non-trivial in size (plan Section 5.3).
+  # DoS + Injection are both well-represented, so the held-out evaluation is meaningful.
+  held_out_classes:
+    - dos
+    - injection
+
+seeds:
+  # Multiple seeds for repeated runs (plan Section 13).
+  values: [42]
+  primary: 42
+
+models:
+  logreg:
+    enabled: true
+    max_iter: 2000
+    C: 1.0
+    class_weight: balanced
+    n_jobs: 1
+  random_forest:
+    enabled: true
+    n_estimators: 100
+    max_depth: 18
+    max_samples: 0.1
+    n_jobs: 2
+    class_weight: balanced_subsample
+  lightgbm:
+    enabled: true
+    n_estimators: 500
+    learning_rate: 0.05
+    num_leaves: 64
+    n_jobs: -1
+    class_weight: balanced
+
+tasks:
+  binary: true
+  multiclass: true
+
+paths:
+  interim_dir: data/interim
+  processed_dir: data/processed
+  manifests_dir: data/manifests
+  outputs_dir: outputs
+  predictions_dir: outputs/predictions
+  metrics_dir: outputs/metrics
+  figures_dir: outputs/figures
+  tables_dir: outputs/tables
+  logs_dir: experiments/logs
+
+calibration:
+  method: temperature         # temperature | isotonic | none
+  ece_bins: 15
+
+trust:
+  # Two-stage policy is the preferred default (plan Section 6.5); the weighted
+  # score is compared against it as an ablation.
+  policy: two_stage           # two_stage | weighted_score
+  weighted_score:
+    w_confidence: 0.4
+    w_uncertainty: 0.3
+    w_drift: 0.15
+    w_ood: 0.15

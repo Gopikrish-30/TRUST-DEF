@@ -1,0 +1,132 @@
+{
+  "dataset": "NF-ToN-IoT-v2",
+  "partition": "test",
+  "models": [
+    {
+      "n": 3199345,
+      "error_rate": 0.23124920882243083,
+      "error_detection": {
+        "entropy": {
+          "auroc": 0.8786070757403774,
+          "auprc": 0.8114183175468623
+        },
+        "neg_msp": {
+          "auroc": 0.8786058102564268,
+          "auprc": 0.811418682025784
+        },
+        "neg_margin": {
+          "auroc": 0.8786058061408013,
+          "auprc": 0.8114186906453957
+        }
+      },
+      "model": "logreg",
+      "task": "binary",
+      "seed": 42
+    },
+    {
+      "n": 3199345,
+      "error_rate": 0.0036670005891830983,
+      "error_detection": {
+        "entropy": {
+          "auroc": 0.9948114486818822,
+          "auprc": 0.42280588750161335
+        },
+        "neg_msp": {
+          "auroc": 0.994811450861197,
+          "auprc": 0.42286180435656406
+        },
+        "neg_margin": {
+          "auroc": 0.994811450847827,
+          "auprc": 0.4228618103361677
+        }
+      },
+      "model": "random_forest",
+      "task": "binary",
+      "seed": 42
+    },
+    {
+      "n": 3199345,
+      "error_rate": 0.0033003630430603766,
+      "error_detection": {
+        "entropy": {
+          "auroc": 0.9768142708729299,
+          "auprc": 0.2805005949617039
+        },
+        "neg_msp": {
+          "auroc": 0.9768143318760819,
+          "auprc": 0.2804844210365252
+        },
+        "neg_margin": {
+          "auroc": 0.9768143318612321,
+          "auprc": 0.28048439829110405
+        }
+      },
+      "model": "lightgbm",
+      "task": "binary",
+      "seed": 42
+    },
+    {
+      "n": 3199345,
+      "error_rate": 0.1961592138390827,
+      "error_detection": {
+        "entropy": {
+          "auroc": 0.7811339170396026,
+          "auprc": 0.44120636860293483
+        },
+        "neg_msp": {
+          "auroc": 0.8064426712150209,
+          "auprc": 0.6229345855156659
+        },
+        "neg_margin": {
+          "auroc": 0.8097798036499843,
+          "auprc": 0.6542468158942131
+        }
+      },
+      "model": "logreg",
+      "task": "multiclass",
+      "seed": 42
+    },
+    {
+      "n": 3199345,
+      "error_rate": 0.014897424316539792,
+      "error_detection": {
+        "entropy": {
+          "auroc": 0.9605764876601184,
+          "auprc": 0.2447050017878792
+        },
+        "neg_msp": {
+          "auroc": 0.9706727843510823,
+          "auprc": 0.34634445921397405
+        },
+        "neg_margin": {
+          "auroc": 0.9732719146447842,
+          "auprc": 0.37510084691969164
+        }
+      },
+      "model": "random_forest",
+      "task": "multiclass",
+      "seed": 42
+    },
+    {
+      "n": 3199345,
+      "error_rate": 0.2596903428670556,
+      "error_detection": {
+        "entropy": {
+          "auroc": 0.4921431565263271,
+          "auprc": 0.26030891646806814
+        },
+        "neg_msp": {
+          "auroc": 0.49299265362850264,
+          "auprc": 0.26068831206423004
+        },
+        "neg_margin": {
+          "auroc": 0.49299320550672976,
+          "auprc": 0.26084968731971636
+        }
+      },
+      "model": "lightgbm",
+      "task": "multiclass",
+      "seed": 42
+    }
+  ]
+}

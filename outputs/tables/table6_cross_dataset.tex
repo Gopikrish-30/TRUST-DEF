@@ -1,0 +1,13 @@
+\begin{table}[t]
+\centering
+\caption{Zero-Shot Cross-Dataset Domain Transfer (NF-ToN-IoT-v2 $\rightarrow$ NF-UNSW-NB15-v2, 2.39M Target Flows)}
+\label{tab:cross_dataset}
+\begin{tabular}{llrrrrr}
+\hline
+\textbf{Model} & \textbf{Domain Setting} & \textbf{Test Flows} & \textbf{Macro-F1} & \textbf{Weighted-F1} & \textbf{MCC} & \textbf{Mean Entropy} \\ \hline
+Random Forest & In-Distribution (ToN-IoT) & 3,199,345 & 0.9939 & 0.9963 & 0.9878 & 0.0064 \\
+Random Forest & Cross-Dataset (UNSW-NB15) & 2,390,275 & 0.4960 & 0.9087 & -0.0035 & 0.5799 (90$\times$) \\ \hline
+LightGBM & In-Distribution (ToN-IoT) & 3,199,345 & 0.9945 & 0.9967 & 0.9891 & 0.0050 \\
+LightGBM & Cross-Dataset (UNSW-NB15) & 2,390,275 & 0.4715 & 0.9037 & -0.0543 & 0.2316 (46$\times$) \\ \hline
+\end{tabular}
+\end{table}

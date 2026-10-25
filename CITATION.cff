@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it and the underlying NIDS datasets."
+title: "TRUST-DEF: Trustworthiness-Aware Intrusion Detection"
+type: software
+authors:
+  - family-names: "TRUST-DEF authors"
+    given-names: ""
+version: 0.1.0
+date-released: "2026-10-24"
+license: MIT
+abstract: >
+  A reproducible research framework extending ML-based network intrusion
+  detection with calibrated uncertainty, distribution-shift monitoring,
+  unknown-attack evaluation, and a trust-aware selective decision policy.
+references:
+  - type: article
+    title: "Towards a Standard Feature Set for Network Intrusion Detection System Datasets"
+    authors:
+      - family-names: Sarhan
+        given-names: Mohanad
+      - family-names: Layeghy
+        given-names: Siamak
+      - family-names: Portmann
+        given-names: Marius
+    journal: "Mobile Networks and Applications"
+    year: 2022
+    doi: "10.1007/s11036-021-01843-0"

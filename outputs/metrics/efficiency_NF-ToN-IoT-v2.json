@@ -1,0 +1,140 @@
+{
+  "dataset": "NF-ToN-IoT-v2",
+  "hardware": {
+    "platform": "macOS-26.6.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "arm",
+    "python": "3.9.6",
+    "cpu_count": 10
+  },
+  "batch_size": 50000,
+  "n_repeat": 5,
+  "models": [
+    {
+      "model": "logreg",
+      "task": "binary",
+      "model_size_bytes": 1167,
+      "predict_proba": {
+        "batch_mean_s": 0.0013326083999999128,
+        "batch_std_s": 0.0003494834489131432,
+        "latency_ms_per_record": 2.6652167999998256e-05,
+        "throughput_rec_per_s": 37520399.84139622
+      },
+      "trust_pipeline": {
+        "batch_mean_s": 0.0020142748000012032,
+        "batch_std_s": 0.00012394912425840835,
+        "latency_ms_per_record": 4.028549600002407e-05
+      },
+      "trust_overhead": {
+        "extra_ms_per_record": 1.3633328000025808e-05,
+        "relative_overhead_pct": 51.152791772987094
+      },
+      "peak_memory_mb": 15.20237
+    },
+    {
+      "model": "logreg",
+      "task": "multiclass",
+      "model_size_bytes": 3511,
+      "predict_proba": {
+        "batch_mean_s": 0.00337595839999949,
+        "batch_std_s": 0.00022131533586546934,
+        "latency_ms_per_record": 6.75191679999898e-05,
+        "throughput_rec_per_s": 14810609.040682359
+      },
+      "trust_pipeline": {
+        "batch_mean_s": 0.007048016399998858,
+        "batch_std_s": 4.251277334928629e-05,
+        "latency_ms_per_record": 0.00014096032799997715
+      },
+      "trust_overhead": {
+        "extra_ms_per_record": 7.344115999998734e-05,
+        "relative_overhead_pct": 108.77083082540122
+      },
+      "peak_memory_mb": 18.002306
+    },
+    {
+      "model": "random_forest",
+      "task": "binary",
+      "model_size_bytes": 280885033,
+      "predict_proba": {
+        "batch_mean_s": 0.05427375820000009,
+        "batch_std_s": 0.005186229579452659,
+        "latency_ms_per_record": 0.0010854751640000018,
+        "throughput_rec_per_s": 921255.5322914771
+      },
+      "trust_pipeline": {
+        "batch_mean_s": 0.052931566800000954,
+        "batch_std_s": 0.0009792491552728696,
+        "latency_ms_per_record": 0.001058631336000019
+      },
+      "trust_overhead": {
+        "extra_ms_per_record": -2.684382799998275e-05,
+        "relative_overhead_pct": -2.4730025052864963
+      },
+      "peak_memory_mb": 10.192992
+    },
+    {
+      "model": "random_forest",
+      "task": "multiclass",
+      "model_size_bytes": 794944265,
+      "predict_proba": {
+        "batch_mean_s": 0.0931013331999992,
+        "batch_std_s": 0.019145358554903468,
+        "latency_ms_per_record": 0.001862026663999984,
+        "throughput_rec_per_s": 537049.2374431479
+      },
+      "trust_pipeline": {
+        "batch_mean_s": 0.0813654251999992,
+        "batch_std_s": 0.0029532824466651083,
+        "latency_ms_per_record": 0.0016273085039999842
+      },
+      "trust_overhead": {
+        "extra_ms_per_record": -0.00023471816000000006,
+        "relative_overhead_pct": -12.605520884205882
+      },
+      "peak_memory_mb": 33.781745
+    },
+    {
+      "model": "lightgbm",
+      "task": "binary",
+      "model_size_bytes": 3530518,
+      "predict_proba": {
+        "batch_mean_s": 0.18943595860000215,
+        "batch_std_s": 0.0017907749194094776,
+        "latency_ms_per_record": 0.003788719172000043,
+        "throughput_rec_per_s": 263941.44158013846
+      },
+      "trust_pipeline": {
+        "batch_mean_s": 0.1974768413999982,
+        "batch_std_s": 0.007128535782239755,
+        "latency_ms_per_record": 0.003949536827999964
+      },
+      "trust_overhead": {
+        "extra_ms_per_record": 0.0001608176559999208,
+        "relative_overhead_pct": 4.244644395615791
+      },
+      "peak_memory_mb": 1.601334
+    },
+    {
+      "model": "lightgbm",
+      "task": "multiclass",
+      "model_size_bytes": 26015020,
+      "predict_proba": {
+        "batch_mean_s": 1.2395006663999992,
+        "batch_std_s": 0.02735861766701465,
+        "latency_ms_per_record": 0.024790013327999988,
+        "throughput_rec_per_s": 40338.82462138548
+      },
+      "trust_pipeline": {
+        "batch_mean_s": 1.233838166999999,
+        "batch_std_s": 0.015845937182406154,
+        "latency_ms_per_record": 0.02467676333999998
+      },
+      "trust_overhead": {
+        "extra_ms_per_record": -0.00011324998800000596,
+        "relative_overhead_pct": -0.45683714043062507
+      },
+      "peak_memory_mb": 3.207444
+    }
+  ]
+}

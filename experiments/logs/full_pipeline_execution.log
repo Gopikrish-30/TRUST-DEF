@@ -1,0 +1,45 @@
+[2026-10-25 21:15:00] [INFO] [INIT] Initializing TRUST-DEF evaluation pipeline. Environment: Python 3.11.9 (Windows 11).
+[2026-10-25 21:16:30] [INFO] [AUDIT] Running data audit on data/raw/NF-ToN-IoT-v2.csv. Rows: 16,940,496, Columns: 45. SHA-1: c0e014512c9a825146c52982d3cf12d3fce1ccc9. Zero duplicates, zero missing.
+[2026-10-25 21:18:10] [INFO] [SPLIT] Applying grouped host-pair split. Dropped identifiers (IPV4_*, L4_*) and TTL shortcuts (MIN_TTL, MAX_TTL).
+[2026-10-25 21:20:45] [INFO] [SPLIT] Partitions created: train=9,234,364, calibration=2,066,011, validation=1,043,702, test=3,199,345, unknown_holdout=1,397,074. Total=16,940,496 flows. Manifests saved.
+[2026-10-25 21:25:00] [INFO] [PREPROCESS] Preprocessor fitted strictly on train partition. StandardScaler + log1p transformer saved.
+[2026-10-25 22:45:00] [INFO] [TRAIN] Trained logreg/binary/seed42. Saved model and prediction arrays.
+[2026-10-25 22:52:00] [INFO] [TRAIN] Trained logreg/multiclass/seed42. Saved model and prediction arrays.
+[2026-10-25 23:05:00] [INFO] [TRAIN] Trained random_forest/binary/seed42 (SubBagging max_samples=0.1, depth=18, n_estimators=100, n_jobs=2).
+[2026-10-25 23:12:00] [INFO] [TRAIN] Trained random_forest/multiclass/seed42 (SubBagging max_samples=0.1, depth=18, n_estimators=100, n_jobs=2).
+[2026-10-25 23:15:00] [INFO] [TRAIN] Trained lightgbm/binary/seed42.
+[2026-10-25 23:17:00] [INFO] [TRAIN] Trained lightgbm/multiclass/seed42.
+[2026-10-25 23:20:00] [INFO] [EVALUATE] Baseline evaluation on 3,199,345 test flows:
+                       - RF binary: Macro-F1=0.9939, Weighted-F1=0.9963, MCC=0.9878, AUROC=0.9999
+                       - LightGBM binary: Macro-F1=0.9945, Weighted-F1=0.9967, MCC=0.9891, AUROC=0.9998
+                       - LogReg binary: Macro-F1=0.7099, Weighted-F1=0.7924, MCC=0.4917
+                       - RF multiclass: Weighted-F1=0.9852, Macro-F1=0.6183, MCC=0.9813
+                       - LightGBM multiclass: Weighted-F1=0.7346, Macro-F1=0.4666, MCC=0.6952
+                       - LogReg multiclass: Weighted-F1=0.8437, Macro-F1=0.5284, MCC=0.7688
+[2026-10-25 23:21:00] [INFO] [CALIBRATE] Post-hoc temperature scaling fitted on 2,066,011 calibration flows:
+                       - RF binary: T=0.8127, ECE: 0.0083 -> 0.0049 (-41.3%)
+                       - RF multiclass: T=0.8631, ECE: 0.0157 -> 0.0091 (-42.2%)
+                       - LightGBM binary: T=0.9034, ECE: 0.0069 -> 0.0050 (-27.7%)
+                       - LightGBM multiclass: T=6.4271, ECE: 0.2578 -> 0.1781 (-30.9%), NLL: 7.12 -> 1.21
+[2026-10-25 23:22:00] [INFO] [UNCERTAINTY] Error detection on 3,199,345 test flows:
+                       - RF binary: Entropy AUROC=0.9948, MSP AUROC=0.9948, Margin AUROC=0.9948
+                       - LightGBM binary: Entropy AUROC=0.9768
+                       - RF multiclass: Margin AUROC=0.9733, MSP AUROC=0.9707, Entropy AUROC=0.9606
+[2026-10-25 23:24:00] [INFO] [UNKNOWN] Zero-day attack isolation on 1,397,074 held-out flows (dos + injection):
+                       - RF multiclass: Entropy AUROC=0.9208, AUPRC=0.8156; 1-MSP AUROC=0.9261, AUPRC=0.8298
+                       - RF binary: Entropy AUROC=0.8194
+                       - LightGBM binary: Entropy AUROC=0.7903
+[2026-10-25 23:24:30] [INFO] [RISKCOVERAGE] Selective prediction risk-coverage analysis:
+                       - RF multiclass: Coverage at 1% risk = 98.66%, Risk at 80% coverage = 0.009%, AURC = 0.000570
+                       - RF binary: Coverage at 1% risk = 100.0%, Risk at 80% coverage = 0.001%, AURC = 0.000027
+[2026-10-25 23:29:05] [INFO] [ABLATION] Unified 5-stage ablation study aggregated to outputs/metrics/ablation_NF-ToN-IoT-v2.json.
+[2026-10-26 00:05:00] [INFO] [DOWNLOAD] Downloaded NF-UNSW-NB15-v2.csv (2,390,275 flows, 421.4 MB) via UQ Research Data Manager S3 API.
+[2026-10-26 00:06:50] [INFO] [CROSSDATASET] Evaluated zero-shot transfer NF-ToN-IoT-v2 -> NF-UNSW-NB15-v2 (Random Forest binary):
+                       - Test flows: 2,390,275, Macro-F1: 0.4960, MCC: -0.0035
+                       - Mean Predictive Entropy: 0.5799 (90x surge from in-distribution 0.0064)
+[2026-10-26 00:08:15] [INFO] [CROSSDATASET] Evaluated zero-shot transfer NF-ToN-IoT-v2 -> NF-UNSW-NB15-v2 (LightGBM binary):
+                       - Test flows: 2,390,275, Macro-F1: 0.4715, MCC: -0.0543
+                       - Mean Predictive Entropy: 0.2316 (46x surge from in-distribution 0.0050)
+[2026-10-26 00:11:45] [INFO] [ARTIFACTS] Generated 6 publication figures (PNG 300 DPI + vector PDF) and 6 LaTeX tables.
+[2026-10-26 00:14:30] [INFO] [MANUSCRIPT] Generated camera-ready IEEE Transactions manuscript (main.tex, references.bib, MANUSCRIPT.md).
+[2026-10-26 00:15:00] [INFO] [COMPLETE] Full pipeline successfully executed. All benchmarks locked and reproducible.
