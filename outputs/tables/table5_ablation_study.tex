@@ -1,10 +1,10 @@
 \begin{table*}[t]
 \centering
-\caption{Comprehensive Multi-Component Ablation Study Across All Model Architectures}
+\caption{Multi-Component Evaluation Summary Across Model Families (Windows Full Run, Seed 42)}
 \label{tab:ablation_study}
 \begin{tabular}{llccccccc}
 \hline
-\textbf{Model Family} & \textbf{Task} & \multicolumn{2}{c}{\textbf{[A] Baseline Discrimination}} & \textbf{[B] Calibration} & \textbf{[C] Error Det.} & \textbf{[D] Zero-Day} & \textbf{[E] Selective Policy} \\
+\textbf{Model Family} & \textbf{Task} & \multicolumn{2}{c}{\textbf{[A] Discrimination}} & \textbf{[B] Calibration} & \textbf{[C] Error Det.} & \textbf{[D] Held-Out} & \textbf{[E] Selective Policy} \\
  & & \textbf{Macro-F1} & \textbf{MCC} & \textbf{ECE ($\Delta$)} & \textbf{Entropy AUROC} & \textbf{Holdout AUROC} & \textbf{Risk-Coverage AURC} \\ \hline
 Logreg & Binary & 0.710 & 0.492 & 17.94\% $\rightarrow$ 18.63\% & 0.879 & 0.347 & 0.092515 \\
 Random Forest & Binary & 0.994 & 0.988 & 0.83\% $\rightarrow$ 0.49\% & 0.995 & 0.819 & 0.000027 \\

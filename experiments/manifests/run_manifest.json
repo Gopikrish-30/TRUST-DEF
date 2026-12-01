@@ -1,5 +1,17 @@
 {
-  "benchmark_name": "TRUST-DEF Full-Scale Evaluation",
+  "benchmark_name": "TRUST-DEF Full-Scale Windows Evaluation",
+  "provenance": {
+    "machine": "Windows-10-10.0.26200-SP0 (Windows 11 AMD64)",
+    "processor": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel",
+    "cpu_count_logical": 8,
+    "ram_total_gb": 7.65,
+    "python": "3.11.9",
+    "sklearn": "1.6.1",
+    "lightgbm": "4.7.0",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "scipy": "1.17.1"
+  },
   "dataset": {
     "name": "NF-ToN-IoT-v2",
     "total_records": 16940496,
@@ -12,6 +24,7 @@
     "target_transfer_dataset": {
       "name": "NF-UNSW-NB15-v2",
       "total_records": 2390275,
+      "sha1_hash": "dde9a9e38009ec60121cbb4fd884bf2c7cf5c0b0",
       "raw_csv": "data/raw/NF-UNSW-NB15-v2.csv"
     }
   },
@@ -25,14 +38,21 @@
     "split_strategy": "grouped_host_pair",
     "group_keys": [
       "IPV4_SRC_ADDR", "IPV4_DST_ADDR"
-    ]
+    ],
+    "unique_host_pairs_total": 31645,
+    "unique_host_pairs_test": 4722,
+    "unique_host_pairs_holdout": 256
   },
   "partitions": {
     "train": 9234364,
     "calibration": 2066011,
     "validation": 1043702,
     "test": 3199345,
-    "unknown_holdout": 1397074
+    "unknown_holdout": 1397074,
+    "unknown_holdout_breakdown": {
+      "dos": 712609,
+      "injection": 684465
+    }
   },
   "models": [
     {
@@ -42,41 +62,55 @@
       "n_estimators": 100,
       "max_depth": 18,
       "max_samples": 0.1,
+      "class_weight": "balanced_subsample",
       "metrics": {
         "macro_f1": 0.9939,
+        "weighted_f1": 0.9963,
         "mcc": 0.9878,
         "calibrated_ece": 0.0049,
         "error_detection_auroc": 0.9948,
-        "zero_day_auroc": 0.8194,
-        "risk_coverage_aurc": 0.000027
+        "top_5pct_error_capture": 0.9834,
+        "held_out_auroc": 0.8194,
+        "risk_coverage_aurc_msp": 0.000027,
+        "raw_test_mean_entropy": 0.0408
       }
     },
     {
       "model_family": "lightgbm",
       "task": "binary",
       "seed": 42,
-      "n_estimators": 100,
+      "n_estimators": 500,
       "learning_rate": 0.05,
+      "num_leaves": 64,
+      "class_weight": "balanced",
       "metrics": {
         "macro_f1": 0.9945,
+        "weighted_f1": 0.9967,
         "mcc": 0.9891,
         "calibrated_ece": 0.0050,
         "error_detection_auroc": 0.9768,
-        "zero_day_auroc": 0.7903,
-        "risk_coverage_aurc": 0.000089
+        "top_5pct_error_capture": 0.8485,
+        "held_out_auroc": 0.7903,
+        "risk_coverage_aurc_msp": 0.000089,
+        "raw_test_mean_entropy": 0.0355
       }
     },
     {
       "model_family": "logreg",
       "task": "binary",
       "seed": 42,
+      "C": 1.0,
+      "class_weight": "balanced",
       "metrics": {
         "macro_f1": 0.7099,
+        "weighted_f1": 0.7924,
         "mcc": 0.4917,
         "calibrated_ece": 0.1863,
         "error_detection_auroc": 0.8786,
-        "zero_day_auroc": 0.3470,
-        "risk_coverage_aurc": 0.092515
+        "top_5pct_error_capture": 0.2102,
+        "held_out_auroc": 0.3470,
+        "risk_coverage_aurc_msp": 0.092663,
+        "raw_test_mean_entropy": 0.5078
       }
     },
     {
@@ -86,44 +120,61 @@
       "n_estimators": 100,
       "max_depth": 18,
       "max_samples": 0.1,
+      "class_weight": "balanced_subsample",
       "metrics": {
         "weighted_f1": 0.9852,
         "macro_f1": 0.6183,
         "mcc": 0.9813,
+        "auroc_macro_ovr": 0.9180,
+        "auprc_macro_ovr": 0.6292,
         "calibrated_ece": 0.0091,
-        "error_detection_auroc": 0.9606,
-        "zero_day_auroc": 0.9208,
-        "risk_coverage_aurc": 0.000606
+        "error_detection_auroc_entropy": 0.9606,
+        "error_detection_auroc_margin": 0.9733,
+        "top_5pct_error_capture_1m_msp": 0.8109,
+        "held_out_auroc_entropy": 0.9208,
+        "held_out_auroc_1m_msp": 0.9261,
+        "risk_coverage_aurc_msp": 0.000570,
+        "raw_test_mean_entropy": 0.0954
       }
     },
     {
       "model_family": "lightgbm",
       "task": "multiclass",
       "seed": 42,
-      "n_estimators": 100,
+      "n_estimators": 500,
       "learning_rate": 0.05,
+      "num_leaves": 64,
+      "class_weight": "balanced",
       "metrics": {
         "weighted_f1": 0.7346,
         "macro_f1": 0.4666,
         "mcc": 0.6952,
+        "auroc_macro_ovr": 0.7299,
+        "auprc_macro_ovr": 0.4134,
         "calibrated_ece": 0.1781,
         "error_detection_auroc": 0.4921,
-        "zero_day_auroc": 0.5159,
-        "risk_coverage_aurc": 0.170144
+        "held_out_auroc": 0.5159,
+        "risk_coverage_aurc_msp": 0.169969,
+        "raw_test_mean_entropy": 0.0050
       }
     },
     {
       "model_family": "logreg",
       "task": "multiclass",
       "seed": 42,
+      "C": 1.0,
+      "class_weight": "balanced",
       "metrics": {
         "weighted_f1": 0.8437,
         "macro_f1": 0.5284,
         "mcc": 0.7688,
+        "auroc_macro_ovr": 0.8318,
+        "auprc_macro_ovr": 0.5664,
         "calibrated_ece": 0.1689,
         "error_detection_auroc": 0.7811,
-        "zero_day_auroc": 0.5331,
-        "risk_coverage_aurc": 0.083984
+        "held_out_auroc": 0.5331,
+        "risk_coverage_aurc_msp": 0.083007,
+        "raw_test_mean_entropy": 0.6016
       }
     }
   ],
@@ -135,13 +186,28 @@
       "macro_f1": 0.4960,
       "mcc": -0.0035,
       "mean_entropy": 0.5799,
-      "entropy_surge_ratio": "90x"
+      "ton_test_mean_entropy": 0.0408,
+      "entropy_surge_ratio": "14.22x",
+      "error_detection_auroc": 0.7340,
+      "defer_rate_at_val_5pct_fpr": 0.7809
     },
     "lightgbm_binary": {
       "macro_f1": 0.4715,
       "mcc": -0.0543,
       "mean_entropy": 0.2316,
-      "entropy_surge_ratio": "46x"
+      "ton_test_mean_entropy": 0.0355,
+      "entropy_surge_ratio": "6.52x",
+      "error_detection_auroc": 0.7440,
+      "defer_rate_at_val_5pct_fpr": 0.2724
+    },
+    "logreg_binary": {
+      "macro_f1": 0.2898,
+      "mcc": -0.0747,
+      "mean_entropy": 0.3357,
+      "ton_test_mean_entropy": 0.5078,
+      "entropy_surge_ratio": "0.66x",
+      "error_detection_auroc": 0.3214,
+      "defer_rate_at_val_5pct_fpr": 0.0391
     }
   }
 }

@@ -1,14 +1,14 @@
 <p align="center">
   <h1 align="center">🛡️ TRUST-DEF</h1>
   <p align="center">
-    <strong>Trustworthiness-Aware AI for Adversarially Robust Cyber Defence and Automated Security Assessment</strong>
+    <strong>Leakage-Aware Trustworthiness Evaluation for NetFlow-Based Network Intrusion Detection</strong>
   </p>
   <p align="center">
     <a href="https://github.com/"><img src="https://img.shields.io/badge/Python-3.11%2B-blue.svg?style=for-the-badge&logo=python" alt="Python 3.11+"></a>
     <a href="https://github.com/"><img src="https://img.shields.io/badge/Dataset-16.9M%20Flows-orange.svg?style=for-the-badge&logo=database" alt="16.9M Flows"></a>
     <a href="https://github.com/"><img src="https://img.shields.io/badge/Leakage%20Free-Verified-success.svg?style=for-the-badge&logo=shield" alt="Zero Leakage"></a>
     <a href="https://github.com/"><img src="https://img.shields.io/badge/Tests-39%20Passed-brightgreen.svg?style=for-the-badge&logo=pytest" alt="39 Tests Passed"></a>
-    <a href="https://github.com/"><img src="https://img.shields.io/badge/Status-Q1%20Ready-purple.svg?style=for-the-badge" alt="Q1 Ready"></a>
+    <a href="https://github.com/"><img src="https://img.shields.io/badge/Provenance-Single%20Machine%20Verified-blue.svg?style=for-the-badge" alt="Verified Provenance"></a>
   </p>
 </p>
 
@@ -19,10 +19,10 @@
 Modern machine learning-based Network Intrusion Detection Systems (NIDS) routinely report benchmark accuracies exceeding 99%. Yet in live Security Operations Centers (SOCs), these models suffer from **the illusion of certainty**:
 1. **Probability Miscalibration:** Raw tree-vote or softmax outputs do not represent true empirical attack probabilities.
 2. **Silent Failure on Mistakes:** When models misclassify intrusions or raise false alarms, they fail with blind confidence.
-3. **Closed-World Vulnerability:** Novel, unseen zero-day attacks are force-fitted into known attack classes with arbitrary certainty.
+3. **Closed-World Vulnerability:** Novel, unseen attack families are force-fitted into known attack classes with arbitrary certainty.
 4. **Cross-Network Collapse:** Models trained on one testbed degrade severely when deployed across different networks due to covariate and concept shift.
 
-**TRUST-DEF** is a reproducible, line-rate research framework that unifies **post-hoc probability calibration, predictive uncertainty estimation, zero-day attack isolation, and selective risk-coverage decision policies** under a strict zero-leakage protocol.
+**TRUST-DEF** is a reproducible research framework that evaluates **post-hoc probability calibration, predictive uncertainty estimation, held-out attack isolation, and selective risk-coverage decision policies** under a strict zero-leakage protocol.
 
 > **Evaluation Scale:** Evaluated across all **16,940,496 standardized NetFlow records** of `NF-ToN-IoT-v2` (2.68 GB) and **2,390,275 flows** of `NF-UNSW-NB15-v2` (421.4 MB) with zero subsampling and strict grouped host-pair partitioning.
 
@@ -32,7 +32,7 @@ Modern machine learning-based Network Intrusion Detection Systems (NIDS) routine
 
 All numbers are produced deterministically from stored model predictions and verifiable via serialized manifests in [`outputs/metrics/`](outputs/metrics/):
 
-| Model Family | Task | Test Flows | Macro-F1 | MCC | Calibrated ECE | Error Detection AUROC | Zero-Day Isolation AUROC | Selective Automation @ 1% Risk |
+| Model Family | Task | Test Flows | Macro-F1 | MCC | Calibrated ECE | Error Detection AUROC | Held-Out Isolation AUROC | Selective Automation @ 1% Risk |
 |---|---|---|---|---|---|---|---|---|
 | **Random Forest** | Binary | 3,199,345 | **0.9939** | **0.9878** | **0.0049** *(0.49%)* | **0.9948** | **0.8194** | **100.0%** |
 | **LightGBM** | Binary | 3,199,345 | **0.9945** | **0.9891** | **0.0050** *(0.50%)* | **0.9768** | **0.7903** | **100.0%** |
@@ -40,39 +40,37 @@ All numbers are produced deterministically from stored model predictions and ver
 | **LightGBM** | Multiclass | 3,199,345 | 0.4666 *(W-F1: 0.735)* | 0.6952 | **0.1781** *(17.8%)* | 0.4921 | 0.5159 | 2.55% |
 | **Logistic Regression** | Binary | 3,199,345 | 0.7099 | 0.4917 | 0.1863 *(18.6%)* | 0.8786 | 0.3470 | 0.03% |
 
-* **Zero-Shot Cross-Dataset Transfer:** Deploying models trained on IoT traffic directly onto 2.39M flows of an enterprise network triggers a **90-fold predictive entropy surge (from 0.0064 to 0.5799)**, alerting the SOC to domain shift rather than failing silently.
-* **Line-Rate Efficiency:** Base inference plus trust scoring takes only **$0.040\,\mu\text{s}$ per flow**, sustaining line-rate throughput exceeding **25 million flows/sec** on commodity CPU hardware.
+* **Zero-Shot Cross-Dataset Transfer (`NF-ToN-IoT-v2 → NF-UNSW-NB15-v2`):** Deploying models trained on IoT traffic directly onto 2.39M flows of an enterprise network causes classification to collapse (`MCC ≈ 0`), while triggering a **14.2× predictive entropy surge for Random Forest (`0.0408 → 0.5799`, deferring 78.1% of foreign flows)** and **6.5× for LightGBM (`0.0355 → 0.2316`, deferring 27.2% with 6× higher error rate on deferred traffic)**.
+* **End-to-End CPU Efficiency (Windows 11, 8-core Intel, 50k batch):** Including preprocessing, temperature scaling, and entropy scoring, throughput is **106k–143k flows/sec** (`9.42 µs` binary / `7.00 µs` multiclass) for Random Forest, **61.7k flows/sec** (`16.20 µs`) for LightGBM binary, and **355k flows/sec** (`2.82 µs`) for Logistic Regression binary.
 
 ---
 
-## 🔬 Core Scientific Contributions
+## 🔬 Core Scientific Findings (Including Negative Results)
 
 ### 1. Zero-Leakage Protocol & Standardized Schema
-- **No Identity Shortcuts:** Strips all IP addresses (`IPV4_*`), port numbers (`L4_*`), and Time-to-Live (`MIN_TTL`, `MAX_TTL`) shortcuts, forcing models to learn genuine transport dynamics.
-- **Grouped Host-Pair Splitting:** Prevents temporal autocorrelation leakage by constraining flows from the same host pair to a single partition.
-- **Standardized 43-Feature NetFlow v2 Schema:** Evaluates on the unified schema by Sarhan et al. (University of Queensland), enabling scientifically valid cross-dataset transfer without ad-hoc column mapping.
+- **No Identity Shortcuts:** Strips all IP addresses (`IPV4_*`), port numbers (`L4_*`), and Time-to-Live (`MIN_TTL`, `MAX_TTL`) shortcuts, forcing models to learn transport dynamics.
+- **Grouped Host-Pair Splitting:** Constrains flows from the same `(src_ip, dst_ip)` host pair (`31,645` pairs total) to a single partition. Because splitting by group count rather than flow count yielded skewed partition sizes (`validation` 6.16%, `test` 18.89%), `500`-replicate host-pair cluster bootstrap 95% CIs are reported in `outputs/metrics/posthoc_windows_audit.json`.
+- **Standardized 43-Feature NetFlow v2 Schema:** Evaluates on the unified schema by Sarhan et al. (University of Queensland), enabling valid cross-dataset transfer without ad-hoc column mapping.
 
 ### 2. Post-Hoc Probability Calibration (Hypothesis H1)
-Modern tree ensembles suffer from severe probability distortion. By learning a single temperature parameter $T^*$ on a dedicated calibration partition (2.07M flows):
-- Random Forest binary Expected Calibration Error (ECE) drops from **0.83% down to 0.49%** (a 41.3% reduction).
-- Random Forest multiclass ECE drops from **1.57% down to 0.91%** (a 42.2% reduction).
-- LightGBM multiclass Negative Log-Likelihood (NLL) plunges from **7.12 to 1.21**.
+Learning a single scalar temperature $T^*$ on the dedicated calibration partition (`2.07M` flows):
+- Binary Random Forest and LightGBM are already well-calibrated before scaling (`0.83%` and `0.69%` ECE); temperature scaling yields modest gains (**`0.49%`** and **`0.50%`** ECE).
+- Multiclass Random Forest ECE drops from **`1.57%` to `0.91%`**.
+- Multiclass LightGBM with `class_weight="balanced"` under >1000:1 imbalance suffers severe overconfidence (`25.78%` ECE, NLL `7.12`, error `25.97%`); scaling (`T=6.43`) drops NLL to `1.21` and ECE to `17.81%` without fixing its poor discrimination.
 
 ### 3. Automated Error Detection via Predictive Entropy (Hypothesis H2)
-Without access to ground truth labels, predictive entropy serves as an exceptional error detector:
-- Random Forest binary achieves an error detection AUROC of **0.9948**.
-- Random Forest multiclass achieves a margin AUROC of **0.9733** (entropy AUROC = **0.9606**).
-- When the model makes a mistake, its internal uncertainty spikes into the extreme 99th percentile, allowing the SOC to intercept over 96% of errors before operational harm.
+Without access to ground-truth labels, uncertainty strongly separates errors from correct predictions on `3.20M` test flows:
+- Random Forest binary achieves error-detection AUROC **`0.9948`** (`95% CI [0.984, 0.997]`), catching **`90.8%`** of all errors in the top `1%` most uncertain flows and **`98.3%`** in the top `5%`.
+- Random Forest multiclass achieves **`0.9733`** margin AUROC (`0.9606` entropy AUROC), with `1−MSP` catching **`81.1%`** of errors in the top `5%`.
 
-### 4. Zero-Day / Novel Attack Isolation (Hypothesis H3)
-Evaluated on **1,397,074 flows** from two attack families (`dos` and `injection`) completely held out from all training, calibration, and validation:
-- Multiclass Random Forest predictive entropy separates novel zero-day attacks with an AUROC of **0.9208** and an AUPRC of **0.8156** ($1 - \text{MSP}$ achieves **0.9261** AUROC).
-- Models naturally signal novel intrusions through elevated uncertainty without requiring explicit signatures or retraining.
+### 4. Held-Out Attack Family Isolation (Hypothesis H3)
+Evaluated on **`1,397,074` flows** from two held-out attack families (`dos`: `712,609`; `injection`: `684,465`) excluded from training, calibration, and validation:
+- Multiclass Random Forest ranks held-out flows with AUROC **`0.9208`** (entropy) / **`0.9261`** (`1−MSP`), driven strongly by `injection` (`44.5%` recall at the 5% validation FPR threshold, `75.5%` at oracle 5% test FPR), whereas `dos` blends into known classes (`10.1%` missed as `Benign`, `72.9%` mapped to `mitm`, `4.4%–13.2%` flagged at validation threshold).
+- Overall recall at the validation 5%-FPR threshold is modest (`12%–29%`) because class-mix shift between validation (`53.1%` Benign) and test (`18.4%` Benign) shifted the realised test FPR to `0.3%–2.0%`.
 
 ### 5. Selective Risk-Coverage Decision Policy (Hypothesis H4)
-Replaces brittle force-choice predictions with an operational risk-bounded decision gate:
-- At a strict 1% risk threshold, Random Forest automates **98.66% of all multiclass traffic**.
-- By deferring the top 20% most uncertain flows to tier-2 human analysts (80% coverage), residual error among accepted traffic collapses from 1.49% to **0.009%**.
+- At a `1%` risk ceiling, multiclass Random Forest automates **`98.66%`** of traffic via raw MSP (`AURC = 0.000570`). Deferring the top `20%` most uncertain flows (`80%` coverage) reduces residual error from `1.49%` to **`0.0092%`**.
+- **Negative finding on composite score:** In `decision_policy.py`, `weighted_trust_score` currently sets `drift=0` and `ood=1−MSP`, and performs equivalently or slightly worse than raw `MSP` (`0.000606` vs. `0.000570` on multiclass RF).
 
 ---
 
@@ -88,8 +86,8 @@ flowchart TD
     UNCERTAIN --> POLICY{"Selective Decision Policy<br/>(Dynamic Risk Ceiling R ≤ 1.0%)"}
     
     POLICY -- "Trust ≥ Threshold (98.66%)" --> AUTO["AUTOMATED DECISION<br/>(Residual Error: 0.009%)"]
-    POLICY -- "Trust < Threshold (1.34%)" --> REVIEW["SOC HUMAN TRIAGE<br/>(Zero-Days / Ambiguous Flows)"]
-    POLICY -- "Domain Shift Surge (90x)" --> ABSTAIN["ABSTAIN & RE-CALIBRATE<br/>(Cross-Network Alert)"]
+    POLICY -- "Trust < Threshold (1.34%)" --> REVIEW["SOC HUMAN TRIAGE<br/>(Held-Out / Ambiguous Flows)"]
+    POLICY -- "Domain Shift Surge (14.2x)" --> ABSTAIN["ABSTAIN & RE-CALIBRATE<br/>(Cross-Network Alert)"]
     
     style RAW fill:#f8f9fa,stroke:#343a40
     style CLEAN fill:#e9ecef,stroke:#495057
@@ -142,7 +140,7 @@ TRUST-DEF/
 │   ├── train_baselines.py           # Model training and prediction serialization
 │   ├── calibration.py               # Post-hoc temperature scaling
 │   ├── uncertainty.py               # Predictive entropy, MSP, and margin estimators
-│   ├── unknown_attack.py            # Zero-day holdout isolation evaluation
+│   ├── unknown_attack.py            # Held-out attack isolation evaluation
 │   ├── decision_policy.py           # Risk-coverage curves and selective gating
 │   └── cross_dataset.py             # Cross-network transfer with schema guard
 └── tests/                           # 39 unit tests (leakage, determinism, calibration)
@@ -158,9 +156,9 @@ The following publication-quality figures are automatically generated from seria
 |---|---|---|---|
 | **Figure 1** | Reliability Diagrams Before vs. After Temperature Scaling | [`fig1.pdf`](outputs/figures/fig1_reliability_diagrams.pdf) | [`fig1.png`](outputs/figures/fig1_reliability_diagrams.png) |
 | **Figure 2** | Model Error Detection AUROC via Predictive Uncertainty | [`fig2.pdf`](outputs/figures/fig2_error_detection_auroc.pdf) | [`fig2.png`](outputs/figures/fig2_error_detection_auroc.png) |
-| **Figure 3** | Zero-Day Attack Separation Across 1.40M Held-out Flows | [`fig3.pdf`](outputs/figures/fig3_unknown_attacks.pdf) | [`fig3.png`](outputs/figures/fig3_unknown_attacks.png) |
+| **Figure 3** | Held-Out Attack Separation Across 1.40M Flows | [`fig3.pdf`](outputs/figures/fig3_unknown_attacks.pdf) | [`fig3.png`](outputs/figures/fig3_unknown_attacks.png) |
 | **Figure 4** | Selective Prediction Risk–Coverage Trade-Off Curves | [`fig4.pdf`](outputs/figures/fig4_risk_coverage.pdf) | [`fig4.png`](outputs/figures/fig4_risk_coverage.png) |
-| **Figure 5** | Cross-Dataset 90-Fold Predictive Entropy Explosion | [`fig5.pdf`](outputs/figures/fig5_cross_dataset_entropy.pdf) | [`fig5.png`](outputs/figures/fig5_cross_dataset_entropy.png) |
+| **Figure 5** | Cross-Dataset Predictive Entropy Shift (14.2x RF / 6.5x LGBM) | [`fig5.pdf`](outputs/figures/fig5_cross_dataset_entropy.pdf) | [`fig5.png`](outputs/figures/fig5_cross_dataset_entropy.png) |
 | **Figure 6** | Normalized 8-Class Multiclass Confusion Matrix | [`fig6.pdf`](outputs/figures/fig6_confusion_matrix.pdf) | [`fig6.png`](outputs/figures/fig6_confusion_matrix.png) |
 
 ---
@@ -215,7 +213,7 @@ python -m trust_def.run calibrate --config configs/nf_ton_iot_v2.yaml
 # Evaluate predictive uncertainty error detection
 python -m trust_def.run uncertainty --config configs/nf_ton_iot_v2.yaml
 
-# Evaluate zero-day unknown attack separation
+# Evaluate held-out attack family separation
 python -m trust_def.run unknown --config configs/nf_ton_iot_v2.yaml
 
 # Evaluate selective prediction risk-coverage
@@ -239,11 +237,11 @@ python scripts/generate_publication_artifacts.py
 If you use TRUST-DEF in your academic research, please cite our manuscript:
 
 ```bibtex
-@article{trustdef2026illusion,
-  title     = {The Illusion of Certainty in Network Intrusion Detection: A Calibrated, Error-Detecting, and Selective AI Architecture at Line Rate},
-  author    = {Anonymous Authors},
-  journal   = {IEEE Transactions on Dependable and Secure Computing (Under Review)},
-  year      = {2026}
+@misc{trustdef2026evaluation,
+  title  = {TRUST-DEF: Leakage-Aware Trustworthiness Evaluation for NetFlow Network Intrusion Detection},
+  author = {TRUST-DEF Authors},
+  year   = {2026},
+  note   = {Working research framework and manuscript draft; see RUN_PROVENANCE.md}
 }
 ```
 

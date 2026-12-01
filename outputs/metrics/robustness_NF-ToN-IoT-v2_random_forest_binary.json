@@ -17,106 +17,106 @@
     "SHORTEST_FLOW_PKT"
   ],
   "clean": {
-    "accuracy": 0.9918134933115152,
-    "mean_entropy": 0.05803812221347932,
-    "mean_trust": 0.951390817674861
+    "accuracy": 0.9963329994108169,
+    "mean_entropy": 0.040769604101633036,
+    "mean_trust": 0.9714705698849854
   },
   "note": "Synthetic feature-level sensitivity probe, not a realistic packet attack.",
   "curves": {
     "gaussian_noise": [
       {
-        "accuracy": 0.9918134933115152,
-        "mean_entropy": 0.05803812221347932,
-        "mean_trust": 0.951390817674861,
+        "accuracy": 0.9963329994108169,
+        "mean_entropy": 0.040769604101633036,
+        "mean_trust": 0.9714705698849854,
         "magnitude": 0.0,
         "accuracy_drop": 0.0,
         "trust_drop": 0.0
       },
       {
-        "accuracy": 0.8285231891905952,
-        "mean_entropy": 0.6208537107053618,
-        "mean_trust": 0.41027776208523115,
+        "accuracy": 0.5929032348808897,
+        "mean_entropy": 0.6485334219693446,
+        "mean_trust": 0.3603913008711676,
         "magnitude": 0.25,
-        "accuracy_drop": 0.16329030412092005,
-        "trust_drop": 0.5411130555896299
+        "accuracy_drop": 0.4034297645299272,
+        "trust_drop": 0.6110792690138178
       },
       {
-        "accuracy": 0.8120957882764116,
-        "mean_entropy": 0.6309124520211737,
-        "mean_trust": 0.3950885849983365,
+        "accuracy": 0.5559519214089134,
+        "mean_entropy": 0.6547496403983432,
+        "mean_trust": 0.3488319477523299,
         "magnitude": 0.5,
-        "accuracy_drop": 0.17971770503510365,
-        "trust_drop": 0.5563022326765246
+        "accuracy_drop": 0.4403810780019035,
+        "trust_drop": 0.6226386221326554
       },
       {
-        "accuracy": 0.7908539079810164,
-        "mean_entropy": 0.637015837604678,
-        "mean_trust": 0.38479273625655885,
+        "accuracy": 0.5139423850819465,
+        "mean_entropy": 0.6584891008064931,
+        "mean_trust": 0.341478166039641,
         "magnitude": 1.0,
-        "accuracy_drop": 0.20095958533049885,
-        "trust_drop": 0.5665980814183021
+        "accuracy_drop": 0.4823906143288704,
+        "trust_drop": 0.6299924038453444
       },
       {
-        "accuracy": 0.7571170821795687,
-        "mean_entropy": 0.6401203820318839,
-        "mean_trust": 0.37847651670270915,
+        "accuracy": 0.4677685588768951,
+        "mean_entropy": 0.6606780358431846,
+        "mean_trust": 0.33702057159977744,
         "magnitude": 2.0,
-        "accuracy_drop": 0.2346964111319465,
-        "trust_drop": 0.5729143009721518
+        "accuracy_drop": 0.5285644405339218,
+        "trust_drop": 0.6344499982852079
       }
     ],
     "scaling": [
       {
-        "accuracy": 0.9918134933115152,
-        "mean_entropy": 0.05803812221347932,
-        "mean_trust": 0.951390817674861,
+        "accuracy": 0.9963329994108169,
+        "mean_entropy": 0.040769604101633036,
+        "mean_trust": 0.9714705698849854,
         "magnitude": 1.0,
         "accuracy_drop": 0.0,
         "trust_drop": 0.0
       },
       {
-        "accuracy": 0.7718915748975504,
-        "mean_entropy": 0.5980756916695443,
-        "mean_trust": 0.4413762990570572,
+        "accuracy": 0.648156106953142,
+        "mean_entropy": 0.5233596135258676,
+        "mean_trust": 0.5246400308372878,
         "magnitude": 1.5,
-        "accuracy_drop": 0.2199219184139648,
-        "trust_drop": 0.5100145186178038
+        "accuracy_drop": 0.3481768924576749,
+        "trust_drop": 0.44683053904769754
       },
       {
-        "accuracy": 0.7996836064139459,
-        "mean_entropy": 0.605995703309681,
-        "mean_trust": 0.4363914288849299,
+        "accuracy": 0.6129151435684491,
+        "mean_entropy": 0.5363792942238887,
+        "mean_trust": 0.5187236435457449,
         "magnitude": 2.0,
-        "accuracy_drop": 0.19212988689756938,
-        "trust_drop": 0.5149993887899311
+        "accuracy_drop": 0.38341785584236776,
+        "trust_drop": 0.4527469263392405
       },
       {
-        "accuracy": 0.7911092929383695,
-        "mean_entropy": 0.5911374272515717,
-        "mean_trust": 0.4593654185271545,
+        "accuracy": 0.5918033222425215,
+        "mean_entropy": 0.5855394701565592,
+        "mean_trust": 0.45946218699544666,
         "magnitude": 5.0,
-        "accuracy_drop": 0.20070420037314574,
-        "trust_drop": 0.4920253991477065
+        "accuracy_drop": 0.40452967716829535,
+        "trust_drop": 0.5120083828895388
       }
     ],
     "missing": [
       {
-        "accuracy": 0.96106325270578,
-        "mean_entropy": 0.6649410561337976,
-        "mean_trust": 0.33625516240616443,
+        "accuracy": 0.438048413034543,
+        "mean_entropy": 0.5939874984696314,
+        "mean_trust": 0.40826886003983903,
         "magnitude": 1.0,
-        "accuracy_drop": 0.03075024060573528,
-        "trust_drop": 0.6151356552686966
+        "accuracy_drop": 0.5582845863762739,
+        "trust_drop": 0.5632017098451463
       }
     ],
     "zeroing": [
       {
-        "accuracy": 0.5412032887907285,
-        "mean_entropy": 0.43637782392945623,
-        "mean_trust": 0.635735678445791,
+        "accuracy": 0.2140394361970966,
+        "mean_entropy": 0.573501919383221,
+        "mean_trust": 0.48658915012445464,
         "magnitude": 1.0,
-        "accuracy_drop": 0.4506102045207867,
-        "trust_drop": 0.31565513922906996
+        "accuracy_drop": 0.7822935632137202,
+        "trust_drop": 0.48488141976053073
       }
     ]
   }

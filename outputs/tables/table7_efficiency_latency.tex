@@ -1,16 +1,16 @@
 \begin{table}[t]
 \centering
-\caption{Line-Rate Computational Latency, Throughput, and Trust Evaluation Overhead}
+\caption{Windows End-to-End Inference Latency, Throughput, and Loaded RSS Memory (50,000-Flow Batch)}
 \label{tab:efficiency_latency}
 \begin{tabular}{llrrrr}
 \hline
-\textbf{Model Family} & \textbf{Task} & \textbf{Inference Latency} & \textbf{Throughput} & \textbf{Trust Overhead} & \textbf{Peak Memory} \\ \hline
-Logreg & Binary & 0.027 $\mu$s & 37.52M rec/s & 0.014 $\mu$s & 15.2 MB \\
-Logreg & Multiclass & 0.068 $\mu$s & 14.81M rec/s & 0.073 $\mu$s & 18.0 MB \\
-Random Forest & Binary & 1.085 $\mu$s & 0.92M rec/s & -0.027 $\mu$s & 10.2 MB \\
-Random Forest & Multiclass & 1.862 $\mu$s & 0.54M rec/s & -0.235 $\mu$s & 33.8 MB \\
-Lightgbm & Binary & 3.789 $\mu$s & 0.26M rec/s & 0.161 $\mu$s & 1.6 MB \\
-Lightgbm & Multiclass & 24.790 $\mu$s & 0.04M rec/s & -0.113 $\mu$s & 3.2 MB \\
+\textbf{Model Family} & \textbf{Task} & \textbf{\texttt{predict\_proba}} & \textbf{End-to-End (w/ Prep+Trust)} & \textbf{E2E Throughput} & \textbf{RSS Delta} \\ \hline
+Logreg & Binary & 0.38 $\mu$s & 2.82 $\mu$s & 354.8k rec/s & 0.00 MB \\
+Logreg & Multiclass & 0.60 $\mu$s & 4.01 $\mu$s & 249.7k rec/s & 0.01 MB \\
+Random Forest & Binary & 6.70 $\mu$s & 9.42 $\mu$s & 106.2k rec/s & 53.05 MB \\
+Random Forest & Multiclass & 3.95 $\mu$s & 7.00 $\mu$s & 142.9k rec/s & 128.91 MB \\
+Lightgbm & Binary & 13.60 $\mu$s & 16.20 $\mu$s & 61.7k rec/s & 2.92 MB \\
+Lightgbm & Multiclass & 171.37 $\mu$s & 176.11 $\mu$s & 5.7k rec/s & 16.32 MB \\
 \hline
 \end{tabular}
 \end{table}

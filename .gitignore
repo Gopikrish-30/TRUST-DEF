@@ -6,6 +6,7 @@ data/interim/
 data/processed/*.joblib
 data/processed/models/
 outputs/predictions/*.npz
+outputs/archive_mac_dev_2M/
 
 # Python & Environment
 __pycache__/
