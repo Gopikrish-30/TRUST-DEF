@@ -78,12 +78,12 @@ Fitted via bounded scalar optimization (`scipy.optimize.minimize_scalar`) on `lo
 
 ### 4.3 Held-Out Attack Families (`dos` = 712,609; `injection` = 684,465)
 
-| Model Family | Task | Overall Entropy AUROC [95% CI] | `dos` Miss as Benign / Val-5% Recall | `injection` Miss as Benign / Val-5% Recall |
+| Model Family | Task | Overall Entropy AUROC [Stratified Exact 95% CI] | `dos` Miss as Benign / Val-5% Recall | `injection` Miss as Benign / Val-5% Recall |
 |---|---|---|---:|---:|
-| **Random Forest** | Multiclass | **0.9208** `[0.8722, 0.9674]` (`1-MSP`: 0.9261) | 10.10% / 4.43% (`1-MSP`: 13.16%) | 3.01% / 32.36% (`1-MSP`: **44.51%**) |
-| **Random Forest** | Binary | **0.8194** `[0.7127, 0.8981]` | 10.00% / 16.70% | 2.13% / 10.49% |
-| **LightGBM** | Binary | **0.7903** `[0.6180, 0.9019]` | 10.05% / 11.37% | 2.78% / 12.91% |
-| **LightGBM** | Multiclass | 0.5159 `[0.5002, 0.5508]` | 7.76% / 0.00% | 16.97% / 10.70% |
+| **Random Forest** | Multiclass | **0.9208** `[0.8736, 0.9727]` (`1-MSP`: 0.9261 `[0.8834, 0.9732]`) | 10.10% / 4.43% (`1-MSP`: 13.16%) | 3.01% / 32.36% (`1-MSP`: **44.51%**) |
+| **Random Forest** | Binary | **0.8194** `[0.7166, 0.9044]` | 10.00% / 16.70% | 2.13% / 10.49% |
+| **LightGBM** | Binary | **0.7903** `[0.6093, 0.9093]` | 10.05% / 11.37% | 2.78% / 12.91% |
+| **LightGBM** | Multiclass | 0.5159 `[0.4971, 0.5465]` | 7.76% / 0.00% | 16.97% / 10.70% |
 
 *Host-pair disjointness & three-stratum exact-AUROC check:* Three-stratum host-pair resampling (`11` shared pairs weighted identically, `4,711` known-only, `245` unknown-only; exact unquantized tie-aware AUROC) yields 95% entropy AUROC CIs of `[0.8736, 0.9727]` (multiclass RF), `[0.7166, 0.9044]` (binary RF), and `[0.6093, 0.9093]` (binary LightGBM). As a sensitivity analysis on the `162` strictly disjoint pairs (`44,280` flows, `3.17%`), two-sample exact-AUROC bootstrap gives **0.9469** `[0.9030, 0.9839]` (multiclass RF), **0.9891** `[0.9808, 0.9963]` (binary RF), and **0.8522** `[0.7390, 0.9389]` (binary LightGBM), while disjoint threshold-based recall CIs span `[0.0061, 0.6698]` (multiclass RF `1-MSP`) and provide only sensitivity evidence given the `3.17%` subset size.
 

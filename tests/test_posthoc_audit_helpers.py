@@ -79,13 +79,22 @@ def test_exact_weighted_aurocs_matches_sklearn_with_ties():
             assert abs(aucs[b] - ref) < 1e-12
 
 
-def test_stratified_bootstrap_preserves_strata_counts_and_shared_weights():
+def test_stratified_bootstrap_preserves_strata_counts_and_shared_weights(monkeypatch):
     mod = _load_audit_module()
-    # Groups: 10 shared (in both known & unk), 20 known-only (10..29), 30, 31 unk-only
-    gk = np.array([10, 20, 21, 22])
-    gu = np.array([10, 30, 31])
-    ek = np.array([0.1, 0.2, 0.3, 0.4])
-    eu = np.array([0.6, 0.7, 0.8])
+    # Groups: 10, 11 shared (in both known & unk), 20..22 known-only, 30..31 unk-only
+    gk = np.array([10, 11, 20, 21, 22])
+    gu = np.array([10, 11, 30, 31])
+    ek = np.array([0.1, 0.15, 0.2, 0.3, 0.4])
+    eu = np.array([0.6, 0.65, 0.7, 0.8])
+
+    captured: list[tuple[np.ndarray, np.ndarray, np.ndarray]] = []
+    orig_exact = mod._exact_weighted_aurocs_from_weights
+
+    def _spy_exact(s_k, s_u, inv_k, inv_u, weights_mat):
+        captured.append((inv_k.copy(), inv_u.copy(), weights_mat.copy()))
+        return orig_exact(s_k, s_u, inv_k, inv_u, weights_mat)
+
+    monkeypatch.setattr(mod, "_exact_weighted_aurocs_from_weights", _spy_exact)
 
     res = mod._stratified_group_bootstrap_unknown(
         gk, ek, ek, 0.35, 0.35, gu, eu, eu,
@@ -93,13 +102,28 @@ def test_stratified_bootstrap_preserves_strata_counts_and_shared_weights():
     )
     assert res["auroc_method"] == "exact_tie_aware_mann_whitney_unquantized"
     assert res["strata"] == {
-        "n_shared_groups": 1,
+        "n_shared_groups": 2,
         "n_known_only_groups": 3,
         "n_unknown_only_groups": 2,
     }
-    assert res["n_known_groups"] == 4
-    assert res["n_unknown_groups"] == 3
-    assert res["n_union_groups"] == 6
+    assert res["n_known_groups"] == 5
+    assert res["n_unknown_groups"] == 4
+    assert res["n_union_groups"] == 7
+
+    # Inspect the actual bootstrap weight matrix W and mapped shared-pair indices
+    assert len(captured) == 2
+    inv_k, inv_u, W = captured[0]
+    assert W.shape == (7, 25)
+    # Shared groups (10, 11) map to indices 0, 1 in BOTH known and unknown lookups,
+    # ensuring identical resampling weights across known and unknown observations.
+    assert np.array_equal(inv_k[:2], [0, 1])
+    assert np.array_equal(inv_u[:2], [0, 1])
+    assert np.array_equal(W[inv_k[:2], :], W[inv_u[:2], :])
+    # Verify non-trivial coupling and exact stratum cluster counts per replicate
+    assert (W[:2, :].max(axis=0) == 2).any()  # shared weights vary across replicates
+    assert np.all(W[:2, :].sum(axis=0) == 2)
+    assert np.all(W[2:5, :].sum(axis=0) == 3)
+    assert np.all(W[5:, :].sum(axis=0) == 2)
     # Deterministic sanity: unknown strictly > known here -> AUROC = 1.0 across all replicates
     assert res["unknown_auroc_entropy"]["boot_mean"] == 1.0
     assert res["unknown_auroc_entropy"]["ci95_lo"] == 1.0

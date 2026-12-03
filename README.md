@@ -32,13 +32,13 @@ Modern machine learning-based Network Intrusion Detection Systems (NIDS) routine
 
 All numbers are produced deterministically from stored model predictions and verifiable via serialized manifests in [`outputs/metrics/`](outputs/metrics/):
 
-| Model Family | Task | Test Flows | Macro-F1 | MCC | Calibrated ECE | Error Detection AUROC | Held-Out Isolation AUROC | Selective Automation @ 1% Risk |
-|---|---|---|---|---|---|---|---|---|
-| **Random Forest** | Binary | 3,199,345 | **0.9939** | **0.9878** | **0.0049** *(0.49%)* | **0.9948** | **0.8194** | **100.0%** |
-| **LightGBM** | Binary | 3,199,345 | **0.9945** | **0.9891** | **0.0050** *(0.50%)* | **0.9768** | **0.7903** | **100.0%** |
-| **Random Forest** | Multiclass | 3,199,345 | **0.6183** *(W-F1: 0.985)* | **0.9813** | **0.0091** *(0.91%)* | **0.9606** | **0.9208** | **98.66%** |
-| **LightGBM** | Multiclass | 3,199,345 | 0.4666 *(W-F1: 0.735)* | 0.6952 | **0.1781** *(17.8%)* | 0.4921 | 0.5159 | 2.55% |
-| **Logistic Regression** | Binary | 3,199,345 | 0.7099 | 0.4917 | 0.1863 *(18.6%)* | 0.8786 | 0.3470 | 0.03% |
+| Model Family | Task | Test Flows | Macro-F1 | MCC | Calibrated ECE | Error Detection AUROC | Held-Out Isolation AUROC | Retrospective Test-Curve Coverage @ 1% Risk | Val-Calibrated Test Coverage (Test Risk) |
+|---|---|---|---|---|---|---|---|---|---|
+| **Random Forest** | Binary | 3,199,345 | **0.9939** | **0.9878** | **0.0049** *(0.49%)* | **0.9948** | **0.8194** | **100.0%** | **99.56%** *(0.1757% risk)* |
+| **LightGBM** | Binary | 3,199,345 | **0.9945** | **0.9891** | **0.0050** *(0.50%)* | **0.9768** | **0.7903** | **100.0%** | **99.89%** *(0.2888% risk)* |
+| **Random Forest** | Multiclass | 3,199,345 | **0.6183** *(W-F1: 0.985)* | **0.9813** | **0.0091** *(0.91%)* | **0.9606** | **0.9208** | **98.66%** | **95.20%** *(0.3073% risk)* |
+| **LightGBM** | Multiclass | 3,199,345 | 0.4666 *(W-F1: 0.735)* | 0.6952 | **0.1781** *(17.8%)* | 0.4921 | 0.5159 | 2.55% | 0.00% *(full deferral)* |
+| **Logistic Regression** | Binary | 3,199,345 | 0.7099 | 0.4917 | 0.1863 *(18.6%)* | 0.8786 | 0.3470 | 0.03% | 0.00% *(full deferral)* |
 
 * **Zero-Shot Cross-Dataset Transfer (`NF-ToN-IoT-v2 → NF-UNSW-NB15-v2`):** Deploying models trained on IoT traffic directly onto 2.39M flows of an enterprise network causes classification to collapse (`MCC ≈ 0`), while triggering a **14.2× predictive entropy surge for Random Forest (`0.0408 → 0.5799`, deferring 78.1% of foreign flows)** and **6.5× for LightGBM (`0.0355 → 0.2316`, deferring 27.2% with 6× higher error rate on deferred traffic)**.
 * **Offline Batch-Inference CPU Efficiency (Windows 11, 8 logical cores, 7.65 GB usable RAM, 50k batch; excludes live packet capture or SOC integration):** Including preprocessing, temperature scaling, and entropy scoring, pipeline throughput is **106k–143k flows/sec** (`9.42 µs` binary / `7.00 µs` multiclass) for Random Forest, **61.7k flows/sec** (`16.20 µs`) for LightGBM binary, and **355k flows/sec** (`2.82 µs`) for Logistic Regression binary.
@@ -88,7 +88,7 @@ flowchart TD
     CALIB --> UNCERTAIN["Uncertainty & Drift Signals<br/>(Entropy, 1-MSP, Margin + PSI / JS)"]
     UNCERTAIN --> POLICY{"2-Way Selective Deferral Gate<br/>(Confidence >= tau?)"}
     
-    POLICY -- "Accept (98.66% @ 1% Risk)" --> AUTO["ACCEPT: AUTOMATED DECISION<br/>(0.0092% Error @ 80% Coverage)"]
+    POLICY -- "Accept (95.20% @ 0.31% Test Risk)" --> AUTO["ACCEPT: AUTOMATED DECISION<br/>(0.0092% Error @ 80% Coverage)"]
     POLICY -- "Defer (High Uncertainty)" --> REVIEW["DEFER: ANALYST REVIEW / SHIFT ALERT<br/>(98.3% Errors in Top 5% | 14.2x UNSW Surge)"]
     
     style RAW fill:#f8f9fa,stroke:#343a40
