@@ -28,6 +28,7 @@ import numpy as np
 import pandas as pd
 import psutil
 import scipy
+from scipy import sparse
 import sklearn
 from sklearn.metrics import (
     average_precision_score,
@@ -108,7 +109,7 @@ def _topk_error_capture(score: np.ndarray, is_error: np.ndarray, fracs=(0.01, 0.
 
 
 def _histogram_auc(pos_hist: np.ndarray, neg_hist: np.ndarray) -> float:
-    """Exact AUROC from aligned histograms (higher bin index = higher score)."""
+    """Histogram-approximated AUROC from fixed-bin aligned histograms (higher bin index = higher score)."""
     total_pos = float(pos_hist.sum())
     total_neg = float(neg_hist.sum())
     if total_pos == 0 or total_neg == 0:
@@ -356,6 +357,152 @@ def _union_group_bootstrap_unknown(
         "n_unknown_groups": int(len(uu_raw)),
         "n_union_groups": int(n_union),
         "n_shared_known_unknown_groups": n_shared,
+        "n_known_flows": int(len(ent_known)),
+        "n_unknown_flows": int(len(ent_unk)),
+        "unknown_auroc_entropy": _ci(auc_ent),
+        "unknown_auroc_1m_msp": _ci(auc_msp),
+        "unknown_recall_at_val_5pct_fpr_entropy": _ci(rec_ent),
+        "known_fpr_at_val_5pct_fpr_entropy": _ci(fpr_ent),
+        "unknown_recall_at_val_5pct_fpr_1m_msp": _ci(rec_msp),
+        "known_fpr_at_val_5pct_fpr_1m_msp": _ci(fpr_msp),
+    }
+
+
+def _exact_weighted_aurocs_from_weights(
+    s_known: np.ndarray,
+    s_unk: np.ndarray,
+    inv_k: np.ndarray,
+    inv_u: np.ndarray,
+    weights_mat: np.ndarray,
+) -> np.ndarray:
+    """Exact tie-aware Mann-Whitney AUROC across bootstrap group-weight matrix W (n_groups, n_boot)."""
+    n_groups, n_boot = weights_mat.shape
+    scores = np.concatenate([s_known, s_unk])
+    uniq_s, blk_id = np.unique(scores, return_inverse=True)
+    n_blocks = len(uniq_s)
+    n_k = len(s_known)
+
+    u_neg = sparse.coo_matrix(
+        (np.ones(n_k, dtype=np.float64), (blk_id[:n_k], inv_k)),
+        shape=(n_blocks, n_groups),
+    ).tocsr()
+    u_pos = sparse.coo_matrix(
+        (np.ones(len(s_unk), dtype=np.float64), (blk_id[n_k:], inv_u)),
+        shape=(n_blocks, n_groups),
+    ).tocsr()
+
+    aucs = np.empty(n_boot, dtype=np.float64)
+    batch = max(1, min(50, 20_000_000 // max(n_blocks, 1)))
+    for i in range(0, n_boot, batch):
+        wc = weights_mat[:, i : i + batch]
+        p_mat = u_pos @ wc
+        n_mat = u_neg @ wc
+        c_neg = np.cumsum(n_mat, axis=0) - n_mat
+        tot_p = p_mat.sum(axis=0)
+        tot_n = n_mat.sum(axis=0)
+        den = tot_p * tot_n
+        num = np.sum(p_mat * (c_neg + 0.5 * n_mat), axis=0)
+        aucs[i : i + batch] = np.where(den > 0, num / np.where(den > 0, den, 1.0), np.nan)
+
+    del u_neg, u_pos, uniq_s, blk_id, scores
+    gc.collect()
+    return aucs
+
+
+def _stratified_group_bootstrap_unknown(
+    group_known: np.ndarray,
+    ent_known: np.ndarray,
+    msp_known: np.ndarray,
+    thr_ent: float,
+    thr_msp: float,
+    group_unk: np.ndarray,
+    ent_unk: np.ndarray,
+    msp_unk: np.ndarray,
+    methodology: str,
+    n_boot: int = N_BOOT,
+    seed: int = BOOT_SEED,
+) -> dict[str, Any]:
+    """Three-stratum host-pair cluster bootstrap with exact unquantized tie-aware AUROC.
+
+    Strata preserve exact sample composition per replicate while keeping shared-pair
+    weights identical across known and unknown observations:
+      1. shared_ids: resampled jointly with Multinomial(n_shared, 1/n_shared)
+      2. known_only_ids: resampled independently with Multinomial(n_known_only, 1/n_known_only)
+      3. unk_only_ids: resampled independently with Multinomial(n_unk_only, 1/n_unk_only)
+    When n_shared == 0 (strictly disjoint evaluation), strata 2 and 3 reduce to
+    independent resamples preserving both exact group counts.
+    """
+    uk_raw = np.unique(group_known)
+    uu_raw = np.unique(group_unk)
+    shared_ids = np.intersect1d(uk_raw, uu_raw)
+    known_only_ids = np.setdiff1d(uk_raw, shared_ids)
+    unk_only_ids = np.setdiff1d(uu_raw, shared_ids)
+
+    n_shared = int(len(shared_ids))
+    n_known_only = int(len(known_only_ids))
+    n_unk_only = int(len(unk_only_ids))
+
+    union_ids = np.concatenate([shared_ids, known_only_ids, unk_only_ids])
+    n_union = len(union_ids)
+    sort_ord = np.argsort(union_ids)
+    union_sorted = union_ids[sort_ord]
+
+    inv_k = sort_ord[np.searchsorted(union_sorted, group_known)]
+    inv_u = sort_ord[np.searchsorted(union_sorted, group_unk)]
+
+    rng = np.random.default_rng(seed)
+    weights_mat = np.zeros((n_union, n_boot), dtype=np.float64)
+    if n_shared > 0:
+        weights_mat[:n_shared, :] = rng.multinomial(
+            n_shared, np.full(n_shared, 1.0 / n_shared), size=n_boot
+        ).T
+    if n_known_only > 0:
+        weights_mat[n_shared : n_shared + n_known_only, :] = rng.multinomial(
+            n_known_only, np.full(n_known_only, 1.0 / n_known_only), size=n_boot
+        ).T
+    if n_unk_only > 0:
+        weights_mat[n_shared + n_known_only :, :] = rng.multinomial(
+            n_unk_only, np.full(n_unk_only, 1.0 / n_unk_only), size=n_boot
+        ).T
+
+    auc_ent = _exact_weighted_aurocs_from_weights(ent_known, ent_unk, inv_k, inv_u, weights_mat)
+    auc_msp = _exact_weighted_aurocs_from_weights(msp_known, msp_unk, inv_k, inv_u, weights_mat)
+
+    k_n = np.bincount(inv_k, minlength=n_union).astype(np.float64)
+    u_n = np.bincount(inv_u, minlength=n_union).astype(np.float64)
+    k_fp_ent = np.bincount(inv_k, weights=(ent_known > thr_ent).astype(np.float64), minlength=n_union).astype(np.float64)
+    u_tp_ent = np.bincount(inv_u, weights=(ent_unk > thr_ent).astype(np.float64), minlength=n_union).astype(np.float64)
+    k_fp_msp = np.bincount(inv_k, weights=(msp_known > thr_msp).astype(np.float64), minlength=n_union).astype(np.float64)
+    u_tp_msp = np.bincount(inv_u, weights=(msp_unk > thr_msp).astype(np.float64), minlength=n_union).astype(np.float64)
+
+    denom_u = weights_mat.T @ u_n
+    denom_k = weights_mat.T @ k_n
+    rec_ent = np.where(denom_u > 0, (weights_mat.T @ u_tp_ent) / np.where(denom_u > 0, denom_u, 1.0), np.nan)
+    fpr_ent = np.where(denom_k > 0, (weights_mat.T @ k_fp_ent) / np.where(denom_k > 0, denom_k, 1.0), np.nan)
+    rec_msp = np.where(denom_u > 0, (weights_mat.T @ u_tp_msp) / np.where(denom_u > 0, denom_u, 1.0), np.nan)
+    fpr_msp = np.where(denom_k > 0, (weights_mat.T @ k_fp_msp) / np.where(denom_k > 0, denom_k, 1.0), np.nan)
+
+    def _ci(arr: np.ndarray) -> dict[str, float]:
+        valid = arr[np.isfinite(arr)]
+        return {
+            "boot_mean": float(np.mean(valid)),
+            "boot_std": float(np.std(valid)),
+            "ci95_lo": float(np.quantile(valid, 0.025)),
+            "ci95_hi": float(np.quantile(valid, 0.975)),
+        }
+
+    return {
+        "bootstrap_methodology": methodology,
+        "auroc_method": "exact_tie_aware_mann_whitney_unquantized",
+        "n_boot": int(n_boot),
+        "n_known_groups": int(len(uk_raw)),
+        "n_unknown_groups": int(len(uu_raw)),
+        "n_union_groups": int(n_union),
+        "strata": {
+            "n_shared_groups": n_shared,
+            "n_known_only_groups": n_known_only,
+            "n_unknown_only_groups": n_unk_only,
+        },
         "n_known_flows": int(len(ent_known)),
         "n_unknown_flows": int(len(ent_unk)),
         "unknown_auroc_entropy": _ci(auc_ent),
@@ -797,6 +944,28 @@ def main() -> None:
             msp_unk_ood[unk_disjoint_mask],
             methodology="strictly_disjoint_unknown_host_pair_bootstrap",
         )
+        boot_unk_strat_joint = _stratified_group_bootstrap_unknown(
+            test_groups,
+            ent_raw,
+            msp_test_ood,
+            thr_ent,
+            thr_msp,
+            unk_groups,
+            ent_unk,
+            msp_unk_ood,
+            methodology="three_stratum_joint_host_pair_multinomial_bootstrap",
+        )
+        boot_unk_strat_disjoint = _stratified_group_bootstrap_unknown(
+            test_groups,
+            ent_raw,
+            msp_test_ood,
+            thr_ent,
+            thr_msp,
+            unk_groups[unk_disjoint_mask],
+            ent_unk[unk_disjoint_mask],
+            msp_unk_ood[unk_disjoint_mask],
+            methodology="two_sample_strictly_disjoint_host_pair_bootstrap",
+        )
         s_disj = np.concatenate([ent_raw, ent_unk[unk_disjoint_mask]])
         y_disj = np.concatenate([np.zeros(len(ent_raw)), np.ones(int(unk_disjoint_mask.sum()))])
         s_ovlp = np.concatenate([ent_raw, ent_unk[~unk_disjoint_mask]])
@@ -825,6 +994,8 @@ def main() -> None:
             "group_bootstrap_95ci": boot_unk,
             "joint_union_bootstrap_95ci": boot_unk_joint,
             "disjoint_only_bootstrap_95ci": boot_unk_disjoint,
+            "stratified_joint_bootstrap_95ci": boot_unk_strat_joint,
+            "stratified_disjoint_bootstrap_95ci": boot_unk_strat_disjoint,
         })
 
         del p_val, p_test, p_test_cal, p_unk
