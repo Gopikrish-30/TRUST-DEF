@@ -71,6 +71,6 @@ Sensitive raw traffic is not stored unnecessarily.
 
 ## 6. Operational-response caveat
 
-The decision policy (ACCEPT / REVIEW / ABSTAIN) is evaluated **offline as a policy
+The decision policy (`ACCEPT` / `DEFER` 2-way selective gate) is evaluated **offline as a policy
 simulation**. A predicted attack does not trigger any real network action. No part
 of this project connects to, scans, or modifies live infrastructure.

@@ -34,8 +34,11 @@ A conventional IDS maps a flow record `x` to a predicted class and probability
 4. **Unknown-attack (open-set) scoring** — is this flow from an attack family the
    model was never trained on?
 
-These feed a **trust-aware selective decision policy**: ACCEPT, REVIEW, or
-ABSTAIN. Every decision is written to a tamper-evident forensic event log.
+These feed a **two-way selective decision policy**: `ACCEPT` (high-trust
+predictions) or `DEFER` (uncertain / shifted predictions routed for fallback or
+analyst triage). A tamper-evident SHA-256 hash-chained `evidence_log` module is
+implemented and unit-tested as a standalone prototype, though it is not yet
+dispatched by the main CLI experiment runner.
 
 It is a **defensive, offline research study** on public benchmark data. It does
 not connect to, scan, or act on any live network.
@@ -64,12 +67,22 @@ confidence — and be allowed to abstain.
 
 ### 2.3 Hypotheses (to be tested, not assumed)
 
-- **H1** Post-hoc calibration lowers calibration error on an untouched set.
-- **H2** Uncertainty / drift signals separate unreliable cases better than raw
-  confidence alone under shift and unknown-attack conditions.
-- **H3** At a fixed coverage, a selective policy has lower error among accepted
-  predictions than accepting everything.
-- **H4** The trustworthiness components add measurable (quantified) overhead.
+- **H1** Post-hoc probability calibration (temperature scaling) lowers
+  calibration error (`ECE`/`NLL`) on an untouched set when raw probabilities
+  are miscalibrated.
+- **H2** Predictive uncertainty separates in-distribution classification errors
+  from correct predictions under leakage-free evaluation.
+- **H3** Held-out attack families and cross-dataset distribution shift trigger
+  elevated predictive uncertainty relative to known in-distribution test flows.
+- **H4** A two-way selective deferral policy (`ACCEPT` vs. `DEFER`) lowers
+  accepted error relative to full automation, and is compared against a
+  weighted composite score (`decision_policy.py`, currently with `drift=0`).
+
+Supporting (non-`H1–H4`) analyses quantify feature-corruption sensitivity and
+offline batch-inference efficiency (50k-flow latency, throughput, and loaded
+process RSS), evaluated on the full-scale Windows `seed 42` run with
+500-replicate host-pair cluster bootstrap 95% CIs rather than multi-seed
+averages.
 
 ### 2.4 The honesty discipline (built into the code)
 
@@ -116,7 +129,7 @@ Narrow, defensible claim (to be confirmed by the Phase-1 literature audit):
 | Calibration data | often test | dedicated calibration partition |
 | Cross-dataset | ad-hoc column mapping | identical 43-feature NetFlow v2 schema |
 | Leakage control | rarely explicit | identifiers + TTL dropped, documented, unit-tested |
-| Decision output | class | ACCEPT / REVIEW / ABSTAIN + forensic log |
+| Decision output | class | ACCEPT / DEFER (2-way gate; prototype forensic log in `evidence_log.py`) |
 
 ### 3.4 Difference from the authors' prior work
 
@@ -214,8 +227,8 @@ as the **grouping key** for leakage-aware splitting. See `data_dictionary.md`.
                               |               risk–coverage curves; AURC; trust vs
                               |               raw-confidence baseline
                               v
-                    [11] evidence_log         append-only JSONL, SHA-256 hash chain
-                              |               (tamper-evident; not sensor-authenticating)
+                    [11] evidence_log         prototype append-only JSONL, SHA-256 hash chain
+                              |               (unit-tested; not CLI-dispatched)
                               v
                      outputs/ metrics, predictions, figures, tables
                               |
@@ -248,13 +261,16 @@ as the **grouping key** for leakage-aware splitting. See `data_dictionary.md`.
 | `efficiency.py` | Phase 10 latency/throughput/memory/overhead |
 | `run.py` | CLI entry point dispatching every stage |
 
-### 5.2 Trust score
+### 5.2 Trust score & decision policy
 
-`T(x) = w_c·C + w_u·(1−Ũ) + w_d·(1−D̃) + w_o·(1−Õ)`, components normalised to
-[0,1] using **train/validation statistics only**. The simpler **two-stage policy**
-(calibrated confidence + independent drift/OOD abstention) is the preferred default
-and the weighted score is compared against it. If the weighted score does not win,
-we report that and prefer the simpler policy.
+The primary decision policy is a **two-way selective gate** (`ACCEPT` vs. `DEFER`)
+using calibrated confidence (`MSP` or predictive entropy) thresholded on the
+validation partition. While `drift.py` implements standalone covariate monitoring
+(PSI / KS / Wasserstein), `weighted_trust_score` in `decision_policy.py` fixes
+the drift term to zero (`drift=0`) and sets `ood=1−MSP` during selective
+benchmarking. Because the composite score performs equivalently or slightly worse
+than raw `MSP`, we report this negative finding explicitly and default to the
+simpler raw `MSP` gate.
 
 ---
 

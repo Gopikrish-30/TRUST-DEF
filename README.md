@@ -41,7 +41,7 @@ All numbers are produced deterministically from stored model predictions and ver
 | **Logistic Regression** | Binary | 3,199,345 | 0.7099 | 0.4917 | 0.1863 *(18.6%)* | 0.8786 | 0.3470 | 0.03% |
 
 * **Zero-Shot Cross-Dataset Transfer (`NF-ToN-IoT-v2 → NF-UNSW-NB15-v2`):** Deploying models trained on IoT traffic directly onto 2.39M flows of an enterprise network causes classification to collapse (`MCC ≈ 0`), while triggering a **14.2× predictive entropy surge for Random Forest (`0.0408 → 0.5799`, deferring 78.1% of foreign flows)** and **6.5× for LightGBM (`0.0355 → 0.2316`, deferring 27.2% with 6× higher error rate on deferred traffic)**.
-* **End-to-End CPU Efficiency (Windows 11, 8 logical cores, 7.65 GB usable RAM, 50k batch):** Including preprocessing, temperature scaling, and entropy scoring, throughput is **106k–143k flows/sec** (`9.42 µs` binary / `7.00 µs` multiclass) for Random Forest, **61.7k flows/sec** (`16.20 µs`) for LightGBM binary, and **355k flows/sec** (`2.82 µs`) for Logistic Regression binary.
+* **Offline Batch-Inference CPU Efficiency (Windows 11, 8 logical cores, 7.65 GB usable RAM, 50k batch; excludes live packet capture or SOC integration):** Including preprocessing, temperature scaling, and entropy scoring, pipeline throughput is **106k–143k flows/sec** (`9.42 µs` binary / `7.00 µs` multiclass) for Random Forest, **61.7k flows/sec** (`16.20 µs`) for LightGBM binary, and **355k flows/sec** (`2.82 µs`) for Logistic Regression binary.
 
 ---
 
@@ -64,13 +64,16 @@ Without access to ground-truth labels, uncertainty strongly separates errors fro
 - Random Forest multiclass achieves **`0.9733`** margin AUROC (`0.9606` entropy AUROC), with `1−MSP` catching **`81.1%`** of errors in the top `5%`.
 
 ### 4. Held-Out Attack Family Isolation (Hypothesis H3)
-Evaluated on **`1,397,074` flows** from two held-out attack families (`dos`: `712,609`; `injection`: `684,465`) excluded from training, calibration, and validation:
+Evaluated on **`1,397,074` flows** (`256` host pairs) from two held-out attack families (`dos`: `712,609`; `injection`: `684,465`) excluded from training, calibration, and validation:
 - Multiclass Random Forest ranks held-out flows with AUROC **`0.9208`** (entropy) / **`0.9261`** (`1−MSP`), driven strongly by `injection` (`44.5%` recall at the 5% validation FPR threshold, `75.5%` at oracle 5% test FPR), whereas `dos` blends into known classes (`10.1%` missed as `Benign`, `72.9%` mapped to `mitm`, `4.4%–13.2%` flagged at validation threshold).
 - Overall recall at the validation 5%-FPR threshold is modest (`12%–29%`) because class-mix shift between validation (`53.1%` Benign) and test (`18.4%` Benign) shifted the realised test FPR to `0.3%–2.0%`.
+- **Host-pair overlap audit:** Because held-out attack rows are removed before group splitting of known classes, `94` of the `256` held-out host pairs (`1,352,794` flows, `96.83%`) also appear in known partitions (`train`: `62`, `calibration`: `8`, `validation`: `13`, `test`: `11`). Evaluating strictly on the **`162` disjoint pairs (`44,280` flows, `3.17%`)** confirms that entropy separation does not rely on leaked host pairs: multiclass Random Forest reaches **`0.9469`** entropy AUROC (`0.2812` AUPRC) and binary Random Forest reaches **`0.9891`** entropy AUROC (`0.4416` AUPRC; lower AUPRC reflects the `1.37%` disjoint base rate).
 
 ### 5. Selective Risk-Coverage Decision Policy (Hypothesis H4)
-- At a `1%` risk ceiling, multiclass Random Forest automates **`98.66%`** of traffic via raw MSP (`AURC = 0.000570`). Deferring the top `20%` most uncertain flows (`80%` coverage) reduces residual error from `1.49%` to **`0.0092%`**.
-- **Negative finding on composite score:** In `decision_policy.py`, `weighted_trust_score` currently sets `drift=0` and `ood=1−MSP`, and performs equivalently or slightly worse than raw `MSP` (`0.000606` vs. `0.000570` on multiclass RF).
+- **Retrospective test-curve bound:** Across the test risk–coverage curve (`coverage_at_risk`), multiclass Random Forest can automate up to **`98.66%`** of traffic (`AURC = 0.000570`) while staying under a `1%` error ceiling; deferring the top `20%` most uncertain flows (`80%` coverage) reduces residual error from `1.49%` to **`0.0092%`**.
+- **Untouched validation-calibrated gate (`ACCEPT` vs. `DEFER`):** Calibrating the `≤1%` risk threshold strictly on validation (`τ_val = 0.825032`, `87.32%` validation coverage) and applying it untouched to the `3.20M` test set automates **`95.20%`** of traffic at **`0.307%` (`0.00307`) test risk** (`99.56%` at `0.176%` risk for binary RF; `99.89%` at `0.289%` risk for binary LightGBM).
+- **Negative finding on composite score & drift decoupling:** `drift.py` is implemented as a standalone covariate-monitoring module, whereas `weighted_trust_score` in `decision_policy.py` sets `drift=0` and `ood=1−MSP` and performs equivalently or slightly worse than raw `MSP` (`0.000606` vs. `0.000570` on multiclass RF).
+- **Scope notes:** Full-scale Windows runs use `seed 42` with 500-replicate host-pair cluster bootstrap 95% CIs (not multi-seed averages); `evidence_log.py` is a unit-tested SHA-256 hash-chain prototype not invoked by the main CLI; and throughput benchmarks measure offline 50k-flow batch inference rather than live packet capture.
 
 ---
 

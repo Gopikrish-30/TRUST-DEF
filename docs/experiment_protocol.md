@@ -46,7 +46,9 @@ Partitions: **train** (fit), **calibration** (calibration + thresholds),
 - Compare raw-confidence thresholding vs trust score; thresholds/normalisers from
   **validation**; curves on **test**.
 - **Metrics:** risk–coverage curve, AURC (lower better), risk at fixed coverage
-  (0.8), coverage at fixed risk (0.01), fraction sent to review. Hypothesis H3.
+  (0.8), coverage at fixed risk (0.01; reporting both the test-curve bound and
+  the untouched validation-calibrated operating point), fraction deferred
+  (2-way `ACCEPT`/`DEFER` gate). Hypothesis **H4**.
 - Reports `trust_improves_over_baseline` boolean (the decision gate).
 
 ## Experiment H — Cross-dataset generalisation (`cross_dataset.py`)
@@ -57,12 +59,18 @@ Partitions: **train** (fit), **calibration** (calibration + thresholds),
 - Variants: baseline; +calibration; +uncertainty; +drift/OOD; +trust policy; and
   leave-one-component-out.
 - **Metrics:** macro-F1/MCC, calibration, unknown-attack AUROC, risk at coverage,
-  plus latency, throughput, loaded RSS memory, model size (Hypothesis H4).
+  plus offline batch-inference latency, throughput, loaded RSS memory, and model
+  size (50k-flow batch; excludes live packet capture or SOC integration; supporting
+  operational benchmarks alongside `H1–H4`).
 
 ---
 
 ## Statistical reporting
-- Multiple seeds; report mean and standard deviation.
+- Full-scale Windows (`16.94M`) evaluation uses `seed 42` paired with
+  500-replicate `(src_ip, dst_ip)` host-pair cluster bootstrap 95% confidence
+  intervals (earlier small-scale development sweeps used multiple seeds and are
+  archived separately; full-scale results must not be reported as multi-seed
+  averages).
 - Bootstrap confidence intervals for key metrics where appropriate.
 - Predefine the primary comparison to avoid cherry-picking.
 - Report negative results and cases where trust signals fail.
