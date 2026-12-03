@@ -274,12 +274,17 @@ def _group_bootstrap_unknown(
 
 
 def _load_host_pairs_and_batch(config: Config, test_idx: np.ndarray, unk_idx: np.ndarray, batch_size: int = 50000):
-    """Chunked low-memory read of host-pair IDs (2 columns) and 50k raw batch (prefix nrows)."""
+    """Chunked low-memory read of host-pair IDs (all splits for overlap check) and 50k raw batch."""
     t0 = time.perf_counter()
     csv_path = config.raw_csv_path()
     n_rows = 16940496
+    splits = np.load(config.path("manifests_dir") / f"splits_{config['dataset']['name']}.npz")
 
-    # Map row_idx -> slot in concatenated [test_idx, unk_idx]
+    part_names = ("train", "calibration", "validation", "test", "unknown_holdout")
+    row_part = np.full(n_rows, -1, dtype=np.int8)
+    for pid, pname in enumerate(part_names):
+        row_part[splits[pname]] = pid
+
     slot_map = np.full(n_rows, -1, dtype=np.int32)
     n_test = len(test_idx)
     slot_map[test_idx] = np.arange(n_test, dtype=np.int32)
@@ -287,19 +292,33 @@ def _load_host_pairs_and_batch(config: Config, test_idx: np.ndarray, unk_idx: np
 
     pair_to_id: dict[str, int] = {}
     all_codes = np.empty(n_test + len(unk_idx), dtype=np.int32)
+    part_pair_sets: dict[str, set[str]] = {p: set() for p in part_names}
+    unk_pair_strings = np.empty(len(unk_idx), dtype=object)
+    unk_slot = np.full(n_rows, -1, dtype=np.int32)
+    unk_slot[unk_idx] = np.arange(len(unk_idx), dtype=np.int32)
 
     offset = 0
     for chunk in pd.read_csv(csv_path, usecols=["IPV4_SRC_ADDR", "IPV4_DST_ADDR"], chunksize=1_000_000, low_memory=False):
         m = len(chunk)
+        pairs_arr = (
+            chunk["IPV4_SRC_ADDR"].astype(str) + "|" + chunk["IPV4_DST_ADDR"].astype(str)
+        ).to_numpy()
+
+        pids = row_part[offset : offset + m]
+        for pid, pname in enumerate(part_names):
+            pm = pids == pid
+            if pm.any():
+                part_pair_sets[pname].update(pairs_arr[pm].tolist())
+
+        us = unk_slot[offset : offset + m]
+        um = us >= 0
+        if um.any():
+            unk_pair_strings[us[um]] = pairs_arr[um]
+
         slots = slot_map[offset : offset + m]
         mask = slots >= 0
         if mask.any():
-            sub_pairs = (
-                chunk["IPV4_SRC_ADDR"].iloc[mask].astype(str)
-                + "|"
-                + chunk["IPV4_DST_ADDR"].iloc[mask].astype(str)
-            ).to_numpy()
-            # Vectorize per-chunk unique mapping into global pair_to_id
+            sub_pairs = pairs_arr[mask]
             uniq_p, inv_p = np.unique(sub_pairs, return_inverse=True)
             local_gids = np.array(
                 [pair_to_id.setdefault(p, len(pair_to_id)) for p in uniq_p.tolist()],
@@ -308,10 +327,38 @@ def _load_host_pairs_and_batch(config: Config, test_idx: np.ndarray, unk_idx: np
             all_codes[slots[mask]] = local_gids[inv_p]
         offset += m
 
-    del slot_map
+    del slot_map, row_part, unk_slot
     gc.collect()
     test_groups = all_codes[:n_test]
     unk_groups = all_codes[n_test:]
+
+    all_known_pairs = (
+        part_pair_sets["train"]
+        | part_pair_sets["calibration"]
+        | part_pair_sets["validation"]
+        | part_pair_sets["test"]
+    )
+    ov_any = part_pair_sets["unknown_holdout"] & all_known_pairs
+    unk_counts = pd.Series(unk_pair_strings).value_counts().to_dict()
+    disjoint_mask = np.array([p not in ov_any for p in unk_pair_strings], dtype=bool)
+    per_part_ov = {}
+    for p in ("train", "calibration", "validation", "test"):
+        ov_p = part_pair_sets["unknown_holdout"] & part_pair_sets[p]
+        per_part_ov[p] = {
+            "pairs": len(ov_p),
+            "flows": int(sum(unk_counts[x] for x in ov_p)),
+        }
+    overlap_summary = {
+        "total_unknown_pairs": len(part_pair_sets["unknown_holdout"]),
+        "total_unknown_flows": int(len(unk_idx)),
+        "overlap_with_any_known_pairs": len(ov_any),
+        "overlap_with_any_known_flows": int((~disjoint_mask).sum()),
+        "overlap_with_any_known_pct": float((~disjoint_mask).mean() * 100.0),
+        "strictly_disjoint_pairs": len(part_pair_sets["unknown_holdout"] - all_known_pairs),
+        "strictly_disjoint_flows": int(disjoint_mask.sum()),
+        "strictly_disjoint_pct": float(disjoint_mask.mean() * 100.0),
+        "per_partition_overlap": per_part_ov,
+    }
 
     # 2. Read only up to the 50,000th sorted test row for raw_batch
     sorted_first = np.sort(test_idx)[:batch_size]
@@ -323,7 +370,7 @@ def _load_host_pairs_and_batch(config: Config, test_idx: np.ndarray, unk_idx: np
 
     elapsed = time.perf_counter() - t0
     print(f"[CSV pass] Done in {elapsed:.1f}s; unique test/holdout pairs={len(pair_to_id):,}; batch={raw_batch.shape}", flush=True)
-    return test_groups, unk_groups, raw_batch
+    return test_groups, unk_groups, raw_batch, disjoint_mask, overlap_summary
 
 
 def main() -> None:
@@ -340,7 +387,9 @@ def main() -> None:
         ref_unk_idx = d["index"]
         unk_family_labels = d["y_true"].astype(str)
 
-    test_groups, unk_groups, raw_batch = _load_host_pairs_and_batch(config, ref_test_idx, ref_unk_idx, batch_size=50000)
+    test_groups, unk_groups, raw_batch, unk_disjoint_mask, overlap_summary = _load_host_pairs_and_batch(
+        config, ref_test_idx, ref_unk_idx, batch_size=50000
+    )
 
     out: dict[str, Any] = {
         "metadata": {
@@ -350,6 +399,7 @@ def main() -> None:
             "n_unknown_holdout": int(len(ref_unk_idx)),
             "n_boot": N_BOOT,
             "entropy_unit": "nats (natural log)",
+            "unknown_holdout_host_pair_overlap": overlap_summary,
             "hardware": {
                 "platform": platform.platform(),
                 "machine": platform.machine(),
@@ -394,7 +444,7 @@ def main() -> None:
         print(f"[Audit] Processing {model_name}/{task}/seed{seed}...", flush=True)
 
         with np.load(art["partitions"]["validation"], allow_pickle=False) as d:
-            p_val = d["proba"].astype(np.float64)
+            p_val, preds_val, y_val = d["proba"].astype(np.float64), d["preds"].astype(str), d["y_true"].astype(str)
         with np.load(art["partitions"]["test"], allow_pickle=False) as d:
             p_test, preds_test, y_test, idx_test = (
                 d["proba"].astype(np.float64),
@@ -498,6 +548,28 @@ def main() -> None:
                 "accepted_benign_fpr": float((p_acc[is_ben_acc] != benign_label).mean()) if is_ben_acc.any() else None,
             }
 
+        # Validation-calibrated <=1% risk operating point applied untouched to test
+        msp_val = max_softmax_probability(p_val)
+        corr_val = (preds_val == y_val).astype(np.float64)
+        ord_v = np.argsort(-msp_val)
+        risk_v = 1.0 - np.cumsum(corr_val[ord_v]) / np.arange(1, len(corr_val) + 1)
+        ok_v = np.where(risk_v <= 0.01)[0]
+        if len(ok_v):
+            k_v = int(ok_v.max())
+            tau_val = float(msp_val[ord_v[k_v]])
+            val_cov = float((k_v + 1) / len(corr_val))
+            val_r = float(risk_v[k_v])
+        else:
+            tau_val, val_cov, val_r = 1.01, 0.0, None
+        acc_mask = msp_test >= tau_val
+        sel_extras["validation_calibrated_1pct_risk"] = {
+            "tau_val_msp": tau_val,
+            "val_coverage": val_cov,
+            "val_risk": val_r,
+            "test_coverage": float(acc_mask.mean()),
+            "test_risk": float(1.0 - correct_test[acc_mask].mean()) if acc_mask.any() else None,
+        }
+
         # Group bootstrap CIs on test
         boot_test = _group_bootstrap_metrics(
             test_groups, y_test_idx, preds_test_idx, len(classes), ent_raw, is_err.astype(np.float64)
@@ -550,6 +622,10 @@ def main() -> None:
             }
 
         boot_unk = _group_bootstrap_unknown(test_groups, ent_raw, unk_groups, ent_unk, thr_ent)
+        s_disj = np.concatenate([ent_raw, ent_unk[unk_disjoint_mask]])
+        y_disj = np.concatenate([np.zeros(len(ent_raw)), np.ones(int(unk_disjoint_mask.sum()))])
+        s_ovlp = np.concatenate([ent_raw, ent_unk[~unk_disjoint_mask]])
+        y_ovlp = np.concatenate([np.zeros(len(ent_raw)), np.ones(int((~unk_disjoint_mask).sum()))])
         out["unknown_holdout_breakdown"].append({
             "model": model_name,
             "task": task,
@@ -562,6 +638,14 @@ def main() -> None:
             },
             "overall_oracle_recall_entropy": float((ent_unk > thr_ent_oracle).mean()),
             "overall_oracle_recall_1m_msp": float((msp_unk_ood > thr_msp_oracle).mean()),
+            "host_pair_overlap_disjoint_eval": {
+                "disjoint_n": int(unk_disjoint_mask.sum()),
+                "disjoint_entropy_auroc": float(roc_auc_score(y_disj, s_disj)),
+                "disjoint_entropy_auprc": float(average_precision_score(y_disj, s_disj)),
+                "overlapping_n": int((~unk_disjoint_mask).sum()),
+                "overlapping_entropy_auroc": float(roc_auc_score(y_ovlp, s_ovlp)),
+                "overlapping_entropy_auprc": float(average_precision_score(y_ovlp, s_ovlp)),
+            },
             "per_family": per_fam,
             "group_bootstrap_95ci": boot_unk,
         })
