@@ -20,7 +20,7 @@
       "phase": 3,
       "name": "Grouped Leakage-Free Splitting & Preprocessing",
       "script": "src/trust_def/splitting.py, src/trust_def/preprocessing.py",
-      "target": "5-way host-pair partition + 1.40M zero-day holdout",
+      "target": "5-way host-pair partition + 1.40M held-out attack families (dos + injection)",
       "status": "COMPLETED",
       "artifact": "data/manifests/splits_NF-ToN-IoT-v2.npz, data/processed/preprocessor_NF-ToN-IoT-v2.joblib"
     },
@@ -76,17 +76,17 @@
       "phase": 10,
       "name": "Full Multi-Component Ablation & Efficiency",
       "script": "src/trust_def/ablation.py, src/trust_def/efficiency.py",
-      "target": "Leave-one-out ablation table & line-rate throughput",
+      "target": "Component ablation table, Windows end-to-end throughput & 500x bootstrap audit",
       "status": "COMPLETED",
-      "artifact": "outputs/metrics/ablation_NF-ToN-IoT-v2.json, outputs/metrics/efficiency_NF-ToN-IoT-v2.json"
+      "artifact": "outputs/metrics/ablation_NF-ToN-IoT-v2.json, outputs/metrics/efficiency_NF-ToN-IoT-v2.json, outputs/metrics/posthoc_windows_audit.json"
     },
     {
       "phase": 11,
-      "name": "Publication Artifacts & Camera-Ready Manuscript",
-      "script": "scripts/generate_publication_artifacts.py",
-      "target": "6 publication figures, 6 LaTeX tables, main.tex, references.bib",
+      "name": "Publication Artifacts & Working Manuscript",
+      "script": "scripts/generate_publication_artifacts.py, scripts/generate_architecture_diagram.py",
+      "target": "Architecture figure + 6 result figures, 6 LaTeX tables, main.tex, MANUSCRIPT.md",
       "status": "COMPLETED",
-      "artifact": "outputs/figures/, outputs/tables/, paper/manuscript/main.tex, paper/manuscript/MANUSCRIPT.md"
+      "artifact": "outputs/figures/, outputs/tables/, paper/manuscript/main.tex, paper/manuscript/MANUSCRIPT.md, RUN_PROVENANCE.md"
     }
   ]
 }

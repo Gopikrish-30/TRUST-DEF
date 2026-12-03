@@ -266,13 +266,13 @@ we report that and prefer the simpler policy.
 | 2 | Dataset audit | audit report, data dictionary | **done (verified on 16.9M flows)** |
 | 3 | Splits + preprocessing | split manifests, fitted transformer | **done (verified 5-way grouped split)** |
 | 4 | Baselines | baseline metrics table | **done (all 6 models trained & evaluated)** |
-| 5 | Calibration & uncertainty | ECE/Brier/NLL, error-detection | **done (ECE cut by >41%, 0.995 error AUROC)** |
+| 5 | Calibration & uncertainty | ECE/Brier/NLL, error-detection | **done (binary <0.85% pre-cal; multiclass RF 1.57%->0.91%; 0.995 error AUROC)** |
 | 6 | Drift & unknown-attack | shift + open-set results | **done (1.40M held-out attack AUROC 0.921)** |
-| 7 | Trust score & selective policy | risk–coverage analysis | **done (98.66% automation at 1% risk)** |
-| 8 | Robustness (controlled perturbations) | degradation curves | **done (feature sensitivity verified)** |
-| 9 | Cross-dataset (NF-UNSW-NB15-v2) | transfer results | **done (2.39M flows evaluated, 90x entropy surge)** |
-| 10 | Ablation & efficiency | ablation table, overhead | **done (unified ablation table + line-rate verified)** |
-| 11 | Reproducibility & manuscript | repo + draft | **done (figures, tables, main.tex & MANUSCRIPT.md)** |
+| 7 | Trust score & selective policy | risk–coverage analysis | **done (98.66% automation at 1% risk via MSP)** |
+| 8 | Robustness (controlled perturbations) | degradation curves | **done (Windows full-test sensitivity verified)** |
+| 9 | Cross-dataset (NF-UNSW-NB15-v2) | transfer results | **done (2.39M flows evaluated; 14.22x RF / 6.52x LGBM entropy surge)** |
+| 10 | Ablation & efficiency | ablation table, overhead | **done (Windows E2E 106k-143k flows/s RF; negative trust-score ablation documented)** |
+| 11 | Reproducibility & manuscript | repo + draft | **done (figures, tables, main.tex, MANUSCRIPT.md, RUN_PROVENANCE.md)** |
 
 All phases 1–11 are fully implemented, executed, and empirically verified on the full-scale datasets (NF-ToN-IoT-v2 and NF-UNSW-NB15-v2). See `docs/training_and_results_report.md` for complete results.
 
@@ -284,21 +284,18 @@ All phases 1–11 are fully implemented, executed, and empirically verified on t
   baseline), LightGBM (gradient-boosted; memory-friendly on CPU). MLP optional.
 - **Tasks:** binary (benign vs attack) and multiclass (benign + known attack
   families, with `dos` and `injection` held out as unknown).
-- **Seeds:** {13, 42, 2024} for repeated runs; report mean ± std.
+- **Seeds:** `{42}` on the full 16.94M Windows run, paired with 500-replicate host-pair cluster bootstrap 95% CIs (`{13, 42, 2024}` used during 2M Mac dev).
 - **Class imbalance:** `class_weight=balanced` (rare classes: ransomware ~3.4K,
-  mitm ~7.7K).
+  mitm ~7.7K; documented as destabilizing for multiclass LightGBM).
 - **Fit discipline:** preprocessing fitted once on the train partition and reused;
-  hyperparameters tuned only on train/validation.
+  thresholds tuned only on train/validation.
 - **Artefacts:** for every (model, task, seed, partition) the probability matrix,
   predictions, true labels, and row indices are saved to `outputs/predictions/`
   as compressed `.npz`. All later analysis reads these — nothing is recomputed ad hoc.
 
 ### Compute
 
-Runs entirely on **CPU (Apple M4, 10 cores, 16 GB RAM)** — no GPU required.
-Memory is controlled by float32 downcast and a configurable development subsample
-(`split.dev_subsample_rows`, default 2,000,000). Full-dataset runs process one
-partition at a time. Deep ensembles / MLP are optional and subsample-only.
+Runs entirely on **CPU** — no GPU required. The active full-scale benchmark ran on **Windows 11 (8 logical cores, 7.65 GB usable RAM, Python 3.11.9)**; Mac dev runs used Apple M4 (16 GB RAM). Memory is controlled by float32 downcast and chunked reads (`io.py`). Deep ensembles / MLP were not evaluated.
 
 ---
 
@@ -353,7 +350,7 @@ python -m trust_def.run crossdataset --config configs/nf_ton_iot_v2.yaml \
 ### 8.4 Tests and figures
 
 ```bash
-pytest -q                               # 28 tests: leakage safety, determinism, metrics
+pytest -q                               # 39 tests: leakage safety, determinism, metrics
 jupyter notebook notebooks/figures.ipynb  # renders figures from outputs/ only
 ```
 

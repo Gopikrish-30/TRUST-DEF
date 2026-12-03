@@ -11,7 +11,7 @@ Partitions: **train** (fit), **calibration** (calibration + thresholds),
 ---
 
 ## Experiment A — Standard classification  (`train_baselines.py`, `evaluation.py`)
-- Train LogReg / RandomForest / LightGBM, binary + multiclass, seeds {13,42,2024}.
+- Train LogReg / RandomForest / LightGBM, binary + multiclass (`seed 42` on full run + 500x host-pair cluster bootstrap 95% CIs).
 - Tune on train/validation only.
 - **Metrics:** macro-F1, weighted-F1, balanced accuracy, MCC, per-class
   precision/recall/F1, confusion matrix, AUROC, AUPRC. Report mean ± std over seeds.
@@ -38,26 +38,26 @@ Partitions: **train** (fit), **calibration** (calibration + thresholds),
 - **Metrics:** known-vs-unknown AUROC / AUPRC; unknown recall at threshold; benign
   false-positive rate. Reports detection as *unknown/suspicious*, not family naming.
 
-## Experiment F — Controlled perturbation  (Phase 8, planned)
+## Experiment F — Controlled perturbation (`robustness.py`)
 - Per-feature bounds; clean vs perturbed **test** copies.
 - **Metrics:** detection degradation, trust-score change, validity caveats.
 
-## Experiment G — Selective prediction  (`decision_policy.py`)
+## Experiment G — Selective prediction (`decision_policy.py`)
 - Compare raw-confidence thresholding vs trust score; thresholds/normalisers from
   **validation**; curves on **test**.
 - **Metrics:** risk–coverage curve, AURC (lower better), risk at fixed coverage
   (0.8), coverage at fixed risk (0.01), fraction sent to review. Hypothesis H3.
 - Reports `trust_improves_over_baseline` boolean (the decision gate).
 
-## Experiment H — Cross-dataset generalisation  (Phase 9, planned)
-- Train on NF-ToN-IoT-v2; test on NF-UNSW-NB15-v2 / NF-CSE-CIC-IDS2018-v2 (identical
-  43-feature schema). Report transfer honestly, including failures.
+## Experiment H — Cross-dataset generalisation (`cross_dataset.py`)
+- Train on NF-ToN-IoT-v2; test on NF-UNSW-NB15-v2 (identical 43-feature schema;
+  NF-CSE-CIC-IDS2018-v2 not evaluated). Report transfer honestly, including failures.
 
-## Experiment I — Ablation & efficiency  (Phase 10, planned)
+## Experiment I — Ablation & efficiency (`ablation.py`, `efficiency.py`, `posthoc_windows_audit.py`)
 - Variants: baseline; +calibration; +uncertainty; +drift/OOD; +trust policy; and
   leave-one-component-out.
 - **Metrics:** macro-F1/MCC, calibration, unknown-attack AUROC, risk at coverage,
-  plus latency, throughput, peak memory, model size (Hypothesis H4).
+  plus latency, throughput, loaded RSS memory, model size (Hypothesis H4).
 
 ---
 

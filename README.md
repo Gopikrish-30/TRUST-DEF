@@ -41,7 +41,7 @@ All numbers are produced deterministically from stored model predictions and ver
 | **Logistic Regression** | Binary | 3,199,345 | 0.7099 | 0.4917 | 0.1863 *(18.6%)* | 0.8786 | 0.3470 | 0.03% |
 
 * **Zero-Shot Cross-Dataset Transfer (`NF-ToN-IoT-v2 → NF-UNSW-NB15-v2`):** Deploying models trained on IoT traffic directly onto 2.39M flows of an enterprise network causes classification to collapse (`MCC ≈ 0`), while triggering a **14.2× predictive entropy surge for Random Forest (`0.0408 → 0.5799`, deferring 78.1% of foreign flows)** and **6.5× for LightGBM (`0.0355 → 0.2316`, deferring 27.2% with 6× higher error rate on deferred traffic)**.
-* **End-to-End CPU Efficiency (Windows 11, 8-core Intel, 50k batch):** Including preprocessing, temperature scaling, and entropy scoring, throughput is **106k–143k flows/sec** (`9.42 µs` binary / `7.00 µs` multiclass) for Random Forest, **61.7k flows/sec** (`16.20 µs`) for LightGBM binary, and **355k flows/sec** (`2.82 µs`) for Logistic Regression binary.
+* **End-to-End CPU Efficiency (Windows 11, 8 logical cores, 7.65 GB usable RAM, 50k batch):** Including preprocessing, temperature scaling, and entropy scoring, throughput is **106k–143k flows/sec** (`9.42 µs` binary / `7.00 µs` multiclass) for Random Forest, **61.7k flows/sec** (`16.20 µs`) for LightGBM binary, and **355k flows/sec** (`2.82 µs`) for Logistic Regression binary.
 
 ---
 
@@ -78,16 +78,15 @@ Evaluated on **`1,397,074` flows** from two held-out attack families (`dos`: `71
 
 ```mermaid
 flowchart TD
-    RAW["Raw NetFlow Traffic<br/>(16.94M NF-ToN-IoT-v2 / 2.39M NF-UNSW-NB15-v2)"] --> CLEAN["Data Hygiene & Leakage Control<br/>(Drop IPV4_*, L4_*, TTL shortcuts)"]
-    CLEAN --> PREPROC["Standardized Preprocessing<br/>(Log1p Heavy-Tails + Median Impute + StandardScale)"]
-    PREPROC --> MODEL["Tree Ensemble Classifier<br/>(Random Forest / LightGBM)"]
-    MODEL --> CALIB["Temperature Scaling Calibration<br/>(Minimizing NLL on 2.07M Calib Flows)"]
-    CALIB --> UNCERTAIN["Uncertainty Quantification<br/>(Predictive Entropy, 1-MSP, Margin)"]
-    UNCERTAIN --> POLICY{"Selective Decision Policy<br/>(Dynamic Risk Ceiling R ≤ 1.0%)"}
+    RAW["Raw NetFlow v2 Traffic<br/>(16.94M NF-ToN-IoT-v2 / 2.39M NF-UNSW-NB15-v2)"] --> CLEAN["Data Hygiene & Leakage Control<br/>(Drop IPV4_*, L4_*, TTL shortcuts)"]
+    CLEAN --> PREPROC["Train-Only Preprocessing<br/>(Log1p Heavy-Tails + Median Impute + StandardScale)"]
+    PREPROC --> MODEL["Baseline Classifiers<br/>(Random Forest / LightGBM / LogReg)"]
+    MODEL --> CALIB["Temperature Scaling Calibration<br/>(Bounded scalar T* on 2.07M Calib Flows)"]
+    CALIB --> UNCERTAIN["Uncertainty & Drift Signals<br/>(Entropy, 1-MSP, Margin + PSI / JS)"]
+    UNCERTAIN --> POLICY{"2-Way Selective Deferral Gate<br/>(Confidence >= tau?)"}
     
-    POLICY -- "Trust ≥ Threshold (98.66%)" --> AUTO["AUTOMATED DECISION<br/>(Residual Error: 0.009%)"]
-    POLICY -- "Trust < Threshold (1.34%)" --> REVIEW["SOC HUMAN TRIAGE<br/>(Held-Out / Ambiguous Flows)"]
-    POLICY -- "Domain Shift Surge (14.2x)" --> ABSTAIN["ABSTAIN & RE-CALIBRATE<br/>(Cross-Network Alert)"]
+    POLICY -- "Accept (98.66% @ 1% Risk)" --> AUTO["ACCEPT: AUTOMATED DECISION<br/>(0.0092% Error @ 80% Coverage)"]
+    POLICY -- "Defer (High Uncertainty)" --> REVIEW["DEFER: ANALYST REVIEW / SHIFT ALERT<br/>(98.3% Errors in Top 5% | 14.2x UNSW Surge)"]
     
     style RAW fill:#f8f9fa,stroke:#343a40
     style CLEAN fill:#e9ecef,stroke:#495057
@@ -97,8 +96,7 @@ flowchart TD
     style UNCERTAIN fill:#fff3cd,stroke:#ffc107
     style POLICY fill:#d1ecf1,stroke:#17a2b8
     style AUTO fill:#d4edda,stroke:#28a745,font-weight:bold
-    style REVIEW fill:#fff3cd,stroke:#ffc107,font-weight:bold
-    style ABSTAIN fill:#f8d7da,stroke:#dc3545,font-weight:bold
+    style REVIEW fill:#f8d7da,stroke:#dc3545,font-weight:bold
 ```
 
 ---
@@ -154,6 +152,7 @@ The following publication-quality figures are automatically generated from seria
 
 | Figure | Description | Vector PDF | High-Res PNG |
 |---|---|---|---|
+| **Figure 0** | End-to-End Methodology & Selective Deferral Pipeline | [`fig0.pdf`](outputs/figures/fig0_architecture_pipeline.pdf) | [`fig0.png`](outputs/figures/fig0_architecture_pipeline.png) |
 | **Figure 1** | Reliability Diagrams Before vs. After Temperature Scaling | [`fig1.pdf`](outputs/figures/fig1_reliability_diagrams.pdf) | [`fig1.png`](outputs/figures/fig1_reliability_diagrams.png) |
 | **Figure 2** | Model Error Detection AUROC via Predictive Uncertainty | [`fig2.pdf`](outputs/figures/fig2_error_detection_auroc.pdf) | [`fig2.png`](outputs/figures/fig2_error_detection_auroc.png) |
 | **Figure 3** | Held-Out Attack Separation Across 1.40M Flows | [`fig3.pdf`](outputs/figures/fig3_unknown_attacks.pdf) | [`fig3.png`](outputs/figures/fig3_unknown_attacks.png) |
@@ -169,7 +168,7 @@ The following publication-quality figures are automatically generated from seria
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/TRUST-DEF.git
+git clone https://github.com/Gopikrish-30/TRUST-DEF.git
 cd TRUST-DEF
 
 # Set up Python virtual environment (Python 3.11 recommended)
