@@ -19,7 +19,16 @@
     "sha1_hash": "c0e014512c9a825146c52982d3cf12d3fce1ccc9",
     "raw_csv": "data/raw/NF-ToN-IoT-v2.csv",
     "classes": [
-      "Benign", "backdoor", "ddos", "dos", "injection", "mitm", "password", "ransomware", "scanning", "xss"
+      "Benign",
+      "backdoor",
+      "ddos",
+      "dos",
+      "injection",
+      "mitm",
+      "password",
+      "ransomware",
+      "scanning",
+      "xss"
     ],
     "target_transfer_dataset": {
       "name": "NF-UNSW-NB15-v2",
@@ -30,18 +39,29 @@
   },
   "leakage_prevention": {
     "dropped_identifiers": [
-      "IPV4_SRC_ADDR", "IPV4_DST_ADDR", "L4_SRC_PORT", "L4_DST_PORT"
+      "IPV4_SRC_ADDR",
+      "IPV4_DST_ADDR",
+      "L4_SRC_PORT",
+      "L4_DST_PORT"
     ],
     "dropped_shortcuts": [
-      "MIN_TTL", "MAX_TTL"
+      "MIN_TTL",
+      "MAX_TTL"
     ],
     "split_strategy": "grouped_host_pair",
     "group_keys": [
-      "IPV4_SRC_ADDR", "IPV4_DST_ADDR"
+      "IPV4_SRC_ADDR",
+      "IPV4_DST_ADDR"
     ],
     "unique_host_pairs_total": 31645,
     "unique_host_pairs_test": 4722,
-    "unique_host_pairs_holdout": 256
+    "unique_host_pairs_holdout": 256,
+    "known_partitions_host_pair_isolated": true,
+    "unique_host_pairs_known": 31483,
+    "unique_host_pairs_overlap_holdout_known": 94,
+    "overlap_holdout_flows_pct": 96.83,
+    "unique_host_pairs_strictly_disjoint_holdout": 162,
+    "strictly_disjoint_holdout_flows": 44280
   },
   "partitions": {
     "train": 9234364,
@@ -71,8 +91,11 @@
         "error_detection_auroc": 0.9948,
         "top_5pct_error_capture": 0.9834,
         "held_out_auroc": 0.8194,
-        "risk_coverage_aurc_msp": 0.000027,
-        "raw_test_mean_entropy": 0.0408
+        "risk_coverage_aurc_msp": 2.7e-05,
+        "raw_test_mean_entropy": 0.0408,
+        "retrospective_coverage_at_1pct_risk": 1.0,
+        "val_calibrated_test_coverage": 0.995616,
+        "val_calibrated_test_risk": 0.001757
       }
     },
     {
@@ -87,12 +110,15 @@
         "macro_f1": 0.9945,
         "weighted_f1": 0.9967,
         "mcc": 0.9891,
-        "calibrated_ece": 0.0050,
+        "calibrated_ece": 0.005,
         "error_detection_auroc": 0.9768,
         "top_5pct_error_capture": 0.8485,
         "held_out_auroc": 0.7903,
-        "risk_coverage_aurc_msp": 0.000089,
-        "raw_test_mean_entropy": 0.0355
+        "risk_coverage_aurc_msp": 8.9e-05,
+        "raw_test_mean_entropy": 0.0355,
+        "retrospective_coverage_at_1pct_risk": 1.0,
+        "val_calibrated_test_coverage": 0.998892,
+        "val_calibrated_test_risk": 0.002888
       }
     },
     {
@@ -108,9 +134,12 @@
         "calibrated_ece": 0.1863,
         "error_detection_auroc": 0.8786,
         "top_5pct_error_capture": 0.2102,
-        "held_out_auroc": 0.3470,
-        "risk_coverage_aurc_msp": 0.092663,
-        "raw_test_mean_entropy": 0.5078
+        "held_out_auroc": 0.347,
+        "risk_coverage_aurc_msp": 0.098538,
+        "raw_test_mean_entropy": 0.5078,
+        "retrospective_coverage_at_1pct_risk": 0.0,
+        "val_calibrated_test_coverage": 0.0,
+        "val_calibrated_test_risk": null
       }
     },
     {
@@ -125,7 +154,7 @@
         "weighted_f1": 0.9852,
         "macro_f1": 0.6183,
         "mcc": 0.9813,
-        "auroc_macro_ovr": 0.9180,
+        "auroc_macro_ovr": 0.918,
         "auprc_macro_ovr": 0.6292,
         "calibrated_ece": 0.0091,
         "error_detection_auroc_entropy": 0.9606,
@@ -133,8 +162,11 @@
         "top_5pct_error_capture_1m_msp": 0.8109,
         "held_out_auroc_entropy": 0.9208,
         "held_out_auroc_1m_msp": 0.9261,
-        "risk_coverage_aurc_msp": 0.000570,
-        "raw_test_mean_entropy": 0.0954
+        "risk_coverage_aurc_msp": 0.000571,
+        "raw_test_mean_entropy": 0.0954,
+        "retrospective_coverage_at_1pct_risk": 0.986605,
+        "val_calibrated_test_coverage": 0.951964,
+        "val_calibrated_test_risk": 0.003073
       }
     },
     {
@@ -154,8 +186,11 @@
         "calibrated_ece": 0.1781,
         "error_detection_auroc": 0.4921,
         "held_out_auroc": 0.5159,
-        "risk_coverage_aurc_msp": 0.169969,
-        "raw_test_mean_entropy": 0.0050
+        "risk_coverage_aurc_msp": 0.262425,
+        "raw_test_mean_entropy": 0.005,
+        "retrospective_coverage_at_1pct_risk": 0.0,
+        "val_calibrated_test_coverage": 0.0,
+        "val_calibrated_test_risk": null
       }
     },
     {
@@ -173,8 +208,11 @@
         "calibrated_ece": 0.1689,
         "error_detection_auroc": 0.7811,
         "held_out_auroc": 0.5331,
-        "risk_coverage_aurc_msp": 0.083007,
-        "raw_test_mean_entropy": 0.6016
+        "risk_coverage_aurc_msp": 0.081429,
+        "raw_test_mean_entropy": 0.6016,
+        "retrospective_coverage_at_1pct_risk": 0.0,
+        "val_calibrated_test_coverage": 0.0,
+        "val_calibrated_test_risk": null
       }
     }
   ],
@@ -183,12 +221,12 @@
     "target": "NF-UNSW-NB15-v2",
     "target_flows": 2390275,
     "random_forest_binary": {
-      "macro_f1": 0.4960,
+      "macro_f1": 0.496,
       "mcc": -0.0035,
       "mean_entropy": 0.5799,
       "ton_test_mean_entropy": 0.0408,
       "entropy_surge_ratio": "14.22x",
-      "error_detection_auroc": 0.7340,
+      "error_detection_auroc": 0.734,
       "defer_rate_at_val_5pct_fpr": 0.7809
     },
     "lightgbm_binary": {
@@ -197,7 +235,7 @@
       "mean_entropy": 0.2316,
       "ton_test_mean_entropy": 0.0355,
       "entropy_surge_ratio": "6.52x",
-      "error_detection_auroc": 0.7440,
+      "error_detection_auroc": 0.744,
       "defer_rate_at_val_5pct_fpr": 0.2724
     },
     "logreg_binary": {

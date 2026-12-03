@@ -1,10 +1,10 @@
 \begin{table}[t]
 \centering
-\caption{Windows End-to-End Inference Latency, Throughput, and Loaded RSS Memory (50,000-Flow Batch)}
+\caption{Windows Offline Batch-Inference Latency, Throughput, and Loaded RSS Memory (50,000-Flow Batch, Excludes Live Capture)}
 \label{tab:efficiency_latency}
 \begin{tabular}{llrrrr}
 \hline
-\textbf{Model Family} & \textbf{Task} & \textbf{\texttt{predict\_proba}} & \textbf{End-to-End (w/ Prep+Trust)} & \textbf{E2E Throughput} & \textbf{RSS Delta} \\ \hline
+\textbf{Model Family} & \textbf{Task} & \textbf{\texttt{predict\_proba}} & \textbf{Batch Pipeline (w/ Prep+Score)} & \textbf{Throughput} & \textbf{RSS Delta} \\ \hline
 Logreg & Binary & 0.38 $\mu$s & 2.82 $\mu$s & 354.8k rec/s & 0.00 MB \\
 Logreg & Multiclass & 0.60 $\mu$s & 4.01 $\mu$s & 249.7k rec/s & 0.01 MB \\
 Random Forest & Binary & 6.70 $\mu$s & 9.42 $\mu$s & 106.2k rec/s & 53.05 MB \\

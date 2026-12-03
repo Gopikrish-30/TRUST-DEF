@@ -71,5 +71,28 @@
       }
     }
   },
-  "index_file": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\manifests\\splits_NF-ToN-IoT-v2.npz"
+  "index_file": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\manifests\\splits_NF-ToN-IoT-v2.npz",
+  "host_pair_audit": {
+    "group_keys": [
+      "IPV4_SRC_ADDR",
+      "IPV4_DST_ADDR"
+    ],
+    "known_partitions_host_pair_isolated": true,
+    "known_partition_pairwise_pair_overlap": {},
+    "known_total_unique_pairs": 31483,
+    "per_known_partition_unique_pairs": {
+      "train": 18890,
+      "calibration": 4722,
+      "validation": 3149,
+      "test": 4722
+    },
+    "unknown_holdout_unique_pairs": 256,
+    "unknown_holdout_total_flows": 1397074,
+    "unknown_overlap_with_known_pairs": 94,
+    "unknown_overlap_with_known_flows": 1352794,
+    "unknown_overlap_with_known_pct": 96.83051864110276,
+    "unknown_strictly_disjoint_pairs": 162,
+    "unknown_strictly_disjoint_flows": 44280,
+    "unknown_strictly_disjoint_pct": 3.169481358897238
+  }
 }

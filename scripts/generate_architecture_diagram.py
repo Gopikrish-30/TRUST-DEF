@@ -116,50 +116,55 @@ def main() -> None:
          "Random Forest (100 trees, d=18)\nLightGBM (500 trees, lr=0.05)\nLogistic Regression (Bin & 8-cls)",
          fc="#EFF6FF", ec="#0072B2")
     _box(ax, 51.8, 16.2, 19.4, 10.2,
-         "Temperature Scaling",
-         "Pseudo-logits z = ln(p)\nBounded scalar NLL fit (T*)\nMulticlass RF ECE: 1.57->0.91%",
+         "Calibration & Uncertainty",
+         "Temp scaling z=ln(p) on Cal\nEntropy H(p), 1-MSP, Margin\n(Weighted trust <= MSP in abl.)",
          fc="#ECFDF5", ec="#009E73")
     _box(ax, 51.8, 2.5, 19.4, 10.5,
-         "Uncertainty & Drift Signals",
-         "Entropy H(p), 1-MSP, Margin\n+ Covariate PSI / JS drift\n(Weighted trust <= MSP in abl.)",
+         "Standalone Drift Monitor",
+         "Feature PSI & JS divergence\n(Uncoupled diagnostic only;\ndrift=0 in decision policy)",
          fc="#FFF7ED", ec="#D55E00")
 
     # Arrows Col 2 -> Col 3 (cleanly routed in open corridors)
     _arrow(ax, 46.1, 38.2, 51.5, 37.2, color="#0072B2")                  # Train -> Classifiers
-    _arrow(ax, 46.1, 30.0, 51.5, 22.8, color="#009E73")                  # Calibration -> Temp Scaling
+    _arrow(ax, 46.1, 30.0, 51.5, 22.8, color="#009E73")                  # Calibration -> Cal/Unc
     _elbow_arrow(ax, [(46.1, 14.2), (48.4, 14.2), (48.4, 35.0), (51.5, 35.0)], color="#4F46E5", ls="--")  # Test -> Classifiers
     _elbow_arrow(ax, [(46.1, 5.7),  (49.4, 5.7),  (49.4, 33.2), (51.5, 33.2)], color="#CC79A7", ls="--")  # Holdout/UNSW -> Classifiers
     _arrow(ax, 61.5, 30.9, 61.5, 26.7)
-    _arrow(ax, 61.5, 15.9, 61.5, 13.3)
 
-    # --- Column 4: Gate on top, ACCEPT and DEFER side-by-side below ---
-    _box(ax, 78.5, 26.8, 26.0, 12.2,
-         "Selective Decision Gate",
-         "Accept if confidence >= tau  |  Defer if uncertainty > tau\n"
-         "(tau tuned on Validation split; PSI monitors covariate shift)",
-         fc="#F1F5F9", ec="#334155", title_fs=9.8, body_fs=8.0)
+    # --- Column 4: Validation-calibrated Gate + ACCEPT/DEFER + Retrospective box ---
+    _box(ax, 78.0, 29.8, 27.0, 11.2,
+         "Validation-Calibrated Gate",
+         "Select tie-safe tau_val on Validation only (<=1% emp. risk)\n"
+         "Decision rule on untouched test: MSP >= tau_val",
+         fc="#F1F5F9", ec="#334155", title_fs=9.6, body_fs=7.8)
 
-    _box(ax, 77.7, 2.8, 13.0, 15.0,
-         "ACCEPT\n(Automated)",
-         "RF Multi:\n98.66% @ <=1% risk\n0.0092% err @ 80% cov\n\nWindows E2E:\n106k-143k flows/s",
-         fc="#DCFCE7", ec="#009E73", title_color="#065F46", title_fs=9.0, body_fs=7.5)
+    _box(ax, 77.7, 13.5, 13.2, 12.2,
+         "ACCEPT (MSP >= tau_val)",
+         "RF Multi: 95.20% cov\n(0.3073% test risk)\nRF Bin: 99.56% (0.1757%)\nLGBM Bin: 99.89% (0.2888%)",
+         fc="#DCFCE7", ec="#009E73", title_color="#065F46", title_fs=8.5, body_fs=7.2)
 
-    _box(ax, 92.3, 2.8, 13.2, 15.0,
-         "DEFER\n(Analyst / Alert)",
-         "98.3% errors caught\nin top 5% (RF Bin)\n\nUNSW: 14.2x entropy\n(78.1% deferred)\nInj 44.5% vs DoS 13.2%",
-         fc="#FEE2E2", ec="#D55E00", title_color="#991B1B", title_fs=9.0, body_fs=7.5)
+    _box(ax, 92.1, 13.5, 13.2, 12.2,
+         "DEFER (MSP < tau_val)",
+         "Unknown OOD eval (1.40M)\n& UNSW shift (14.2x ent.)\nLogReg/LGBM-M: full defer\n(tau_val = 1.01, 0% cov.)",
+         fc="#FEE2E2", ec="#D55E00", title_color="#991B1B", title_fs=8.5, body_fs=7.2)
 
-    # Validation threshold arrow through open corridor y=28.8 above Temperature Scaling
-    _elbow_arrow(ax, [(46.1, 22.2), (47.5, 22.2), (47.5, 28.8), (74.5, 28.8), (74.5, 33.8), (78.2, 33.8)],
+    _box(ax, 77.7, 2.2, 27.6, 8.8,
+         "Retrospective Test Analysis & Batch Efficiency",
+         "Tie-aware AURC (RF-M: 0.000571, 98.66% curve bound)\n"
+         "Offline 50k batch CPU: 106k-143k flows/s (no live NIC)",
+         fc="#F8FAFC", ec="#64748B", title_color="#334155", title_fs=8.6, body_fs=7.3)
+
+    # Validation threshold arrow through open corridor
+    _elbow_arrow(ax, [(46.1, 22.2), (47.5, 22.2), (47.5, 28.5), (74.5, 28.5), (74.5, 36.2), (77.7, 36.2)],
                  color="#E69F00", ls=":")
 
-    # Uncertainty signals -> Selective Gate (clean right-corridor elbow)
-    _elbow_arrow(ax, [(71.5, 7.8), (74.0, 7.8), (74.0, 31.2), (78.2, 31.2)],
-                 color="#D55E00", ls="-")
+    # Calibration & Uncertainty -> Validation-Calibrated Gate (standalone drift NOT wired to gate)
+    _elbow_arrow(ax, [(71.5, 21.3), (74.0, 21.3), (74.0, 33.2), (77.7, 33.2)],
+                 color="#009E73", ls="-")
 
-    # Gate -> ACCEPT & DEFER (clean downward branches, zero crossing)
-    _elbow_arrow(ax, [(86.0, 26.5), (86.0, 22.2), (84.2, 22.2), (84.2, 18.1)], color="#009E73")
-    _elbow_arrow(ax, [(97.0, 26.5), (97.0, 22.2), (98.9, 22.2), (98.9, 18.1)], color="#D55E00")
+    # Gate -> ACCEPT & DEFER
+    _elbow_arrow(ax, [(85.5, 29.5), (85.5, 27.2), (84.3, 27.2), (84.3, 26.0)], color="#009E73")
+    _elbow_arrow(ax, [(97.5, 29.5), (97.5, 27.2), (98.7, 27.2), (98.7, 26.0)], color="#D55E00")
 
     plt.tight_layout()
     plt.savefig(FIG_DIR / "fig0_architecture_pipeline.png", dpi=300, bbox_inches="tight")

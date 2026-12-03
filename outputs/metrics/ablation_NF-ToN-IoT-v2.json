@@ -21,8 +21,8 @@
         "unknown_auroc_entropy": 0.34696254826093736
       },
       "E_trust_policy": {
-        "aurc_raw_confidence": 0.09266271567228801,
-        "aurc_trust": 0.09251458797864939,
+        "aurc_raw_confidence": 0.09853794816686134,
+        "aurc_trust": 0.09844635004904963,
         "trust_improves": true
       }
     },
@@ -46,9 +46,9 @@
         "unknown_auroc_entropy": 0.8193965047984699
       },
       "E_trust_policy": {
-        "aurc_raw_confidence": 2.6785118708333726e-05,
-        "aurc_trust": 2.678506014182057e-05,
-        "trust_improves": true
+        "aurc_raw_confidence": 2.697419196517752e-05,
+        "aurc_trust": 2.6974196298778227e-05,
+        "trust_improves": false
       }
     },
     {
@@ -71,8 +71,8 @@
         "unknown_auroc_entropy": 0.7902974281320206
       },
       "E_trust_policy": {
-        "aurc_raw_confidence": 8.874475251511023e-05,
-        "aurc_trust": 8.874550406092651e-05,
+        "aurc_raw_confidence": 8.867634982696104e-05,
+        "aurc_trust": 8.867637832276007e-05,
         "trust_improves": false
       }
     },
@@ -96,8 +96,8 @@
         "unknown_auroc_entropy": 0.5330716264263895
       },
       "E_trust_policy": {
-        "aurc_raw_confidence": 0.08300666903380907,
-        "aurc_trust": 0.08398431670809312,
+        "aurc_raw_confidence": 0.08142900930439365,
+        "aurc_trust": 0.08220027575496743,
         "trust_improves": false
       }
     },
@@ -121,8 +121,8 @@
         "unknown_auroc_entropy": 0.920763700834389
       },
       "E_trust_policy": {
-        "aurc_raw_confidence": 0.0005698858254178736,
-        "aurc_trust": 0.0006056040034111839,
+        "aurc_raw_confidence": 0.0005709702988534569,
+        "aurc_trust": 0.0006066947312293744,
         "trust_improves": false
       }
     },
@@ -146,8 +146,8 @@
         "unknown_auroc_entropy": 0.5158653682949087
       },
       "E_trust_policy": {
-        "aurc_raw_confidence": 0.1699694707645052,
-        "aurc_trust": 0.17014398592166416,
+        "aurc_raw_confidence": 0.2624249520229181,
+        "aurc_trust": 0.2627584016517155,
         "trust_improves": false
       }
     }
@@ -175,7 +175,7 @@
         "std": 0.0
       },
       "aurc_trust": {
-        "mean": 0.09251458797864939,
+        "mean": 0.09844635004904963,
         "std": 0.0
       }
     },
@@ -201,7 +201,7 @@
         "std": 0.0
       },
       "aurc_trust": {
-        "mean": 2.678506014182057e-05,
+        "mean": 2.6974196298778227e-05,
         "std": 0.0
       }
     },
@@ -227,7 +227,7 @@
         "std": 0.0
       },
       "aurc_trust": {
-        "mean": 8.874550406092651e-05,
+        "mean": 8.867637832276007e-05,
         "std": 0.0
       }
     },
@@ -253,7 +253,7 @@
         "std": 0.0
       },
       "aurc_trust": {
-        "mean": 0.08398431670809312,
+        "mean": 0.08220027575496743,
         "std": 0.0
       }
     },
@@ -279,7 +279,7 @@
         "std": 0.0
       },
       "aurc_trust": {
-        "mean": 0.0006056040034111839,
+        "mean": 0.0006066947312293744,
         "std": 0.0
       }
     },
@@ -305,7 +305,7 @@
         "std": 0.0
       },
       "aurc_trust": {
-        "mean": 0.17014398592166416,
+        "mean": 0.2627584016517155,
         "std": 0.0
       }
     }

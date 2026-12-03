@@ -386,7 +386,7 @@ NF-UNSW-NB15-v2 & Cross-Dataset Transfer Target & {n_unsw:,} & Transfer Target \
             )
         t2 = r"""\begin{table}[t]
 \centering
-\caption{Baseline Discrimination Performance on 3,199,345 Test Flows (Leakage-Free Protocol)}
+\caption{Baseline Discrimination Performance on 3,199,345 Test Flows (Host-Pair Isolated Known Splits)}
 \label{tab:baseline_detection}
 \begin{tabular}{llrrrrrr}
 \hline
@@ -505,11 +505,11 @@ NF-UNSW-NB15-v2 & Cross-Dataset Transfer Target & {n_unsw:,} & Transfer Target \
             )
         t7 = r"""\begin{table}[t]
 \centering
-\caption{Windows End-to-End Inference Latency, Throughput, and Loaded RSS Memory (50,000-Flow Batch)}
+\caption{Windows Offline Batch-Inference Latency, Throughput, and Loaded RSS Memory (50,000-Flow Batch, Excludes Live Capture)}
 \label{tab:efficiency_latency}
 \begin{tabular}{llrrrr}
 \hline
-\textbf{Model Family} & \textbf{Task} & \textbf{\texttt{predict\_proba}} & \textbf{End-to-End (w/ Prep+Trust)} & \textbf{E2E Throughput} & \textbf{RSS Delta} \\ \hline
+\textbf{Model Family} & \textbf{Task} & \textbf{\texttt{predict\_proba}} & \textbf{Batch Pipeline (w/ Prep+Score)} & \textbf{Throughput} & \textbf{RSS Delta} \\ \hline
 """ + "\n".join(eff_rows) + r"""
 \hline
 \end{tabular}

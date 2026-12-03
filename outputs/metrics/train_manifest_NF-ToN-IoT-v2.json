@@ -15,7 +15,68 @@
         "test": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_logreg_binary_seed42_test.npz",
         "unknown_holdout": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_logreg_binary_seed42_unknown_holdout.npz"
       },
-      "model_path": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_logreg_binary_seed42.joblib"
+      "model_path": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_logreg_binary_seed42.joblib",
+      "provenance_path": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_logreg_binary_seed42.provenance.json",
+      "provenance": {
+        "schema_version": 2,
+        "git_commit": "696ddfa8508af78fb079b7576f681e800695d504",
+        "config_hash": "bf845e7d0eb35cce0d5375f74489a190b744fc8a213c7586aabaefc5e3f5666c",
+        "dataset_identifier": {
+          "dataset": "NF-ToN-IoT-v2",
+          "size_bytes": 2676491000,
+          "sha256": "7751fb955ca50a2c113ec455eddd39ca23fcfa99eb1ab488c4526c43c2a20081"
+        },
+        "split_manifest_hash": "0cb36575787e03b05888b92db61c08e40b84defdad8ff05fa5822afbadd21f60",
+        "feature_schema_hash": "02d37bf971b0a44ccc716a8f2f11f126cb7c27e406e0ffd3cded73d549d31316",
+        "seed": 42,
+        "model": "logreg",
+        "task": "binary",
+        "hyperparameters": {
+          "enabled": true,
+          "max_iter": 2000,
+          "C": 1.0,
+          "class_weight": "balanced",
+          "n_jobs": 1
+        },
+        "training_parameters": {
+          "float_dtype": "float32",
+          "n_model_features": 37,
+          "held_out_classes": [
+            "dos",
+            "injection"
+          ]
+        },
+        "library_versions": {
+          "python": "3.11.9",
+          "numpy": "2.4.6",
+          "pandas": "2.3.3",
+          "sklearn": "1.6.1",
+          "scipy": "1.17.1",
+          "lightgbm": "4.7.0",
+          "xgboost": "3.2.0",
+          "pyarrow": "26.0.0"
+        },
+        "python_version": "3.11.9",
+        "timestamp_utc": "2026-12-03T17:32:30.762571+00:00",
+        "evaluation_protocol": {
+          "split_strategy": "grouped",
+          "calibration_partition": "calibration",
+          "threshold_partition": "validation",
+          "test_partition": "test",
+          "unknown_holdout_partition": "unknown_holdout"
+        },
+        "artifact_paths": {
+          "model_path": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_logreg_binary_seed42.joblib",
+          "partitions": {
+            "calibration": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_logreg_binary_seed42_calibration.npz",
+            "validation": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_logreg_binary_seed42_validation.npz",
+            "test": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_logreg_binary_seed42_test.npz",
+            "unknown_holdout": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_logreg_binary_seed42_unknown_holdout.npz"
+          }
+        },
+        "reproducibility_note": "RandomForest/LogisticRegression/LightGBM are seeded via numpy/sklearn/lightgbm random_state; multi-threaded floating-point reductions can vary slightly across OS/CPU BLAS builds.",
+        "provenance_backfill_note": "Verified post-hoc against saved seed 42 .joblib get_params(), configs/nf_ton_iot_v2.yaml, splits_NF-ToN-IoT-v2.npz, and NF-ToN-IoT-v2.csv SHA-256."
+      }
     },
     {
       "model": "random_forest",
@@ -31,7 +92,69 @@
         "test": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_random_forest_binary_seed42_test.npz",
         "unknown_holdout": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_random_forest_binary_seed42_unknown_holdout.npz"
       },
-      "model_path": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_random_forest_binary_seed42.joblib"
+      "model_path": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_random_forest_binary_seed42.joblib",
+      "provenance_path": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_random_forest_binary_seed42.provenance.json",
+      "provenance": {
+        "schema_version": 2,
+        "git_commit": "696ddfa8508af78fb079b7576f681e800695d504",
+        "config_hash": "21c5e9c1122dd9c47049ee66450c2f4c2daa32e4d119fd63184d591e2d86976d",
+        "dataset_identifier": {
+          "dataset": "NF-ToN-IoT-v2",
+          "size_bytes": 2676491000,
+          "sha256": "7751fb955ca50a2c113ec455eddd39ca23fcfa99eb1ab488c4526c43c2a20081"
+        },
+        "split_manifest_hash": "0cb36575787e03b05888b92db61c08e40b84defdad8ff05fa5822afbadd21f60",
+        "feature_schema_hash": "02d37bf971b0a44ccc716a8f2f11f126cb7c27e406e0ffd3cded73d549d31316",
+        "seed": 42,
+        "model": "random_forest",
+        "task": "binary",
+        "hyperparameters": {
+          "enabled": true,
+          "n_estimators": 100,
+          "max_depth": 18,
+          "max_samples": 0.1,
+          "n_jobs": 2,
+          "class_weight": "balanced_subsample"
+        },
+        "training_parameters": {
+          "float_dtype": "float32",
+          "n_model_features": 37,
+          "held_out_classes": [
+            "dos",
+            "injection"
+          ]
+        },
+        "library_versions": {
+          "python": "3.11.9",
+          "numpy": "2.4.6",
+          "pandas": "2.3.3",
+          "sklearn": "1.6.1",
+          "scipy": "1.17.1",
+          "lightgbm": "4.7.0",
+          "xgboost": "3.2.0",
+          "pyarrow": "26.0.0"
+        },
+        "python_version": "3.11.9",
+        "timestamp_utc": "2026-12-03T17:32:31.059788+00:00",
+        "evaluation_protocol": {
+          "split_strategy": "grouped",
+          "calibration_partition": "calibration",
+          "threshold_partition": "validation",
+          "test_partition": "test",
+          "unknown_holdout_partition": "unknown_holdout"
+        },
+        "artifact_paths": {
+          "model_path": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_random_forest_binary_seed42.joblib",
+          "partitions": {
+            "calibration": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_random_forest_binary_seed42_calibration.npz",
+            "validation": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_random_forest_binary_seed42_validation.npz",
+            "test": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_random_forest_binary_seed42_test.npz",
+            "unknown_holdout": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_random_forest_binary_seed42_unknown_holdout.npz"
+          }
+        },
+        "reproducibility_note": "RandomForest/LogisticRegression/LightGBM are seeded via numpy/sklearn/lightgbm random_state; multi-threaded floating-point reductions can vary slightly across OS/CPU BLAS builds.",
+        "provenance_backfill_note": "Verified post-hoc against saved seed 42 .joblib get_params(), configs/nf_ton_iot_v2.yaml, splits_NF-ToN-IoT-v2.npz, and NF-ToN-IoT-v2.csv SHA-256."
+      }
     },
     {
       "model": "lightgbm",
@@ -47,7 +170,69 @@
         "test": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_lightgbm_binary_seed42_test.npz",
         "unknown_holdout": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_lightgbm_binary_seed42_unknown_holdout.npz"
       },
-      "model_path": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_lightgbm_binary_seed42.joblib"
+      "model_path": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_lightgbm_binary_seed42.joblib",
+      "provenance_path": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_lightgbm_binary_seed42.provenance.json",
+      "provenance": {
+        "schema_version": 2,
+        "git_commit": "696ddfa8508af78fb079b7576f681e800695d504",
+        "config_hash": "f0b5419ddb421d1a662258af469d750ac516903e2dab5dbc2b376137b7f54d48",
+        "dataset_identifier": {
+          "dataset": "NF-ToN-IoT-v2",
+          "size_bytes": 2676491000,
+          "sha256": "7751fb955ca50a2c113ec455eddd39ca23fcfa99eb1ab488c4526c43c2a20081"
+        },
+        "split_manifest_hash": "0cb36575787e03b05888b92db61c08e40b84defdad8ff05fa5822afbadd21f60",
+        "feature_schema_hash": "02d37bf971b0a44ccc716a8f2f11f126cb7c27e406e0ffd3cded73d549d31316",
+        "seed": 42,
+        "model": "lightgbm",
+        "task": "binary",
+        "hyperparameters": {
+          "enabled": true,
+          "n_estimators": 500,
+          "learning_rate": 0.05,
+          "num_leaves": 64,
+          "n_jobs": -1,
+          "class_weight": "balanced"
+        },
+        "training_parameters": {
+          "float_dtype": "float32",
+          "n_model_features": 37,
+          "held_out_classes": [
+            "dos",
+            "injection"
+          ]
+        },
+        "library_versions": {
+          "python": "3.11.9",
+          "numpy": "2.4.6",
+          "pandas": "2.3.3",
+          "sklearn": "1.6.1",
+          "scipy": "1.17.1",
+          "lightgbm": "4.7.0",
+          "xgboost": "3.2.0",
+          "pyarrow": "26.0.0"
+        },
+        "python_version": "3.11.9",
+        "timestamp_utc": "2026-12-03T17:32:31.169984+00:00",
+        "evaluation_protocol": {
+          "split_strategy": "grouped",
+          "calibration_partition": "calibration",
+          "threshold_partition": "validation",
+          "test_partition": "test",
+          "unknown_holdout_partition": "unknown_holdout"
+        },
+        "artifact_paths": {
+          "model_path": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_lightgbm_binary_seed42.joblib",
+          "partitions": {
+            "calibration": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_lightgbm_binary_seed42_calibration.npz",
+            "validation": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_lightgbm_binary_seed42_validation.npz",
+            "test": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_lightgbm_binary_seed42_test.npz",
+            "unknown_holdout": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_lightgbm_binary_seed42_unknown_holdout.npz"
+          }
+        },
+        "reproducibility_note": "RandomForest/LogisticRegression/LightGBM are seeded via numpy/sklearn/lightgbm random_state; multi-threaded floating-point reductions can vary slightly across OS/CPU BLAS builds.",
+        "provenance_backfill_note": "Verified post-hoc against saved seed 42 .joblib get_params(), configs/nf_ton_iot_v2.yaml, splits_NF-ToN-IoT-v2.npz, and NF-ToN-IoT-v2.csv SHA-256."
+      }
     },
     {
       "model": "logreg",
@@ -69,7 +254,68 @@
         "test": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_logreg_multiclass_seed42_test.npz",
         "unknown_holdout": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_logreg_multiclass_seed42_unknown_holdout.npz"
       },
-      "model_path": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_logreg_multiclass_seed42.joblib"
+      "model_path": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_logreg_multiclass_seed42.joblib",
+      "provenance_path": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_logreg_multiclass_seed42.provenance.json",
+      "provenance": {
+        "schema_version": 2,
+        "git_commit": "696ddfa8508af78fb079b7576f681e800695d504",
+        "config_hash": "bf845e7d0eb35cce0d5375f74489a190b744fc8a213c7586aabaefc5e3f5666c",
+        "dataset_identifier": {
+          "dataset": "NF-ToN-IoT-v2",
+          "size_bytes": 2676491000,
+          "sha256": "7751fb955ca50a2c113ec455eddd39ca23fcfa99eb1ab488c4526c43c2a20081"
+        },
+        "split_manifest_hash": "0cb36575787e03b05888b92db61c08e40b84defdad8ff05fa5822afbadd21f60",
+        "feature_schema_hash": "02d37bf971b0a44ccc716a8f2f11f126cb7c27e406e0ffd3cded73d549d31316",
+        "seed": 42,
+        "model": "logreg",
+        "task": "multiclass",
+        "hyperparameters": {
+          "enabled": true,
+          "max_iter": 2000,
+          "C": 1.0,
+          "class_weight": "balanced",
+          "n_jobs": 1
+        },
+        "training_parameters": {
+          "float_dtype": "float32",
+          "n_model_features": 37,
+          "held_out_classes": [
+            "dos",
+            "injection"
+          ]
+        },
+        "library_versions": {
+          "python": "3.11.9",
+          "numpy": "2.4.6",
+          "pandas": "2.3.3",
+          "sklearn": "1.6.1",
+          "scipy": "1.17.1",
+          "lightgbm": "4.7.0",
+          "xgboost": "3.2.0",
+          "pyarrow": "26.0.0"
+        },
+        "python_version": "3.11.9",
+        "timestamp_utc": "2026-12-03T17:32:31.251338+00:00",
+        "evaluation_protocol": {
+          "split_strategy": "grouped",
+          "calibration_partition": "calibration",
+          "threshold_partition": "validation",
+          "test_partition": "test",
+          "unknown_holdout_partition": "unknown_holdout"
+        },
+        "artifact_paths": {
+          "model_path": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_logreg_multiclass_seed42.joblib",
+          "partitions": {
+            "calibration": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_logreg_multiclass_seed42_calibration.npz",
+            "validation": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_logreg_multiclass_seed42_validation.npz",
+            "test": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_logreg_multiclass_seed42_test.npz",
+            "unknown_holdout": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_logreg_multiclass_seed42_unknown_holdout.npz"
+          }
+        },
+        "reproducibility_note": "RandomForest/LogisticRegression/LightGBM are seeded via numpy/sklearn/lightgbm random_state; multi-threaded floating-point reductions can vary slightly across OS/CPU BLAS builds.",
+        "provenance_backfill_note": "Verified post-hoc against saved seed 42 .joblib get_params(), configs/nf_ton_iot_v2.yaml, splits_NF-ToN-IoT-v2.npz, and NF-ToN-IoT-v2.csv SHA-256."
+      }
     },
     {
       "model": "random_forest",
@@ -91,7 +337,69 @@
         "test": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_random_forest_multiclass_seed42_test.npz",
         "unknown_holdout": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_random_forest_multiclass_seed42_unknown_holdout.npz"
       },
-      "model_path": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_random_forest_multiclass_seed42.joblib"
+      "model_path": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_random_forest_multiclass_seed42.joblib",
+      "provenance_path": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_random_forest_multiclass_seed42.provenance.json",
+      "provenance": {
+        "schema_version": 2,
+        "git_commit": "696ddfa8508af78fb079b7576f681e800695d504",
+        "config_hash": "21c5e9c1122dd9c47049ee66450c2f4c2daa32e4d119fd63184d591e2d86976d",
+        "dataset_identifier": {
+          "dataset": "NF-ToN-IoT-v2",
+          "size_bytes": 2676491000,
+          "sha256": "7751fb955ca50a2c113ec455eddd39ca23fcfa99eb1ab488c4526c43c2a20081"
+        },
+        "split_manifest_hash": "0cb36575787e03b05888b92db61c08e40b84defdad8ff05fa5822afbadd21f60",
+        "feature_schema_hash": "02d37bf971b0a44ccc716a8f2f11f126cb7c27e406e0ffd3cded73d549d31316",
+        "seed": 42,
+        "model": "random_forest",
+        "task": "multiclass",
+        "hyperparameters": {
+          "enabled": true,
+          "n_estimators": 100,
+          "max_depth": 18,
+          "max_samples": 0.1,
+          "n_jobs": 2,
+          "class_weight": "balanced_subsample"
+        },
+        "training_parameters": {
+          "float_dtype": "float32",
+          "n_model_features": 37,
+          "held_out_classes": [
+            "dos",
+            "injection"
+          ]
+        },
+        "library_versions": {
+          "python": "3.11.9",
+          "numpy": "2.4.6",
+          "pandas": "2.3.3",
+          "sklearn": "1.6.1",
+          "scipy": "1.17.1",
+          "lightgbm": "4.7.0",
+          "xgboost": "3.2.0",
+          "pyarrow": "26.0.0"
+        },
+        "python_version": "3.11.9",
+        "timestamp_utc": "2026-12-03T17:32:31.554215+00:00",
+        "evaluation_protocol": {
+          "split_strategy": "grouped",
+          "calibration_partition": "calibration",
+          "threshold_partition": "validation",
+          "test_partition": "test",
+          "unknown_holdout_partition": "unknown_holdout"
+        },
+        "artifact_paths": {
+          "model_path": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_random_forest_multiclass_seed42.joblib",
+          "partitions": {
+            "calibration": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_random_forest_multiclass_seed42_calibration.npz",
+            "validation": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_random_forest_multiclass_seed42_validation.npz",
+            "test": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_random_forest_multiclass_seed42_test.npz",
+            "unknown_holdout": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_random_forest_multiclass_seed42_unknown_holdout.npz"
+          }
+        },
+        "reproducibility_note": "RandomForest/LogisticRegression/LightGBM are seeded via numpy/sklearn/lightgbm random_state; multi-threaded floating-point reductions can vary slightly across OS/CPU BLAS builds.",
+        "provenance_backfill_note": "Verified post-hoc against saved seed 42 .joblib get_params(), configs/nf_ton_iot_v2.yaml, splits_NF-ToN-IoT-v2.npz, and NF-ToN-IoT-v2.csv SHA-256."
+      }
     },
     {
       "model": "lightgbm",
@@ -113,7 +421,78 @@
         "test": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_lightgbm_multiclass_seed42_test.npz",
         "unknown_holdout": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_lightgbm_multiclass_seed42_unknown_holdout.npz"
       },
-      "model_path": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_lightgbm_multiclass_seed42.joblib"
+      "model_path": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_lightgbm_multiclass_seed42.joblib",
+      "provenance_path": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_lightgbm_multiclass_seed42.provenance.json",
+      "provenance": {
+        "schema_version": 2,
+        "git_commit": "696ddfa8508af78fb079b7576f681e800695d504",
+        "config_hash": "f0b5419ddb421d1a662258af469d750ac516903e2dab5dbc2b376137b7f54d48",
+        "dataset_identifier": {
+          "dataset": "NF-ToN-IoT-v2",
+          "size_bytes": 2676491000,
+          "sha256": "7751fb955ca50a2c113ec455eddd39ca23fcfa99eb1ab488c4526c43c2a20081"
+        },
+        "split_manifest_hash": "0cb36575787e03b05888b92db61c08e40b84defdad8ff05fa5822afbadd21f60",
+        "feature_schema_hash": "02d37bf971b0a44ccc716a8f2f11f126cb7c27e406e0ffd3cded73d549d31316",
+        "seed": 42,
+        "model": "lightgbm",
+        "task": "multiclass",
+        "hyperparameters": {
+          "enabled": true,
+          "n_estimators": 500,
+          "learning_rate": 0.05,
+          "num_leaves": 64,
+          "n_jobs": -1,
+          "class_weight": "balanced"
+        },
+        "training_parameters": {
+          "float_dtype": "float32",
+          "n_model_features": 37,
+          "held_out_classes": [
+            "dos",
+            "injection"
+          ]
+        },
+        "library_versions": {
+          "python": "3.11.9",
+          "numpy": "2.4.6",
+          "pandas": "2.3.3",
+          "sklearn": "1.6.1",
+          "scipy": "1.17.1",
+          "lightgbm": "4.7.0",
+          "xgboost": "3.2.0",
+          "pyarrow": "26.0.0"
+        },
+        "python_version": "3.11.9",
+        "timestamp_utc": "2026-12-03T17:32:31.834342+00:00",
+        "evaluation_protocol": {
+          "split_strategy": "grouped",
+          "calibration_partition": "calibration",
+          "threshold_partition": "validation",
+          "test_partition": "test",
+          "unknown_holdout_partition": "unknown_holdout"
+        },
+        "artifact_paths": {
+          "model_path": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_lightgbm_multiclass_seed42.joblib",
+          "partitions": {
+            "calibration": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_lightgbm_multiclass_seed42_calibration.npz",
+            "validation": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_lightgbm_multiclass_seed42_validation.npz",
+            "test": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_lightgbm_multiclass_seed42_test.npz",
+            "unknown_holdout": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_lightgbm_multiclass_seed42_unknown_holdout.npz"
+          }
+        },
+        "reproducibility_note": "RandomForest/LogisticRegression/LightGBM are seeded via numpy/sklearn/lightgbm random_state; multi-threaded floating-point reductions can vary slightly across OS/CPU BLAS builds.",
+        "provenance_backfill_note": "Verified post-hoc against saved seed 42 .joblib get_params(), configs/nf_ton_iot_v2.yaml, splits_NF-ToN-IoT-v2.npz, and NF-ToN-IoT-v2.csv SHA-256."
+      }
     }
-  ]
+  ],
+  "dataset_identifier": {
+    "dataset": "NF-ToN-IoT-v2",
+    "raw_csv": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\raw\\NF-ToN-IoT-v2.csv",
+    "size_bytes": 2676491000,
+    "sha256": "7751fb955ca50a2c113ec455eddd39ca23fcfa99eb1ab488c4526c43c2a20081",
+    "sha256_source": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\manifests\\audit_NF-ToN-IoT-v2.json"
+  },
+  "split_manifest_hash": "0cb36575787e03b05888b92db61c08e40b84defdad8ff05fa5822afbadd21f60",
+  "feature_schema_hash": "02d37bf971b0a44ccc716a8f2f11f126cb7c27e406e0ffd3cded73d549d31316"
 }
