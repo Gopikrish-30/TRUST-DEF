@@ -273,6 +273,155 @@ def _group_bootstrap_unknown(
     }
 
 
+def _union_group_bootstrap_unknown(
+    group_known: np.ndarray,
+    ent_known: np.ndarray,
+    msp_known: np.ndarray,
+    thr_ent: float,
+    thr_msp: float,
+    group_unk: np.ndarray,
+    ent_unk: np.ndarray,
+    msp_unk: np.ndarray,
+    methodology: str,
+    n_boot: int = N_BOOT,
+    seed: int = BOOT_SEED,
+) -> dict[str, Any]:
+    """Host-pair cluster bootstrap resampling jointly over the union of known + unknown pairs."""
+    uk_raw = np.unique(group_known)
+    uu_raw = np.unique(group_unk)
+    union_ids = np.unique(np.concatenate([uk_raw, uu_raw]))
+    n_union = len(union_ids)
+    n_shared = int(len(np.intersect1d(uk_raw, uu_raw)))
+
+    # Map known and unknown groups into unified 0..n_union-1 coordinates
+    inv_k = np.searchsorted(union_ids, group_known)
+    inv_u = np.searchsorted(union_ids, group_unk)
+
+    def _build_hists(s_k: np.ndarray, s_u: np.ndarray):
+        s_min = float(min(s_k.min(), s_u.min()))
+        s_max = float(max(s_k.max(), s_u.max()))
+        if s_max <= s_min:
+            s_max = s_min + 1e-6
+        kb = np.clip(((s_k - s_min) / (s_max - s_min) * (HIST_BINS - 1)).astype(np.int64), 0, HIST_BINS - 1)
+        ub = np.clip(((s_u - s_min) / (s_max - s_min) * (HIST_BINS - 1)).astype(np.int64), 0, HIST_BINS - 1)
+        kh = np.zeros((n_union, HIST_BINS), dtype=np.float64)
+        uh = np.zeros((n_union, HIST_BINS), dtype=np.float64)
+        np.add.at(kh, (inv_k, kb), 1.0)
+        np.add.at(uh, (inv_u, ub), 1.0)
+        return kh, uh
+
+    kh_ent, uh_ent = _build_hists(ent_known, ent_unk)
+    kh_msp, uh_msp = _build_hists(msp_known, msp_unk)
+
+    k_n = np.bincount(inv_k, minlength=n_union).astype(np.float64)
+    u_n = np.bincount(inv_u, minlength=n_union).astype(np.float64)
+    k_fp_ent = np.bincount(inv_k, weights=(ent_known > thr_ent).astype(np.float64), minlength=n_union).astype(np.float64)
+    u_tp_ent = np.bincount(inv_u, weights=(ent_unk > thr_ent).astype(np.float64), minlength=n_union).astype(np.float64)
+    k_fp_msp = np.bincount(inv_k, weights=(msp_known > thr_msp).astype(np.float64), minlength=n_union).astype(np.float64)
+    u_tp_msp = np.bincount(inv_u, weights=(msp_unk > thr_msp).astype(np.float64), minlength=n_union).astype(np.float64)
+
+    rng = np.random.default_rng(seed)
+    auc_ent = np.empty(n_boot, dtype=np.float64)
+    auc_msp = np.empty(n_boot, dtype=np.float64)
+    rec_ent = np.empty(n_boot, dtype=np.float64)
+    fpr_ent = np.empty(n_boot, dtype=np.float64)
+    rec_msp = np.empty(n_boot, dtype=np.float64)
+    fpr_msp = np.empty(n_boot, dtype=np.float64)
+
+    probs_u = np.full(n_union, 1.0 / n_union)
+    for b in range(n_boot):
+        w = rng.multinomial(n_union, probs_u).astype(np.float64)
+        denom_u = float((w * u_n).sum())
+        denom_k = float((w * k_n).sum())
+        auc_ent[b] = _histogram_auc(np.tensordot(w, uh_ent, axes=(0, 0)), np.tensordot(w, kh_ent, axes=(0, 0)))
+        auc_msp[b] = _histogram_auc(np.tensordot(w, uh_msp, axes=(0, 0)), np.tensordot(w, kh_msp, axes=(0, 0)))
+        rec_ent[b] = float((w * u_tp_ent).sum() / denom_u) if denom_u > 0 else float("nan")
+        fpr_ent[b] = float((w * k_fp_ent).sum() / denom_k) if denom_k > 0 else float("nan")
+        rec_msp[b] = float((w * u_tp_msp).sum() / denom_u) if denom_u > 0 else float("nan")
+        fpr_msp[b] = float((w * k_fp_msp).sum() / denom_k) if denom_k > 0 else float("nan")
+
+    def _ci(arr: np.ndarray) -> dict[str, float]:
+        valid = arr[np.isfinite(arr)]
+        return {
+            "boot_mean": float(np.mean(valid)),
+            "boot_std": float(np.std(valid)),
+            "ci95_lo": float(np.quantile(valid, 0.025)),
+            "ci95_hi": float(np.quantile(valid, 0.975)),
+        }
+
+    return {
+        "bootstrap_methodology": methodology,
+        "n_boot": int(n_boot),
+        "n_known_groups": int(len(uk_raw)),
+        "n_unknown_groups": int(len(uu_raw)),
+        "n_union_groups": int(n_union),
+        "n_shared_known_unknown_groups": n_shared,
+        "n_known_flows": int(len(ent_known)),
+        "n_unknown_flows": int(len(ent_unk)),
+        "unknown_auroc_entropy": _ci(auc_ent),
+        "unknown_auroc_1m_msp": _ci(auc_msp),
+        "unknown_recall_at_val_5pct_fpr_entropy": _ci(rec_ent),
+        "known_fpr_at_val_5pct_fpr_entropy": _ci(fpr_ent),
+        "unknown_recall_at_val_5pct_fpr_1m_msp": _ci(rec_msp),
+        "known_fpr_at_val_5pct_fpr_1m_msp": _ci(fpr_msp),
+    }
+
+
+def _tie_safe_validation_1pct_risk(
+    msp_val: np.ndarray,
+    corr_val: np.ndarray,
+    msp_test: np.ndarray,
+    correct_test: np.ndarray,
+    risk_bound: float = 0.01,
+) -> dict[str, Any]:
+    """Audit tie sensitivity at the 1% validation risk boundary under MSP >= tau."""
+    ord_v = np.argsort(-msp_val, kind="mergesort")
+    sorted_msp = msp_val[ord_v]
+    cum_corr = np.cumsum(corr_val[ord_v])
+    cum_n = np.arange(1, len(corr_val) + 1)
+    risk_v = 1.0 - cum_corr / cum_n
+
+    ok_v = np.where(risk_v <= risk_bound)[0]
+    if len(ok_v):
+        k_v = int(ok_v.max())
+        tau_rank = float(sorted_msp[k_v])
+        val_mask_rank = msp_val >= tau_rank
+        val_cov_rank_rule = float(val_mask_rank.mean())
+        val_risk_rank_rule = float(1.0 - corr_val[val_mask_rank].mean()) if val_mask_rank.any() else None
+        n_ties_rank = int((msp_val == tau_rank).sum())
+    else:
+        tau_rank, val_cov_rank_rule, val_risk_rank_rule, n_ties_rank = 1.01, 0.0, None, 0
+
+    # Unique descending MSP cutoffs: at block_ends, (msp >= tau) includes the entire tied block
+    block_ends = np.flatnonzero(np.r_[sorted_msp[:-1] != sorted_msp[1:], True])
+    block_risks = risk_v[block_ends]
+    ok_blocks = np.where(block_risks <= risk_bound)[0]
+    if len(ok_blocks):
+        best_end = int(block_ends[ok_blocks.max()])
+        tau_safe = float(sorted_msp[best_end])
+        val_mask_safe = msp_val >= tau_safe
+        val_cov_safe = float(val_mask_safe.mean())
+        val_risk_safe = float(1.0 - corr_val[val_mask_safe].mean())
+        n_ties_safe = int((msp_val == tau_safe).sum())
+    else:
+        tau_safe, val_cov_safe, val_risk_safe, n_ties_safe = 1.01, 0.0, None, 0
+
+    test_mask_safe = msp_test >= tau_safe
+    return {
+        "rank_tau_val_msp": tau_rank,
+        "n_val_ties_at_rank_tau": n_ties_rank,
+        "val_coverage_at_rank_tau_ge": val_cov_rank_rule,
+        "val_risk_at_rank_tau_ge": val_risk_rank_rule,
+        "tie_violates_1pct_risk": bool(val_risk_rank_rule is not None and val_risk_rank_rule > risk_bound),
+        "tie_safe_tau_val_msp": tau_safe,
+        "n_val_ties_at_tie_safe_tau": n_ties_safe,
+        "tie_safe_val_coverage": val_cov_safe,
+        "tie_safe_val_risk": val_risk_safe,
+        "tie_safe_test_coverage": float(test_mask_safe.mean()),
+        "tie_safe_test_risk": float(1.0 - correct_test[test_mask_safe].mean()) if test_mask_safe.any() else None,
+    }
+
+
 def _load_host_pairs_and_batch(config: Config, test_idx: np.ndarray, unk_idx: np.ndarray, batch_size: int = 50000):
     """Chunked low-memory read of host-pair IDs (all splits for overlap check) and 50k raw batch."""
     t0 = time.perf_counter()
@@ -569,6 +718,9 @@ def main() -> None:
             "test_coverage": float(acc_mask.mean()),
             "test_risk": float(1.0 - correct_test[acc_mask].mean()) if acc_mask.any() else None,
         }
+        sel_extras["validation_calibrated_1pct_risk_tie_safe"] = _tie_safe_validation_1pct_risk(
+            msp_val, corr_val, msp_test, correct_test, risk_bound=0.01
+        )
 
         # Group bootstrap CIs on test
         boot_test = _group_bootstrap_metrics(
@@ -621,7 +773,30 @@ def main() -> None:
                 "flagged_unknown_recall_oracle_test5pct_1m_msp": float((msp_unk_ood[fmask] > thr_msp_oracle).mean()),
             }
 
+        msp_test_ood = 1.0 - max_softmax_probability(p_test)
         boot_unk = _group_bootstrap_unknown(test_groups, ent_raw, unk_groups, ent_unk, thr_ent)
+        boot_unk_joint = _union_group_bootstrap_unknown(
+            test_groups,
+            ent_raw,
+            msp_test_ood,
+            thr_ent,
+            thr_msp,
+            unk_groups,
+            ent_unk,
+            msp_unk_ood,
+            methodology="joint_union_host_pair_multinomial_bootstrap",
+        )
+        boot_unk_disjoint = _union_group_bootstrap_unknown(
+            test_groups,
+            ent_raw,
+            msp_test_ood,
+            thr_ent,
+            thr_msp,
+            unk_groups[unk_disjoint_mask],
+            ent_unk[unk_disjoint_mask],
+            msp_unk_ood[unk_disjoint_mask],
+            methodology="strictly_disjoint_unknown_host_pair_bootstrap",
+        )
         s_disj = np.concatenate([ent_raw, ent_unk[unk_disjoint_mask]])
         y_disj = np.concatenate([np.zeros(len(ent_raw)), np.ones(int(unk_disjoint_mask.sum()))])
         s_ovlp = np.concatenate([ent_raw, ent_unk[~unk_disjoint_mask]])
@@ -648,6 +823,8 @@ def main() -> None:
             },
             "per_family": per_fam,
             "group_bootstrap_95ci": boot_unk,
+            "joint_union_bootstrap_95ci": boot_unk_joint,
+            "disjoint_only_bootstrap_95ci": boot_unk_disjoint,
         })
 
         del p_val, p_test, p_test_cal, p_unk

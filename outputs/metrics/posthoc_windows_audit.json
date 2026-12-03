@@ -165,6 +165,19 @@
           "val_risk": 0.0,
           "test_coverage": 0.0035335357706030453,
           "test_risk": 0.040689960194604136
+        },
+        "validation_calibrated_1pct_risk_tie_safe": {
+          "rank_tau_val_msp": 1.0,
+          "n_val_ties_at_rank_tau": 1556,
+          "val_coverage_at_rank_tau_ge": 0.0014908470042215116,
+          "val_risk_at_rank_tau_ge": 0.18637532133676094,
+          "tie_violates_1pct_risk": true,
+          "tie_safe_tau_val_msp": 1.01,
+          "n_val_ties_at_tie_safe_tau": 0,
+          "tie_safe_val_coverage": 0.0,
+          "tie_safe_val_risk": null,
+          "tie_safe_test_coverage": 0.0,
+          "tie_safe_test_risk": null
         }
       },
       "group_bootstrap_95ci": {
@@ -324,6 +337,19 @@
           "val_risk": 0.009999922187163168,
           "test_coverage": 0.9956159776454243,
           "test_risk": 0.0017571238547849921
+        },
+        "validation_calibrated_1pct_risk_tie_safe": {
+          "rank_tau_val_msp": 0.6566894054412842,
+          "n_val_ties_at_rank_tau": 2,
+          "val_coverage_at_rank_tau_ge": 0.9850589536093636,
+          "val_risk_at_rank_tau_ge": 0.009999922187163168,
+          "tie_violates_1pct_risk": false,
+          "tie_safe_tau_val_msp": 0.6566894054412842,
+          "n_val_ties_at_tie_safe_tau": 2,
+          "tie_safe_val_coverage": 0.9850589536093636,
+          "tie_safe_val_risk": 0.009999922187163168,
+          "tie_safe_test_coverage": 0.9956159776454243,
+          "tie_safe_test_risk": 0.0017571238547849921
         }
       },
       "group_bootstrap_95ci": {
@@ -483,6 +509,19 @@
           "val_risk": 0.009999990358667166,
           "test_coverage": 0.9988932109541172,
           "test_risk": 0.0028875362819497097
+        },
+        "validation_calibrated_1pct_risk_tie_safe": {
+          "rank_tau_val_msp": 0.6016095280647278,
+          "n_val_ties_at_rank_tau": 9,
+          "val_coverage_at_rank_tau_ge": 0.9937740849399541,
+          "val_risk_at_rank_tau_ge": 0.010002853826248215,
+          "tie_violates_1pct_risk": true,
+          "tie_safe_tau_val_msp": 0.6016703844070435,
+          "n_val_ties_at_tie_safe_tau": 5,
+          "tie_safe_val_coverage": 0.9937654617889015,
+          "tie_safe_val_risk": 0.009994263373811041,
+          "tie_safe_test_coverage": 0.9988922732621833,
+          "tie_safe_test_risk": 0.00288753899257177
         }
       },
       "group_bootstrap_95ci": {
@@ -642,6 +681,19 @@
           "val_risk": null,
           "test_coverage": 0.0,
           "test_risk": null
+        },
+        "validation_calibrated_1pct_risk_tie_safe": {
+          "rank_tau_val_msp": 1.01,
+          "n_val_ties_at_rank_tau": 0,
+          "val_coverage_at_rank_tau_ge": 0.0,
+          "val_risk_at_rank_tau_ge": null,
+          "tie_violates_1pct_risk": false,
+          "tie_safe_tau_val_msp": 1.01,
+          "n_val_ties_at_tie_safe_tau": 0,
+          "tie_safe_val_coverage": 0.0,
+          "tie_safe_val_risk": null,
+          "tie_safe_test_coverage": 0.0,
+          "tie_safe_test_risk": null
         }
       },
       "group_bootstrap_95ci": {
@@ -801,6 +853,19 @@
           "val_risk": 0.00999990125179806,
           "test_coverage": 0.9519692312020117,
           "test_risk": 0.003072879010847518
+        },
+        "validation_calibrated_1pct_risk_tie_safe": {
+          "rank_tau_val_msp": 0.8250322341918945,
+          "n_val_ties_at_rank_tau": 177,
+          "val_coverage_at_rank_tau_ge": 0.873354654872751,
+          "val_risk_at_rank_tau_ge": 0.010122630062686322,
+          "tie_violates_1pct_risk": true,
+          "tie_safe_tau_val_msp": 0.8250423669815063,
+          "n_val_ties_at_tie_safe_tau": 4,
+          "tie_safe_val_coverage": 0.8731850662353814,
+          "tie_safe_val_risk": 0.009930377628669662,
+          "tie_safe_test_coverage": 0.9519636050504088,
+          "tie_safe_test_risk": 0.0030725688356546543
         }
       },
       "group_bootstrap_95ci": {
@@ -960,6 +1025,19 @@
           "val_risk": null,
           "test_coverage": 0.0,
           "test_risk": null
+        },
+        "validation_calibrated_1pct_risk_tie_safe": {
+          "rank_tau_val_msp": 1.01,
+          "n_val_ties_at_rank_tau": 0,
+          "val_coverage_at_rank_tau_ge": 0.0,
+          "val_risk_at_rank_tau_ge": null,
+          "tie_violates_1pct_risk": false,
+          "tie_safe_tau_val_msp": 1.01,
+          "n_val_ties_at_tie_safe_tau": 0,
+          "tie_safe_val_coverage": 0.0,
+          "tie_safe_val_risk": null,
+          "tie_safe_test_coverage": 0.0,
+          "tie_safe_test_risk": null
         }
       },
       "group_bootstrap_95ci": {
@@ -1088,6 +1166,98 @@
         "overlapping_n": 1352794,
         "overlapping_entropy_auroc": 0.3465872798164995,
         "overlapping_entropy_auprc": 0.2194195958182072
+      },
+      "joint_union_bootstrap_95ci": {
+        "bootstrap_methodology": "joint_union_host_pair_multinomial_bootstrap",
+        "n_boot": 500,
+        "n_known_groups": 4722,
+        "n_unknown_groups": 256,
+        "n_union_groups": 4967,
+        "n_shared_known_unknown_groups": 11,
+        "n_known_flows": 3199345,
+        "n_unknown_flows": 1397074,
+        "unknown_auroc_entropy": {
+          "boot_mean": 0.3398750028293183,
+          "boot_std": 0.08456770974041722,
+          "ci95_lo": 0.1952676137968655,
+          "ci95_hi": 0.5151248843709735
+        },
+        "unknown_auroc_1m_msp": {
+          "boot_mean": 0.3399621249884611,
+          "boot_std": 0.08454083414061812,
+          "ci95_lo": 0.1955081217234017,
+          "ci95_hi": 0.5151535262938847
+        },
+        "unknown_recall_at_val_5pct_fpr_entropy": {
+          "boot_mean": 0.009306312113783653,
+          "boot_std": 0.001852962131582042,
+          "ci95_lo": 0.005838911078809208,
+          "ci95_hi": 0.012841662918207415
+        },
+        "known_fpr_at_val_5pct_fpr_entropy": {
+          "boot_mean": 0.13725183898002705,
+          "boot_std": 0.06613790192026262,
+          "ci95_lo": 0.025563266961395666,
+          "ci95_hi": 0.27836417793383583
+        },
+        "unknown_recall_at_val_5pct_fpr_1m_msp": {
+          "boot_mean": 0.009306312113783653,
+          "boot_std": 0.001852962131582042,
+          "ci95_lo": 0.005838911078809208,
+          "ci95_hi": 0.012841662918207415
+        },
+        "known_fpr_at_val_5pct_fpr_1m_msp": {
+          "boot_mean": 0.13725183898002705,
+          "boot_std": 0.06613790192026262,
+          "ci95_lo": 0.025563266961395666,
+          "ci95_hi": 0.27836417793383583
+        }
+      },
+      "disjoint_only_bootstrap_95ci": {
+        "bootstrap_methodology": "strictly_disjoint_unknown_host_pair_bootstrap",
+        "n_boot": 500,
+        "n_known_groups": 4722,
+        "n_unknown_groups": 162,
+        "n_union_groups": 4884,
+        "n_shared_known_unknown_groups": 0,
+        "n_known_flows": 3199345,
+        "n_unknown_flows": 44280,
+        "unknown_auroc_entropy": {
+          "boot_mean": 0.35929459267578273,
+          "boot_std": 0.11949116931262004,
+          "ci95_lo": 0.12680955375041222,
+          "ci95_hi": 0.5827833274915638
+        },
+        "unknown_auroc_1m_msp": {
+          "boot_mean": 0.3593823895996812,
+          "boot_std": 0.11951314519339216,
+          "ci95_lo": 0.12685465808548324,
+          "ci95_hi": 0.5828383356664172
+        },
+        "unknown_recall_at_val_5pct_fpr_entropy": {
+          "boot_mean": 0.003382704272407766,
+          "boot_std": 0.0018311289796265977,
+          "ci95_lo": 0.0007097464710061895,
+          "ci95_hi": 0.007128284872693132
+        },
+        "known_fpr_at_val_5pct_fpr_entropy": {
+          "boot_mean": 0.12824184433556235,
+          "boot_std": 0.062231088509323365,
+          "ci95_lo": 0.022338798226581417,
+          "ci95_hi": 0.2511474214469709
+        },
+        "unknown_recall_at_val_5pct_fpr_1m_msp": {
+          "boot_mean": 0.003382704272407766,
+          "boot_std": 0.0018311289796265977,
+          "ci95_lo": 0.0007097464710061895,
+          "ci95_hi": 0.007128284872693132
+        },
+        "known_fpr_at_val_5pct_fpr_1m_msp": {
+          "boot_mean": 0.12824184433556235,
+          "boot_std": 0.062231088509323365,
+          "ci95_lo": 0.022338798226581417,
+          "ci95_hi": 0.2511474214469709
+        }
       }
     },
     {
@@ -1173,6 +1343,98 @@
         "overlapping_n": 1352794,
         "overlapping_entropy_auroc": 0.8138403340408712,
         "overlapping_entropy_auprc": 0.6186197855625019
+      },
+      "joint_union_bootstrap_95ci": {
+        "bootstrap_methodology": "joint_union_host_pair_multinomial_bootstrap",
+        "n_boot": 500,
+        "n_known_groups": 4722,
+        "n_unknown_groups": 256,
+        "n_union_groups": 4967,
+        "n_shared_known_unknown_groups": 11,
+        "n_known_flows": 3199345,
+        "n_unknown_flows": 1397074,
+        "unknown_auroc_entropy": {
+          "boot_mean": 0.814910371709957,
+          "boot_std": 0.05160392483708302,
+          "ci95_lo": 0.7132877684474634,
+          "ci95_hi": 0.9003385534942344
+        },
+        "unknown_auroc_1m_msp": {
+          "boot_mean": 0.8117208141261649,
+          "boot_std": 0.05163668769224544,
+          "ci95_lo": 0.7084402306028584,
+          "ci95_hi": 0.8986304771222581
+        },
+        "unknown_recall_at_val_5pct_fpr_entropy": {
+          "boot_mean": 0.14614743914365158,
+          "boot_std": 0.04809320190662559,
+          "ci95_lo": 0.07962235770374568,
+          "ci95_hi": 0.26511852055678164
+        },
+        "known_fpr_at_val_5pct_fpr_entropy": {
+          "boot_mean": 0.008440419017549362,
+          "boot_std": 0.003018779030308765,
+          "ci95_lo": 0.0031949632271016637,
+          "ci95_hi": 0.014354509979513035
+        },
+        "unknown_recall_at_val_5pct_fpr_1m_msp": {
+          "boot_mean": 0.14614743914365158,
+          "boot_std": 0.04809320190662559,
+          "ci95_lo": 0.07962235770374568,
+          "ci95_hi": 0.26511852055678164
+        },
+        "known_fpr_at_val_5pct_fpr_1m_msp": {
+          "boot_mean": 0.008440419017549362,
+          "boot_std": 0.003018779030308765,
+          "ci95_lo": 0.0031949632271016637,
+          "ci95_hi": 0.014354509979513035
+        }
+      },
+      "disjoint_only_bootstrap_95ci": {
+        "bootstrap_methodology": "strictly_disjoint_unknown_host_pair_bootstrap",
+        "n_boot": 500,
+        "n_known_groups": 4722,
+        "n_unknown_groups": 162,
+        "n_union_groups": 4884,
+        "n_shared_known_unknown_groups": 0,
+        "n_known_flows": 3199345,
+        "n_unknown_flows": 44280,
+        "unknown_auroc_entropy": {
+          "boot_mean": 0.9894640894642027,
+          "boot_std": 0.004141096643688354,
+          "ci95_lo": 0.9803218656314546,
+          "ci95_hi": 0.9965426062175042
+        },
+        "unknown_auroc_1m_msp": {
+          "boot_mean": 0.9894629162588809,
+          "boot_std": 0.004139988018345574,
+          "ci95_lo": 0.9803219446794559,
+          "ci95_hi": 0.9965391975544979
+        },
+        "unknown_recall_at_val_5pct_fpr_entropy": {
+          "boot_mean": 0.7453688652036676,
+          "boot_std": 0.1824794065952882,
+          "ci95_lo": 0.3512153564467152,
+          "ci95_hi": 0.9959470021923886
+        },
+        "known_fpr_at_val_5pct_fpr_entropy": {
+          "boot_mean": 0.007965706901390503,
+          "boot_std": 0.00297161302939067,
+          "ci95_lo": 0.0025648821351069847,
+          "ci95_hi": 0.013878351347737261
+        },
+        "unknown_recall_at_val_5pct_fpr_1m_msp": {
+          "boot_mean": 0.7453688652036676,
+          "boot_std": 0.1824794065952882,
+          "ci95_lo": 0.3512153564467152,
+          "ci95_hi": 0.9959470021923886
+        },
+        "known_fpr_at_val_5pct_fpr_1m_msp": {
+          "boot_mean": 0.007965706901390503,
+          "boot_std": 0.00297161302939067,
+          "ci95_lo": 0.0025648821351069847,
+          "ci95_hi": 0.013878351347737261
+        }
       }
     },
     {
@@ -1258,6 +1520,98 @@
         "overlapping_n": 1352794,
         "overlapping_entropy_auroc": 0.7882704574908146,
         "overlapping_entropy_auprc": 0.5926416129072193
+      },
+      "joint_union_bootstrap_95ci": {
+        "bootstrap_methodology": "joint_union_host_pair_multinomial_bootstrap",
+        "n_boot": 500,
+        "n_known_groups": 4722,
+        "n_unknown_groups": 256,
+        "n_union_groups": 4967,
+        "n_shared_known_unknown_groups": 11,
+        "n_known_flows": 3199345,
+        "n_unknown_flows": 1397074,
+        "unknown_auroc_entropy": {
+          "boot_mean": 0.7751370097454148,
+          "boot_std": 0.07603068443828224,
+          "ci95_lo": 0.6125826397438958,
+          "ci95_hi": 0.8963233929581866
+        },
+        "unknown_auroc_1m_msp": {
+          "boot_mean": 0.7587192590214115,
+          "boot_std": 0.07665302211129373,
+          "ci95_lo": 0.5943663906430667,
+          "ci95_hi": 0.8808074843987646
+        },
+        "unknown_recall_at_val_5pct_fpr_entropy": {
+          "boot_mean": 0.12045153057865718,
+          "boot_std": 0.02454031465336139,
+          "ci95_lo": 0.07426552624606825,
+          "ci95_hi": 0.16844990161521456
+        },
+        "known_fpr_at_val_5pct_fpr_entropy": {
+          "boot_mean": 0.021895177065942198,
+          "boot_std": 0.0075915661849477655,
+          "ci95_lo": 0.00995448897541504,
+          "ci95_hi": 0.03945314969713865
+        },
+        "unknown_recall_at_val_5pct_fpr_1m_msp": {
+          "boot_mean": 0.12045153057865718,
+          "boot_std": 0.02454031465336139,
+          "ci95_lo": 0.07426552624606825,
+          "ci95_hi": 0.16844990161521456
+        },
+        "known_fpr_at_val_5pct_fpr_1m_msp": {
+          "boot_mean": 0.021895177065942198,
+          "boot_std": 0.0075915661849477655,
+          "ci95_lo": 0.00995448897541504,
+          "ci95_hi": 0.03945314969713865
+        }
+      },
+      "disjoint_only_bootstrap_95ci": {
+        "bootstrap_methodology": "strictly_disjoint_unknown_host_pair_bootstrap",
+        "n_boot": 500,
+        "n_known_groups": 4722,
+        "n_unknown_groups": 162,
+        "n_union_groups": 4884,
+        "n_shared_known_unknown_groups": 0,
+        "n_known_flows": 3199345,
+        "n_unknown_flows": 44280,
+        "unknown_auroc_entropy": {
+          "boot_mean": 0.8497653712852086,
+          "boot_std": 0.05520458216386951,
+          "ci95_lo": 0.7247659634749719,
+          "ci95_hi": 0.9359010837248946
+        },
+        "unknown_auroc_1m_msp": {
+          "boot_mean": 0.8459870307300241,
+          "boot_std": 0.05767755763930822,
+          "ci95_lo": 0.7149606699787049,
+          "ci95_hi": 0.9355836676688704
+        },
+        "unknown_recall_at_val_5pct_fpr_entropy": {
+          "boot_mean": 0.029824911807620022,
+          "boot_std": 0.013568545206211112,
+          "ci95_lo": 0.0105044865814634,
+          "ci95_hi": 0.05551357119392356
+        },
+        "known_fpr_at_val_5pct_fpr_entropy": {
+          "boot_mean": 0.0208243345625699,
+          "boot_std": 0.007176461122157066,
+          "ci95_lo": 0.008203548531361422,
+          "ci95_hi": 0.035984815581644146
+        },
+        "unknown_recall_at_val_5pct_fpr_1m_msp": {
+          "boot_mean": 0.029824911807620022,
+          "boot_std": 0.013568545206211112,
+          "ci95_lo": 0.0105044865814634,
+          "ci95_hi": 0.05551357119392356
+        },
+        "known_fpr_at_val_5pct_fpr_1m_msp": {
+          "boot_mean": 0.0208243345625699,
+          "boot_std": 0.007176461122157066,
+          "ci95_lo": 0.008203548531361422,
+          "ci95_hi": 0.035984815581644146
+        }
       }
     },
     {
@@ -1391,6 +1745,98 @@
         "overlapping_n": 1352794,
         "overlapping_entropy_auroc": 0.5408084597837193,
         "overlapping_entropy_auprc": 0.3163774104051146
+      },
+      "joint_union_bootstrap_95ci": {
+        "bootstrap_methodology": "joint_union_host_pair_multinomial_bootstrap",
+        "n_boot": 500,
+        "n_known_groups": 4722,
+        "n_unknown_groups": 256,
+        "n_union_groups": 4967,
+        "n_shared_known_unknown_groups": 11,
+        "n_known_flows": 3199345,
+        "n_unknown_flows": 1397074,
+        "unknown_auroc_entropy": {
+          "boot_mean": 0.500816876032298,
+          "boot_std": 0.10787813883617907,
+          "ci95_lo": 0.2699210585972526,
+          "ci95_hi": 0.683705697964553
+        },
+        "unknown_auroc_1m_msp": {
+          "boot_mean": 0.44160008925874544,
+          "boot_std": 0.10007787641582422,
+          "ci95_lo": 0.249209320966305,
+          "ci95_hi": 0.6232057238535517
+        },
+        "unknown_recall_at_val_5pct_fpr_entropy": {
+          "boot_mean": 0.024126668797627808,
+          "boot_std": 0.0040707922124484505,
+          "ci95_lo": 0.015797729170245405,
+          "ci95_hi": 0.03176531028630688
+        },
+        "known_fpr_at_val_5pct_fpr_entropy": {
+          "boot_mean": 0.04581462562100792,
+          "boot_std": 0.014657060558406373,
+          "ci95_lo": 0.015263835304623288,
+          "ci95_hi": 0.07133838479561139
+        },
+        "unknown_recall_at_val_5pct_fpr_1m_msp": {
+          "boot_mean": 0.017214094865914065,
+          "boot_std": 0.004152844650522755,
+          "ci95_lo": 0.008899618197282463,
+          "ci95_hi": 0.024465393278021285
+        },
+        "known_fpr_at_val_5pct_fpr_1m_msp": {
+          "boot_mean": 0.051019829706475735,
+          "boot_std": 0.03303632281933687,
+          "ci95_lo": 0.011336925186501506,
+          "ci95_hi": 0.13253324825073753
+        }
+      },
+      "disjoint_only_bootstrap_95ci": {
+        "bootstrap_methodology": "strictly_disjoint_unknown_host_pair_bootstrap",
+        "n_boot": 500,
+        "n_known_groups": 4722,
+        "n_unknown_groups": 162,
+        "n_union_groups": 4884,
+        "n_shared_known_unknown_groups": 0,
+        "n_known_flows": 3199345,
+        "n_unknown_flows": 44280,
+        "unknown_auroc_entropy": {
+          "boot_mean": 0.29899410906609264,
+          "boot_std": 0.1252493679384279,
+          "ci95_lo": 0.09069976781450431,
+          "ci95_hi": 0.5609030119367587
+        },
+        "unknown_auroc_1m_msp": {
+          "boot_mean": 0.31192580885886156,
+          "boot_std": 0.12931086431087296,
+          "ci95_lo": 0.09780914705914508,
+          "ci95_hi": 0.5836346050274668
+        },
+        "unknown_recall_at_val_5pct_fpr_entropy": {
+          "boot_mean": 0.0019248152006433848,
+          "boot_std": 0.0010065780465932208,
+          "ci95_lo": 0.0011960504192725285,
+          "ci95_hi": 0.0031585349907951974
+        },
+        "known_fpr_at_val_5pct_fpr_entropy": {
+          "boot_mean": 0.046365136116727025,
+          "boot_std": 0.014755424201889803,
+          "ci95_lo": 0.015569436182362981,
+          "ci95_hi": 0.07459466728775682
+        },
+        "unknown_recall_at_val_5pct_fpr_1m_msp": {
+          "boot_mean": 0.07478170352669375,
+          "boot_std": 0.0777502033938016,
+          "ci95_lo": 0.001549824282328392,
+          "ci95_hi": 0.24668240450897772
+        },
+        "known_fpr_at_val_5pct_fpr_1m_msp": {
+          "boot_mean": 0.04908410484268268,
+          "boot_std": 0.03097942314190641,
+          "ci95_lo": 0.011446334628356702,
+          "ci95_hi": 0.12068450555443264
+        }
       }
     },
     {
@@ -1516,6 +1962,98 @@
         "overlapping_n": 1352794,
         "overlapping_entropy_auroc": 0.9199096093705104,
         "overlapping_entropy_auprc": 0.8099927860295009
+      },
+      "joint_union_bootstrap_95ci": {
+        "bootstrap_methodology": "joint_union_host_pair_multinomial_bootstrap",
+        "n_boot": 500,
+        "n_known_groups": 4722,
+        "n_unknown_groups": 256,
+        "n_union_groups": 4967,
+        "n_shared_known_unknown_groups": 11,
+        "n_known_flows": 3199345,
+        "n_unknown_flows": 1397074,
+        "unknown_auroc_entropy": {
+          "boot_mean": 0.9219224172917841,
+          "boot_std": 0.02551080024397776,
+          "ci95_lo": 0.8717388696929059,
+          "ci95_hi": 0.9707298718483615
+        },
+        "unknown_auroc_1m_msp": {
+          "boot_mean": 0.9238163001165228,
+          "boot_std": 0.024256759047211432,
+          "ci95_lo": 0.8782200226000102,
+          "ci95_hi": 0.9701105043068857
+        },
+        "unknown_recall_at_val_5pct_fpr_entropy": {
+          "boot_mean": 0.19607677179986713,
+          "boot_std": 0.05963344010964219,
+          "ci95_lo": 0.10474130862942473,
+          "ci95_hi": 0.3435466716521267
+        },
+        "known_fpr_at_val_5pct_fpr_entropy": {
+          "boot_mean": 0.0028520379871347337,
+          "boot_std": 0.0012272212602872697,
+          "ci95_lo": 0.0009647404378511661,
+          "ci95_hi": 0.005360468402191989
+        },
+        "unknown_recall_at_val_5pct_fpr_1m_msp": {
+          "boot_mean": 0.3040033096052496,
+          "boot_std": 0.0762123111716994,
+          "ci95_lo": 0.1844868898907953,
+          "ci95_hi": 0.4856328675295094
+        },
+        "known_fpr_at_val_5pct_fpr_1m_msp": {
+          "boot_mean": 0.008356264785063287,
+          "boot_std": 0.0031235566987648407,
+          "ci95_lo": 0.002977641797944513,
+          "ci95_hi": 0.01482557225008198
+        }
+      },
+      "disjoint_only_bootstrap_95ci": {
+        "bootstrap_methodology": "strictly_disjoint_unknown_host_pair_bootstrap",
+        "n_boot": 500,
+        "n_known_groups": 4722,
+        "n_unknown_groups": 162,
+        "n_union_groups": 4884,
+        "n_shared_known_unknown_groups": 0,
+        "n_known_flows": 3199345,
+        "n_unknown_flows": 44280,
+        "unknown_auroc_entropy": {
+          "boot_mean": 0.9485881621869349,
+          "boot_std": 0.023195282747601336,
+          "ci95_lo": 0.8955694985601608,
+          "ci95_hi": 0.9849180232191155
+        },
+        "unknown_auroc_1m_msp": {
+          "boot_mean": 0.9650296893059229,
+          "boot_std": 0.01751947334234335,
+          "ci95_lo": 0.925173295080272,
+          "ci95_hi": 0.9897510762959301
+        },
+        "unknown_recall_at_val_5pct_fpr_entropy": {
+          "boot_mean": 0.2615284506412416,
+          "boot_std": 0.18470715906845167,
+          "ci95_lo": 0.005909539847913299,
+          "ci95_hi": 0.6608632254536044
+        },
+        "known_fpr_at_val_5pct_fpr_entropy": {
+          "boot_mean": 0.002688720134456311,
+          "boot_std": 0.00119291024021821,
+          "ci95_lo": 0.0008384889212343939,
+          "ci95_hi": 0.0050342154588055125
+        },
+        "unknown_recall_at_val_5pct_fpr_1m_msp": {
+          "boot_mean": 0.2665930989422135,
+          "boot_std": 0.18930826642061582,
+          "ci95_lo": 0.005321719829137256,
+          "ci95_hi": 0.6757341500860007
+        },
+        "known_fpr_at_val_5pct_fpr_1m_msp": {
+          "boot_mean": 0.008024262214793989,
+          "boot_std": 0.003150129196290948,
+          "ci95_lo": 0.0029513561130491634,
+          "ci95_hi": 0.014683228533072083
+        }
       }
     },
     {
@@ -1645,6 +2183,98 @@
         "overlapping_n": 1352794,
         "overlapping_entropy_auroc": 0.5167268911369429,
         "overlapping_entropy_auprc": 0.3123422521071243
+      },
+      "joint_union_bootstrap_95ci": {
+        "bootstrap_methodology": "joint_union_host_pair_multinomial_bootstrap",
+        "n_boot": 500,
+        "n_known_groups": 4722,
+        "n_unknown_groups": 256,
+        "n_union_groups": 4967,
+        "n_shared_known_unknown_groups": 11,
+        "n_known_flows": 3199345,
+        "n_unknown_flows": 1397074,
+        "unknown_auroc_entropy": {
+          "boot_mean": 0.5188328561110563,
+          "boot_std": 0.011758001882331833,
+          "ci95_lo": 0.4985197581539401,
+          "ci95_hi": 0.5451064687745566
+        },
+        "unknown_auroc_1m_msp": {
+          "boot_mean": 0.5187780531752758,
+          "boot_std": 0.011741677206789666,
+          "ci95_lo": 0.4985406602270749,
+          "ci95_hi": 0.5449971521123329
+        },
+        "unknown_recall_at_val_5pct_fpr_entropy": {
+          "boot_mean": 0.05717893072574735,
+          "boot_std": 0.023347037054716042,
+          "ci95_lo": 0.021494057144435495,
+          "ci95_hi": 0.11247859299019725
+        },
+        "known_fpr_at_val_5pct_fpr_entropy": {
+          "boot_mean": 0.023262742159882898,
+          "boot_std": 0.012744838180500555,
+          "ci95_lo": 0.005893630664287443,
+          "ci95_hi": 0.055131468970896554
+        },
+        "unknown_recall_at_val_5pct_fpr_1m_msp": {
+          "boot_mean": 0.05705835226296987,
+          "boot_std": 0.023307607057988986,
+          "ci95_lo": 0.021430203374159837,
+          "ci95_hi": 0.11225695478718323
+        },
+        "known_fpr_at_val_5pct_fpr_1m_msp": {
+          "boot_mean": 0.0215942363781501,
+          "boot_std": 0.011540617786110208,
+          "ci95_lo": 0.005415721581640909,
+          "ci95_hi": 0.05140927238377703
+        }
+      },
+      "disjoint_only_bootstrap_95ci": {
+        "bootstrap_methodology": "strictly_disjoint_unknown_host_pair_bootstrap",
+        "n_boot": 500,
+        "n_known_groups": 4722,
+        "n_unknown_groups": 162,
+        "n_union_groups": 4884,
+        "n_shared_known_unknown_groups": 0,
+        "n_known_flows": 3199345,
+        "n_unknown_flows": 44280,
+        "unknown_auroc_entropy": {
+          "boot_mean": 0.49086601012771985,
+          "boot_std": 0.005629213818828123,
+          "ci95_lo": 0.4777245078640177,
+          "ci95_hi": 0.49907855066823353
+        },
+        "unknown_auroc_1m_msp": {
+          "boot_mean": 0.4908835332607709,
+          "boot_std": 0.005628860299498614,
+          "ci95_lo": 0.47776162033907044,
+          "ci95_hi": 0.4990985248142781
+        },
+        "unknown_recall_at_val_5pct_fpr_entropy": {
+          "boot_mean": 0.00010840639928305571,
+          "boot_std": 7.683924026677066e-05,
+          "ci95_lo": 0.0,
+          "ci95_hi": 0.0002486782301281515
+        },
+        "known_fpr_at_val_5pct_fpr_entropy": {
+          "boot_mean": 0.02259630072972984,
+          "boot_std": 0.012660614605057656,
+          "ci95_lo": 0.0038215474756058336,
+          "ci95_hi": 0.0528252889114655
+        },
+        "unknown_recall_at_val_5pct_fpr_1m_msp": {
+          "boot_mean": 8.816729989706036e-05,
+          "boot_std": 6.182165031767089e-05,
+          "ci95_lo": 0.0,
+          "ci95_hi": 0.00020257223296440171
+        },
+        "known_fpr_at_val_5pct_fpr_1m_msp": {
+          "boot_mean": 0.02103638864280102,
+          "boot_std": 0.011958332710114821,
+          "ci95_lo": 0.003625081869091975,
+          "ci95_hi": 0.05142409668445615
+        }
       }
     }
   ],
