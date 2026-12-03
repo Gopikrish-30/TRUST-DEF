@@ -6,8 +6,8 @@
   <p align="center">
     <a href="https://github.com/"><img src="https://img.shields.io/badge/Python-3.11%2B-blue.svg?style=for-the-badge&logo=python" alt="Python 3.11+"></a>
     <a href="https://github.com/"><img src="https://img.shields.io/badge/Dataset-16.9M%20Flows-orange.svg?style=for-the-badge&logo=database" alt="16.9M Flows"></a>
-    <a href="https://github.com/"><img src="https://img.shields.io/badge/Leakage%20Free-Verified-success.svg?style=for-the-badge&logo=shield" alt="Zero Leakage"></a>
-    <a href="https://github.com/"><img src="https://img.shields.io/badge/Tests-39%20Passed-brightgreen.svg?style=for-the-badge&logo=pytest" alt="39 Tests Passed"></a>
+    <a href="https://github.com/"><img src="https://img.shields.io/badge/Known%20Splits-Host--Pair%20Isolated-success.svg?style=for-the-badge&logo=shield" alt="Known Splits Host-Pair Isolated"></a>
+    <a href="https://github.com/"><img src="https://img.shields.io/badge/Tests-43%20Passed-brightgreen.svg?style=for-the-badge&logo=pytest" alt="43 Tests Passed"></a>
     <a href="https://github.com/"><img src="https://img.shields.io/badge/Provenance-Single%20Machine%20Verified-blue.svg?style=for-the-badge" alt="Verified Provenance"></a>
   </p>
 </p>
@@ -22,7 +22,7 @@ Modern machine learning-based Network Intrusion Detection Systems (NIDS) routine
 3. **Closed-World Vulnerability:** Novel, unseen attack families are force-fitted into known attack classes with arbitrary certainty.
 4. **Cross-Network Collapse:** Models trained on one testbed degrade severely when deployed across different networks due to covariate and concept shift.
 
-**TRUST-DEF** is a reproducible research framework that evaluates **post-hoc probability calibration, predictive uncertainty estimation, held-out attack isolation, and selective risk-coverage decision policies** under a strict zero-leakage protocol.
+**TRUST-DEF** is a reproducible research framework that evaluates **post-hoc probability calibration, predictive uncertainty estimation, held-out attack isolation, and selective risk-coverage decision policies** using shortcut feature removal, host-pair isolated known partitions, and a documented held-out host-pair overlap audit.
 
 > **Evaluation Scale:** Evaluated across all **16,940,496 standardized NetFlow records** of `NF-ToN-IoT-v2` (2.68 GB) and **2,390,275 flows** of `NF-UNSW-NB15-v2` (421.4 MB) with zero subsampling and strict grouped host-pair partitioning.
 
@@ -47,9 +47,9 @@ All numbers are produced deterministically from stored model predictions and ver
 
 ## 🔬 Core Scientific Findings (Including Negative Results)
 
-### 1. Zero-Leakage Protocol & Standardized Schema
+### 1. Leakage Controls, Split Scope & Standardized Schema
 - **No Identity Shortcuts:** Strips all IP addresses (`IPV4_*`), port numbers (`L4_*`), and Time-to-Live (`MIN_TTL`, `MAX_TTL`) shortcuts, forcing models to learn transport dynamics.
-- **Grouped Host-Pair Splitting:** Constrains flows from the same `(src_ip, dst_ip)` host pair (`31,645` pairs total) to a single partition. Because splitting by group count rather than flow count yielded skewed partition sizes (`validation` 6.16%, `test` 18.89%), `500`-replicate host-pair cluster bootstrap 95% CIs are reported in `outputs/metrics/posthoc_windows_audit.json`.
+- **Grouped Host-Pair Splitting (Known Partitions & Held-Out Caveat):** Constrains known-class flows from the same `(src_ip, dst_ip)` host pair (`31,483` known pairs; `31,645` total) to a single known partition (`train`, `calibration`, `validation`, or `test`). Because held-out attack rows (`dos`, `injection`) are separated prior to group assignment, `94` of `256` held-out pairs (`1,352,794` flows, `96.83%`) share host pairs with known splits (documented and stress-tested via a `162`-pair strictly disjoint sensitivity check in `outputs/metrics/posthoc_windows_audit.json`). Splitting by group count rather than flow count also yielded skewed partition sizes (`validation` 6.16%, `test` 18.89%), so `500`-replicate host-pair cluster bootstrap 95% CIs are reported alongside point estimates.
 - **Standardized 43-Feature NetFlow v2 Schema:** Evaluates on the unified schema by Sarhan et al. (University of Queensland), enabling valid cross-dataset transfer without ad-hoc column mapping.
 
 ### 2. Post-Hoc Probability Calibration (Hypothesis H1)
@@ -136,7 +136,7 @@ TRUST-DEF/
 ├── scripts/                         # Helper scripts
 │   └── generate_publication_artifacts.py # Generates figures and LaTeX tables from JSONs
 ├── src/trust_def/                   # Core modular framework package
-│   ├── splitting.py                 # Leakage-free grouped host-pair splitting
+│   ├── splitting.py                 # Grouped host-pair splitting (known partitions)
 │   ├── preprocessing.py             # Fit-on-train transformer pipeline
 │   ├── train_baselines.py           # Model training and prediction serialization
 │   ├── calibration.py               # Post-hoc temperature scaling
@@ -144,7 +144,7 @@ TRUST-DEF/
 │   ├── unknown_attack.py            # Held-out attack isolation evaluation
 │   ├── decision_policy.py           # Risk-coverage curves and selective gating
 │   └── cross_dataset.py             # Cross-network transfer with schema guard
-└── tests/                           # 39 unit tests (leakage, determinism, calibration)
+└── tests/                           # 43 unit tests (known-split isolation, determinism, calibration, audit helpers)
 ```
 
 ---
@@ -189,7 +189,7 @@ pip install -e . -r requirements.txt
 
 ### 2. Verify Suite Integrity
 ```bash
-# Run the 39 unit tests (leakage prevention, determinism, calibration)
+# Run the 43 unit tests (known-split isolation, determinism, calibration, audit helpers)
 pytest -q
 ```
 
@@ -200,7 +200,7 @@ You can execute the entire pipeline or individual modular stages:
 # Run data audit
 python -m trust_def.run audit --config configs/nf_ton_iot_v2.yaml
 
-# Create leakage-free grouped splits
+# Create grouped host-pair splits (known partitions)
 python -m trust_def.run split --config configs/nf_ton_iot_v2.yaml
 
 # Train models and serialize predictions
