@@ -71,7 +71,8 @@ confidence — and be allowed to abstain.
   calibration error (`ECE`/`NLL`) on an untouched set when raw probabilities
   are miscalibrated.
 - **H2** Predictive uncertainty separates in-distribution classification errors
-  from correct predictions under leakage-free evaluation.
+  from correct predictions under shortcut-removed, host-pair-isolated known
+  evaluation.
 - **H3** Held-out attack families and cross-dataset distribution shift trigger
   elevated predictive uncertainty relative to known in-distribution test flows.
 - **H4** A two-way selective deferral policy (`ACCEPT` vs. `DEFER`) lowers
@@ -366,7 +367,7 @@ python -m trust_def.run crossdataset --config configs/nf_ton_iot_v2.yaml \
 ### 8.4 Tests and figures
 
 ```bash
-pytest -q                               # 39 tests: leakage safety, determinism, metrics
+pytest -q                               # 64 tests: leakage safety, tie-aware policy, reservoir sampling, provenance, bootstrap
 jupyter notebook notebooks/figures.ipynb  # renders figures from outputs/ only
 ```
 

@@ -7,7 +7,7 @@
     <a href="https://github.com/"><img src="https://img.shields.io/badge/Python-3.11%2B-blue.svg?style=for-the-badge&logo=python" alt="Python 3.11+"></a>
     <a href="https://github.com/"><img src="https://img.shields.io/badge/Dataset-16.9M%20Flows-orange.svg?style=for-the-badge&logo=database" alt="16.9M Flows"></a>
     <a href="https://github.com/"><img src="https://img.shields.io/badge/Known%20Splits-Host--Pair%20Isolated-success.svg?style=for-the-badge&logo=shield" alt="Known Splits Host-Pair Isolated"></a>
-    <a href="https://github.com/"><img src="https://img.shields.io/badge/Tests-43%20Passed-brightgreen.svg?style=for-the-badge&logo=pytest" alt="43 Tests Passed"></a>
+    <a href="https://github.com/"><img src="https://img.shields.io/badge/Tests-64%20Passed-brightgreen.svg?style=for-the-badge&logo=pytest" alt="64 Tests Passed"></a>
     <a href="https://github.com/"><img src="https://img.shields.io/badge/Provenance-Single%20Machine%20Verified-blue.svg?style=for-the-badge" alt="Verified Provenance"></a>
   </p>
 </p>
@@ -37,7 +37,7 @@ All numbers are produced deterministically from stored model predictions and ver
 | **Random Forest** | Binary | 3,199,345 | **0.9939** | **0.9878** | **0.0049** *(0.49%)* | **0.9948** | **0.8194** | **100.0%** | **99.56%** *(0.1757% risk)* |
 | **LightGBM** | Binary | 3,199,345 | **0.9945** | **0.9891** | **0.0050** *(0.50%)* | **0.9768** | **0.7903** | **100.0%** | **99.89%** *(0.2888% risk)* |
 | **Random Forest** | Multiclass | 3,199,345 | **0.6183** *(W-F1: 0.985)* | **0.9813** | **0.0091** *(0.91%)* | **0.9606** | **0.9208** | **98.66%** | **95.20%** *(0.3073% risk)* |
-| **LightGBM** | Multiclass | 3,199,345 | 0.4666 *(W-F1: 0.735)* | 0.6952 | **0.1781** *(17.8%)* | 0.4921 | 0.5159 | 2.55% | 0.00% *(full deferral)* |
+| **LightGBM** | Multiclass | 3,199,345 | 0.4666 *(W-F1: 0.735)* | 0.6952 | **0.1781** *(17.8%)* | 0.4921 | 0.5159 | 0.00% | 0.00% *(full deferral)* |
 | **Logistic Regression** | Binary | 3,199,345 | 0.7099 | 0.4917 | 0.1863 *(18.6%)* | 0.8786 | 0.3470 | 0.03% | 0.00% *(full deferral)* |
 
 * **Zero-Shot Cross-Dataset Transfer (`NF-ToN-IoT-v2 → NF-UNSW-NB15-v2`):** Deploying models trained on IoT traffic directly onto 2.39M flows of an enterprise network causes classification to collapse (`MCC ≈ 0`), while triggering a **14.2× predictive entropy surge for Random Forest (`0.0408 → 0.5799`, deferring 78.1% of foreign flows)** and **6.5× for LightGBM (`0.0355 → 0.2316`, deferring 27.2% with 6× higher error rate on deferred traffic)**.
@@ -70,9 +70,9 @@ Evaluated on **`1,397,074` flows** (`256` host pairs) from two held-out attack f
 - **Host-pair overlap & stratified exact-AUROC bootstrap audit:** Because held-out attack rows are removed before group splitting of known classes, `94` of the `256` held-out host pairs (`1,352,794` flows, `96.83%`) also appear in known partitions (`train`: `62`, `calibration`: `8`, `validation`: `13`, `test`: `11`). A three-stratum host-pair bootstrap (`11` shared `test`/unknown pairs resampled jointly with identical weights, `4,711` known-only pairs, and `245` unknown-only pairs; preserving exact sample cluster sizes) with exact unquantized tie-aware AUROC gives multiclass RF entropy AUROC 95% CI **`[0.8736, 0.9727]`** (`[0.8834, 0.9732]` for `1−MSP`). As a sensitivity check across the **`162` strictly disjoint pairs (`44,280` flows, `3.17%`)**, two-sample host-pair resampling (`4,722` known vs. `162` disjoint pairs) yields **`0.9469`** (`95% CI [0.9030, 0.9839]`) for multiclass RF and **`0.9891`** (`95% CI [0.9808, 0.9963]`, recall `[0.3575, 0.9958]`) for binary RF; however, because this subset represents only `3.17%` of held-out flows and shows wide thresholded recall CIs (`[0.0061, 0.6698]` for multiclass RF `1−MSP`), it serves only as sensitivity evidence rather than proof of host-pair-invariant generalization on its own.
 
 ### 5. Selective Risk-Coverage Decision Policy (Hypothesis H4)
-- **Retrospective test-curve bound:** Across the test risk–coverage curve (`coverage_at_risk`), multiclass Random Forest can automate up to **`98.66%`** of traffic (`AURC = 0.000570`) while staying under a `1%` error ceiling; deferring the top `20%` most uncertain flows (`80%` coverage) reduces residual error from `1.49%` to **`0.0092%`**.
+- **Retrospective test-curve bound (tie-aware step AURC):** Grouping identical confidence scores into complete tie blocks across the test curve (`coverage_at_risk`), multiclass Random Forest can automate up to **`98.66%`** (`0.986605`, `AURC = 0.000571`) while staying under a `1%` error ceiling; deferring the top `20%` most uncertain flows (`80%` coverage) reduces residual error from `1.49%` to **`0.0092%`**. By contrast, models whose highest-confidence tie block already violates `1%` risk (`lightgbm/multiclass` with only `5,406` unique MSP values, `logreg/binary`, `logreg/multiclass`) yield **`0.00%`** retrospective `coverage_at_risk_0.01` under complete-tie evaluation.
 - **Untouched tie-safe validation-calibrated gate (`ACCEPT` vs. `DEFER`):** Evaluating `MSP >= tau` across unique sorted probabilities eliminates validation-tie leakage (`logreg/binary` had `1,556` ties at `1.0` giving `18.64%` actual validation risk, reducing tie-safe coverage to `0.00%` at `tau_val = 1.01`; `logreg/multiclass` and `lightgbm/multiclass` likewise conservatively abstain at `tau_val = 1.01` with `0.00%` coverage rather than achieving selective automation). Multiclass RF stepped `177` ties from `0.825032` at `1.012%` val risk to tie-safe **`tau_val = 0.825042`** at `0.993%` val risk / `87.32%` val coverage, and binary LightGBM stepped `9` ties from `0.601610` to **`0.601670`** at `0.9994%` val risk. Treated strictly as an empirical validation operating point (not a formal distribution-free risk guarantee), these untouched tie-safe thresholds automate **`95.20%`** of test traffic at **`0.3073%` test risk** for multiclass RF, **`99.56%`** at `0.1757%` risk for binary RF, and **`99.89%`** at `0.2888%` risk for binary LightGBM.
-- **Negative finding on composite score & drift decoupling:** `drift.py` is implemented as a standalone covariate-monitoring module, whereas `weighted_trust_score` in `decision_policy.py` sets `drift=0` and `ood=1−MSP` and performs equivalently or slightly worse than raw `MSP` (`0.000606` vs. `0.000570` on multiclass RF).
+- **Negative finding on composite score & drift decoupling:** `drift.py` is implemented as a standalone covariate-monitoring module, whereas `weighted_trust_score` in `decision_policy.py` sets `drift=0` and `ood=1−MSP` and fails to beat raw `MSP` across all six runs under tie-aware AURC (`0.000607` vs. `0.000571` on multiclass RF; `2.697e-5` parity/worse on binary RF; only `logreg/binary` improves marginally at high risk `0.098446` vs `0.098538`).
 - **Scope notes:** Full-scale Windows runs use `seed 42` with 500-replicate host-pair cluster bootstrap 95% CIs (not multi-seed averages); `evidence_log.py` is a unit-tested SHA-256 hash-chain prototype not invoked by the main CLI; and throughput benchmarks measure offline 50k-flow batch inference rather than live packet capture.
 
 ---
@@ -81,22 +81,27 @@ Evaluated on **`1,397,074` flows** (`256` host pairs) from two held-out attack f
 
 ```mermaid
 flowchart TD
-    RAW["Raw NetFlow v2 Traffic<br/>(16.94M NF-ToN-IoT-v2 / 2.39M NF-UNSW-NB15-v2)"] --> CLEAN["Data Hygiene & Leakage Control<br/>(Drop IPV4_*, L4_*, TTL shortcuts)"]
+    RAW["Raw NetFlow v2 Traffic<br/>(16.94M NF-ToN-IoT-v2 / 2.39M NF-UNSW-NB15-v2)"] --> CLEAN["Shortcut Removal & Host-Pair Grouping<br/>(Drop IPV4_*, L4_*, TTL; known pairs isolated; 94/256 holdout overlap audited)"]
     CLEAN --> PREPROC["Train-Only Preprocessing<br/>(Log1p Heavy-Tails + Median Impute + StandardScale)"]
-    PREPROC --> MODEL["Baseline Classifiers<br/>(Random Forest / LightGBM / LogReg)"]
+    PREPROC --> MODEL["Model Inference<br/>(Random Forest / LightGBM / LogReg)"]
     MODEL --> CALIB["Temperature Scaling Calibration<br/>(Bounded scalar T* on 2.07M Calib Flows)"]
-    CALIB --> UNCERTAIN["Uncertainty & Drift Signals<br/>(Entropy, 1-MSP, Margin + PSI / JS)"]
-    UNCERTAIN --> POLICY{"2-Way Selective Deferral Gate<br/>(Confidence >= tau?)"}
-    
-    POLICY -- "Accept (95.20% @ 0.31% Test Risk)" --> AUTO["ACCEPT: AUTOMATED DECISION<br/>(0.0092% Error @ 80% Coverage)"]
-    POLICY -- "Defer (High Uncertainty)" --> REVIEW["DEFER: ANALYST REVIEW / SHIFT ALERT<br/>(98.3% Errors in Top 5% | 14.2x UNSW Surge)"]
-    
+    CALIB --> UNCERTAIN["Uncertainty Scoring<br/>(Entropy H(p), 1-MSP, Margin)"]
+    UNCERTAIN --> POLICY{"Validation-Calibrated Gate<br/>(MSP >= tau_val on Val?)"}
+
+    PREPROC -. "Standalone Diagnostic (drift=0 in gate)" .-> DRIFT["Covariate Drift Monitor<br/>(PSI / JS on Raw Features)"]
+    MODEL -. "Offline Retrospective Curve Eval" .-> RETRO["Test Risk-Coverage Analysis<br/>(Tie-Aware AURC 0.000571 RF-M, 98.66% Curve Bound)"]
+
+    POLICY -- "Accept (RF-M: 95.20% @ 0.3073% Test Risk)" --> AUTO["ACCEPT: Automated Decision<br/>(RF-B: 99.56% @ 0.1757% | LGBM-B: 99.89% @ 0.2888%)"]
+    POLICY -- "Defer (MSP < tau_val; 0% LogReg/LGBM-M)" --> REVIEW["DEFER: Unknown-Attack OOD & Shift Alert<br/>(1.40M Held-Out | 14.2x UNSW Entropy Surge)"]
+
     style RAW fill:#f8f9fa,stroke:#343a40
     style CLEAN fill:#e9ecef,stroke:#495057
     style PREPROC fill:#e2e3e5,stroke:#6c757d
     style MODEL fill:#cce5ff,stroke:#007bff
     style CALIB fill:#d4edda,stroke:#28a745
     style UNCERTAIN fill:#fff3cd,stroke:#ffc107
+    style DRIFT fill:#fff7ed,stroke:#fd7e14,stroke-dasharray: 5 5
+    style RETRO fill:#f8fafc,stroke:#64748b,stroke-dasharray: 5 5
     style POLICY fill:#d1ecf1,stroke:#17a2b8
     style AUTO fill:#d4edda,stroke:#28a745,font-weight:bold
     style REVIEW fill:#f8d7da,stroke:#dc3545,font-weight:bold
@@ -144,7 +149,7 @@ TRUST-DEF/
 │   ├── unknown_attack.py            # Held-out attack isolation evaluation
 │   ├── decision_policy.py           # Risk-coverage curves and selective gating
 │   └── cross_dataset.py             # Cross-network transfer with schema guard
-└── tests/                           # 43 unit tests (known-split isolation, determinism, calibration, audit helpers)
+└── tests/                           # 64 tests (known-split isolation, tie-aware policy, reservoir, provenance)
 ```
 
 ---
@@ -189,7 +194,7 @@ pip install -e . -r requirements.txt
 
 ### 2. Verify Suite Integrity
 ```bash
-# Run the 43 unit tests (known-split isolation, determinism, calibration, audit helpers)
+# Run the 64 tests (known-split isolation, tie-aware policy, reservoir sampling, provenance)
 pytest -q
 ```
 

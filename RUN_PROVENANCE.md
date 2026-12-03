@@ -23,12 +23,12 @@ This file records the exact machine, environment, dataset checksums, and artifac
 ## 3. Active Outputs vs. Archived Mac Dev Files
 
 All active metrics in `outputs/metrics/`, predictions in `outputs/predictions/`, models in `data/processed/models/`, figures in `outputs/figures/`, and tables in `outputs/tables/` correspond strictly to the **Windows full-scale `seed 42` run**:
-- Core pipeline outputs (`train_manifest`, `detection`, `calibration`, `uncertainty`, `unknown_attack`, `risk_coverage`, `ablation`, `cross_dataset_*_to_NF-UNSW-NB15-v2_*`)
+- Core pipeline outputs (`train_manifest`, `detection`, `calibration`, `uncertainty`, `unknown_attack`, tie-aware `risk_coverage`, `ablation`, `cross_dataset_*_to_NF-UNSW-NB15-v2_*`, consolidated `final_results_manifest.json`)
+- Dataset integrity & uniform reservoir correlation audit (`data/manifests/audit_NF-ToN-IoT-v2.json`: Windows 11, Python `3.11.9`, `200,000` rows uniformly sampled across all `17/17` chunks, `seed=0`) and split host-pair overlap audit (`data/manifests/splits_NF-ToN-IoT-v2.json`)
 - Post-hoc Windows audit (`outputs/metrics/posthoc_windows_audit.json` via `scripts/posthoc_windows_audit.py`)
 - Windows full-scale drift & robustness (`outputs/metrics/drift_NF-ToN-IoT-v2.json` and `outputs/metrics/robustness_NF-ToN-IoT-v2_random_forest_binary.json` via `scripts/run_windows_drift_robustness.py`)
-- Windows end-to-end efficiency (`outputs/metrics/efficiency_NF-ToN-IoT-v2.json` extracted from `posthoc_windows_audit.json`)
+- Windows offline batch-inference efficiency (`outputs/metrics/efficiency_NF-ToN-IoT-v2.json` extracted from `posthoc_windows_audit.json`)
 
 **Archived / Superseded Artifacts:**
 - Mac 2M dev artifacts (`seed13` and `seed2024` models/predictions with RF `300` unconstrained trees, plus old Mac `efficiency`, `ToN->ToN` 2M baseline) are archived in `outputs/archive_mac_dev_2M/` and excluded from all active tables/figures.
-- `data/manifests/audit_NF-ToN-IoT-v2.json` was generated on macOS (`Python 3.9.6`) on the identical unmodified `NF-ToN-IoT-v2.csv` (`2,676,491,000` bytes).
 - `experiments/logs/full_pipeline_execution.log` is a manually compiled summary log from the initial Oct 25–26 run (and contained stale references to `90x`, `0.0064`, and `0.040 us`); active ground truth is in `outputs/metrics/*.json`.
