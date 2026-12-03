@@ -150,6 +150,56 @@ def _assert_disjoint(parts: dict[str, np.ndarray]) -> None:
         seen |= s
 
 
+def audit_host_pair_overlap(
+    df: pd.DataFrame,
+    splits: dict[str, np.ndarray],
+    group_cols: list[str],
+) -> dict[str, Any]:
+    """Audit host-pair separation across known partitions and against unknown_holdout."""
+    present = [c for c in group_cols if c in df.columns]
+    if not present:
+        raise ValueError(f"Group columns {group_cols} missing from dataframe columns {list(df.columns)}")
+    pair_series = df[present].astype(str).agg("|".join, axis=1).to_numpy()
+
+    part_pairs: dict[str, set[str]] = {}
+    for p in PARTITIONS:
+        if p in splits:
+            part_pairs[p] = set(pair_series[splits[p]].tolist())
+
+    known_pairwise_overlap: dict[str, int] = {}
+    p_names = list(part_pairs.keys())
+    for i, a in enumerate(p_names):
+        for b in p_names[i + 1 :]:
+            ov = len(part_pairs[a] & part_pairs[b])
+            if ov > 0:
+                known_pairwise_overlap[f"{a}&{b}"] = int(ov)
+
+    all_known_pairs: set[str] = set().union(*part_pairs.values()) if part_pairs else set()
+    unk_idx = splits.get("unknown_holdout", np.empty(0, dtype=np.int64))
+    unk_pairs_arr = pair_series[unk_idx] if len(unk_idx) else np.empty(0, dtype=object)
+    unk_pair_set = set(unk_pairs_arr.tolist())
+    ov_with_known = unk_pair_set & all_known_pairs
+    disjoint_pairs = unk_pair_set - all_known_pairs
+    n_unk = int(len(unk_idx))
+    ov_flows = int(sum(1 for x in unk_pairs_arr.tolist() if x in ov_with_known))
+    disjoint_flows = n_unk - ov_flows
+
+    return {
+        "group_keys": present,
+        "known_partitions_host_pair_isolated": len(known_pairwise_overlap) == 0,
+        "known_partition_pairwise_pair_overlap": known_pairwise_overlap,
+        "known_total_unique_pairs": len(all_known_pairs),
+        "unknown_holdout_unique_pairs": len(unk_pair_set),
+        "unknown_holdout_total_flows": n_unk,
+        "unknown_overlap_with_known_pairs": len(ov_with_known),
+        "unknown_overlap_with_known_flows": ov_flows,
+        "unknown_overlap_with_known_pct": float(100.0 * ov_flows / n_unk) if n_unk else 0.0,
+        "unknown_strictly_disjoint_pairs": len(disjoint_pairs),
+        "unknown_strictly_disjoint_flows": disjoint_flows,
+        "unknown_strictly_disjoint_pct": float(100.0 * disjoint_flows / n_unk) if n_unk else 0.0,
+    }
+
+
 def partition_stats(config: Config, splits: dict[str, Any], df: pd.DataFrame) -> dict[str, Any]:
     mc_col = config.multiclass_label_col
     stats: dict[str, Any] = {}
@@ -174,6 +224,7 @@ def run(config: Config) -> Path:
 
     splits = make_splits(config, df=df)
     stats = partition_stats(config, splits, df)
+    overlap_audit = audit_host_pair_overlap(df, splits, config.group_key_features)
 
     # Save index arrays (npz) + human-readable manifest (json).
     mdir = config.path("manifests_dir")
@@ -188,6 +239,7 @@ def run(config: Config) -> Path:
         "held_out_classes": splits["held_out_classes"],
         "n_rows_considered": int(len(df)),
         "partition_stats": stats,
+        "host_pair_audit": overlap_audit,
         "index_file": str(npz_path),
     }
     manifest_path = mdir / f"splits_{config['dataset']['name']}.json"
