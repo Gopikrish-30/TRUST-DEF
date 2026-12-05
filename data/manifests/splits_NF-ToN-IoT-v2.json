@@ -1,5 +1,6 @@
 {
   "dataset": "NF-ToN-IoT-v2",
+  "dataset_size_bytes": 2676491000,
   "strategy": "grouped",
   "seed": 42,
   "fractions": {
@@ -12,55 +13,59 @@
     "dos",
     "injection"
   ],
+  "isolate_host_pairs": true,
+  "overlap_policy": "exclude_conflicting_known_flows",
   "n_rows_considered": 16940496,
   "partition_stats": {
     "train": {
-      "n": 9234364,
+      "n": 6635735,
       "class_counts": {
-        "Benign": 3668304,
-        "scanning": 2404588,
-        "xss": 1424580,
-        "ddos": 1157366,
-        "password": 551817,
-        "backdoor": 16797,
-        "mitm": 7496,
-        "ransomware": 3416
+        "Benign": 3538336,
+        "scanning": 1975306,
+        "xss": 916691,
+        "ddos": 153920,
+        "password": 45789,
+        "backdoor": 2765,
+        "mitm": 1493,
+        "ransomware": 1435
       }
     },
     "calibration": {
-      "n": 2066011,
+      "n": 480567,
       "class_counts": {
-        "Benign": 1287073,
-        "scanning": 539799,
-        "xss": 150658,
-        "password": 57673,
-        "ddos": 30726,
-        "mitm": 76,
-        "backdoor": 6
+        "Benign": 250390,
+        "scanning": 162513,
+        "ddos": 34053,
+        "xss": 16090,
+        "backdoor": 13953,
+        "password": 3430,
+        "mitm": 82,
+        "ransomware": 56
       }
     },
     "validation": {
-      "n": 1043702,
+      "n": 1669076,
       "class_counts": {
-        "Benign": 553813,
-        "scanning": 190118,
-        "xss": 145819,
-        "ddos": 118122,
-        "password": 35785,
-        "mitm": 45
+        "scanning": 560096,
+        "password": 538595,
+        "Benign": 525336,
+        "xss": 43006,
+        "ransomware": 1934,
+        "backdoor": 71,
+        "mitm": 29,
+        "ddos": 9
       }
     },
     "test": {
-      "n": 3199345,
+      "n": 1214730,
       "class_counts": {
-        "xss": 733963,
-        "ddos": 720020,
-        "scanning": 646914,
-        "Benign": 590279,
-        "password": 508048,
-        "mitm": 106,
-        "ransomware": 9,
-        "backdoor": 6
+        "Benign": 733601,
+        "scanning": 392337,
+        "ddos": 80921,
+        "password": 7798,
+        "mitm": 65,
+        "xss": 6,
+        "backdoor": 2
       }
     },
     "unknown_holdout": {
@@ -69,9 +74,130 @@
         "dos": 712609,
         "injection": 684465
       }
+    },
+    "excluded_overlap": {
+      "n": 5543314,
+      "class_counts": {
+        "ddos": 1757331,
+        "xss": 1479227,
+        "Benign": 1051806,
+        "scanning": 691167,
+        "password": 557711,
+        "mitm": 6054,
+        "backdoor": 18
+      }
     }
   },
-  "index_file": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\manifests\\splits_NF-ToN-IoT-v2.npz",
+  "exclusion_summary": {
+    "policy": "exclude_conflicting_known_flows",
+    "reason": "known_class_flows_on_host_pairs_shared_with_unknown_holdout",
+    "n_total_dataset_rows": 16940496,
+    "n_known_before_exclusion": 15543422,
+    "n_excluded_known_flows": 5543314,
+    "n_known_after_exclusion": 10000108,
+    "n_unknown_holdout_flows": 1397074,
+    "excluded_pct_of_known": 35.66340796769206,
+    "excluded_pct_of_total": 32.72226503875684,
+    "excluded_unique_host_pairs": 94,
+    "known_class_distribution_before_exclusion": {
+      "Benign": {
+        "count": 6099469,
+        "pct": 39.2414810586755
+      },
+      "backdoor": {
+        "count": 16809,
+        "pct": 0.10814220961124262
+      },
+      "ddos": {
+        "count": 2026234,
+        "pct": 13.035958233650222
+      },
+      "mitm": {
+        "count": 7723,
+        "pct": 0.04968661341112658
+      },
+      "password": {
+        "count": 1153323,
+        "pct": 7.42000699717218
+      },
+      "ransomware": {
+        "count": 3425,
+        "pct": 0.022035044792581712
+      },
+      "scanning": {
+        "count": 3781419,
+        "pct": 24.32809840715899
+      },
+      "xss": {
+        "count": 2455020,
+        "pct": 15.794591435528162
+      }
+    },
+    "excluded_class_distribution": {
+      "Benign": {
+        "count": 1051806,
+        "pct": 18.974317529189218
+      },
+      "backdoor": {
+        "count": 18,
+        "pct": 0.00032471550411901617
+      },
+      "ddos": {
+        "count": 1757331,
+        "pct": 31.70181230938749
+      },
+      "mitm": {
+        "count": 6054,
+        "pct": 0.10921264788536243
+      },
+      "password": {
+        "count": 557711,
+        "pct": 10.060967139873368
+      },
+      "scanning": {
+        "count": 691167,
+        "pct": 12.468480046412669
+      },
+      "xss": {
+        "count": 1479227,
+        "pct": 26.684885611747774
+      }
+    },
+    "known_class_distribution_after_exclusion": {
+      "Benign": {
+        "count": 5047663,
+        "pct": 50.47608485828353
+      },
+      "backdoor": {
+        "count": 16791,
+        "pct": 0.16790818659158482
+      },
+      "ddos": {
+        "count": 268903,
+        "pct": 2.689000958789645
+      },
+      "mitm": {
+        "count": 1669,
+        "pct": 0.0166898197499467
+      },
+      "password": {
+        "count": 595612,
+        "pct": 5.956055674598715
+      },
+      "ransomware": {
+        "count": 3425,
+        "pct": 0.03424963010399488
+      },
+      "scanning": {
+        "count": 3090252,
+        "pct": 30.902186256388433
+      },
+      "xss": {
+        "count": 975793,
+        "pct": 9.757824615494153
+      }
+    }
+  },
   "host_pair_audit": {
     "group_keys": [
       "IPV4_SRC_ADDR",
@@ -79,20 +205,22 @@
     ],
     "known_partitions_host_pair_isolated": true,
     "known_partition_pairwise_pair_overlap": {},
-    "known_total_unique_pairs": 31483,
+    "known_total_unique_pairs": 31389,
     "per_known_partition_unique_pairs": {
-      "train": 18890,
-      "calibration": 4722,
-      "validation": 3149,
-      "test": 4722
+      "train": 18833,
+      "calibration": 4709,
+      "validation": 3139,
+      "test": 4708
     },
     "unknown_holdout_unique_pairs": 256,
     "unknown_holdout_total_flows": 1397074,
-    "unknown_overlap_with_known_pairs": 94,
-    "unknown_overlap_with_known_flows": 1352794,
-    "unknown_overlap_with_known_pct": 96.83051864110276,
-    "unknown_strictly_disjoint_pairs": 162,
-    "unknown_strictly_disjoint_flows": 44280,
-    "unknown_strictly_disjoint_pct": 3.169481358897238
-  }
+    "unknown_overlap_with_known_pairs": 0,
+    "unknown_overlap_with_known_flows": 0,
+    "unknown_overlap_with_known_pct": 0.0,
+    "unknown_strictly_disjoint_pairs": 256,
+    "unknown_strictly_disjoint_flows": 1397074,
+    "unknown_strictly_disjoint_pct": 100.0
+  },
+  "index_file": "C:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\manifests\\splits_NF-ToN-IoT-v2.npz",
+  "index_file_sha256": "26f211240874a583b3924b7bd9aa7332e82184b55327f5e2d986c4fcae2d95b3"
 }
