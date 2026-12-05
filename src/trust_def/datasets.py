@@ -96,6 +96,11 @@ def _load_bundle_chunked_float32(
     mc_col = config.multiclass_label_col
     usecols = list({*features, bin_col, mc_col})
     fdtype = config["preprocessing"].get("float_dtype", "float32")
+    fd_np = np.dtype(fdtype)
+    needs_clip = np.issubdtype(fd_np, np.floating) and fd_np != np.float64
+    if needs_clip:
+        finfo = np.finfo(fd_np)
+        lo_f, hi_f = float(finfo.min), float(finfo.max)
 
     active_names = [n for n in names if n in splits]
     max_idx = max((int(splits[n].max()) for n in active_names if len(splits[n]) > 0), default=-1)
@@ -134,7 +139,10 @@ def _load_bundle_chunked_float32(
             pos_local = np.flatnonzero(mask)
             slots = rs[mask]
             sub = chunk.iloc[pos_local]
-            x_bufs[pid][slots] = sub[features].to_numpy(dtype=fdtype)
+            sub_x = sub[features].to_numpy(dtype="float64", copy=False)
+            if needs_clip:
+                sub_x = np.clip(sub_x, lo_f, hi_f)
+            x_bufs[pid][slots] = sub_x.astype(fdtype, copy=False)
             yb_bufs[pid][slots] = sub[bin_col].to_numpy()
             ym_bufs[pid][slots] = sub[mc_col].astype(str).to_numpy()
         offset += m
