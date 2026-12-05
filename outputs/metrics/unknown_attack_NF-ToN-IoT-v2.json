@@ -12,20 +12,66 @@
       "seed": 42,
       "scores": {
         "entropy": {
-          "auroc": 0.34696254826093736,
-          "auprc": 0.2250201207423979,
-          "threshold_at_val_fpr": 0.6898290514945984,
+          "auroc": 0.2104242774040726,
+          "auprc": 0.3789674065254972,
+          "threshold_at_val_fpr": 0.6862378120422363,
           "target_fpr": 0.05,
-          "unknown_recall": 0.00957143286611876,
-          "known_false_positive_rate": 0.138089515197642
+          "unknown_recall": 0.008255826105131153,
+          "known_false_positive_rate": 0.058520000329291284
         },
         "one_minus_msp": {
-          "auroc": 0.34696259042967004,
-          "auprc": 0.2250189960038333,
-          "threshold_at_val_fpr": 0.4592907428741455,
+          "auroc": 0.21042302387541256,
+          "auprc": 0.3789703566603038,
+          "threshold_at_val_fpr": 0.4412913918495178,
           "target_fpr": 0.05,
-          "unknown_recall": 0.00957143286611876,
-          "known_false_positive_rate": 0.138089515197642
+          "unknown_recall": 0.008255826105131153,
+          "known_false_positive_rate": 0.058520000329291284
+        }
+      }
+    },
+    {
+      "model": "logreg",
+      "task": "binary",
+      "seed": 13,
+      "scores": {
+        "entropy": {
+          "auroc": 0.2104242774040726,
+          "auprc": 0.3789674065254972,
+          "threshold_at_val_fpr": 0.6862378120422363,
+          "target_fpr": 0.05,
+          "unknown_recall": 0.008255826105131153,
+          "known_false_positive_rate": 0.058520000329291284
+        },
+        "one_minus_msp": {
+          "auroc": 0.21042302387541256,
+          "auprc": 0.3789703566603038,
+          "threshold_at_val_fpr": 0.4412913918495178,
+          "target_fpr": 0.05,
+          "unknown_recall": 0.008255826105131153,
+          "known_false_positive_rate": 0.058520000329291284
+        }
+      }
+    },
+    {
+      "model": "logreg",
+      "task": "binary",
+      "seed": 2024,
+      "scores": {
+        "entropy": {
+          "auroc": 0.2104242774040726,
+          "auprc": 0.3789674065254972,
+          "threshold_at_val_fpr": 0.6862378120422363,
+          "target_fpr": 0.05,
+          "unknown_recall": 0.008255826105131153,
+          "known_false_positive_rate": 0.058520000329291284
+        },
+        "one_minus_msp": {
+          "auroc": 0.21042302387541256,
+          "auprc": 0.3789703566603038,
+          "threshold_at_val_fpr": 0.4412913918495178,
+          "target_fpr": 0.05,
+          "unknown_recall": 0.008255826105131153,
+          "known_false_positive_rate": 0.058520000329291284
         }
       }
     },
@@ -35,20 +81,66 @@
       "seed": 42,
       "scores": {
         "entropy": {
-          "auroc": 0.8193965047984699,
-          "auprc": 0.6394046657636198,
-          "threshold_at_val_fpr": 0.5005396604537964,
+          "auroc": 0.925996438190698,
+          "auprc": 0.9195047418125107,
+          "threshold_at_val_fpr": 0.6534091234207153,
           "target_fpr": 0.05,
-          "unknown_recall": 0.13659405299934005,
-          "known_false_positive_rate": 0.008188551094052064
+          "unknown_recall": 0.1414227163342815,
+          "known_false_positive_rate": 0.00631580680480436
         },
         "one_minus_msp": {
-          "auroc": 0.8193964675968253,
-          "auprc": 0.6394058147928827,
-          "threshold_at_val_fpr": 0.20009899139404297,
+          "auroc": 0.9259964425016635,
+          "auprc": 0.9195027251618738,
+          "threshold_at_val_fpr": 0.35998421907424927,
           "target_fpr": 0.05,
-          "unknown_recall": 0.13659405299934005,
-          "known_false_positive_rate": 0.008188551094052064
+          "unknown_recall": 0.1414227163342815,
+          "known_false_positive_rate": 0.00631580680480436
+        }
+      }
+    },
+    {
+      "model": "random_forest",
+      "task": "binary",
+      "seed": 13,
+      "scores": {
+        "entropy": {
+          "auroc": 0.9403537588401412,
+          "auprc": 0.9242752031497252,
+          "threshold_at_val_fpr": 0.6544767618179321,
+          "target_fpr": 0.05,
+          "unknown_recall": 0.11707754922072847,
+          "known_false_positive_rate": 0.006161863130078289
+        },
+        "one_minus_msp": {
+          "auroc": 0.940353795199327,
+          "auprc": 0.9242743527742734,
+          "threshold_at_val_fpr": 0.3618527054786682,
+          "target_fpr": 0.05,
+          "unknown_recall": 0.11707754922072847,
+          "known_false_positive_rate": 0.006161863130078289
+        }
+      }
+    },
+    {
+      "model": "random_forest",
+      "task": "binary",
+      "seed": 2024,
+      "scores": {
+        "entropy": {
+          "auroc": 0.9424797408271635,
+          "auprc": 0.9268227597566805,
+          "threshold_at_val_fpr": 0.6418566703796387,
+          "target_fpr": 0.05,
+          "unknown_recall": 0.12224835620733046,
+          "known_false_positive_rate": 0.007469149522939254
+        },
+        "one_minus_msp": {
+          "auroc": 0.9424797643032452,
+          "auprc": 0.926824948854573,
+          "threshold_at_val_fpr": 0.34124326705932617,
+          "target_fpr": 0.05,
+          "unknown_recall": 0.12224835620733046,
+          "known_false_positive_rate": 0.007469149522939254
         }
       }
     },
@@ -58,20 +150,66 @@
       "seed": 42,
       "scores": {
         "entropy": {
-          "auroc": 0.7902974281320206,
-          "auprc": 0.598783174170347,
-          "threshold_at_val_fpr": 0.31367433071136475,
+          "auroc": 0.9307507362822858,
+          "auprc": 0.9031259700046266,
+          "threshold_at_val_fpr": 0.6794818043708801,
           "target_fpr": 0.05,
-          "unknown_recall": 0.1212233568157449,
-          "known_false_positive_rate": 0.02029102831985922
+          "unknown_recall": 0.015581851784515351,
+          "known_false_positive_rate": 0.00380990014241848
         },
         "one_minus_msp": {
-          "auroc": 0.7902955172514242,
-          "auprc": 0.5987819948628671,
-          "threshold_at_val_fpr": 0.09487515687942505,
+          "auroc": 0.9307507258277823,
+          "auprc": 0.9031245384005354,
+          "threshold_at_val_fpr": 0.4175286889076233,
           "target_fpr": 0.05,
-          "unknown_recall": 0.1212233568157449,
-          "known_false_positive_rate": 0.02029102831985922
+          "unknown_recall": 0.015581851784515351,
+          "known_false_positive_rate": 0.00380990014241848
+        }
+      }
+    },
+    {
+      "model": "lightgbm",
+      "task": "binary",
+      "seed": 13,
+      "scores": {
+        "entropy": {
+          "auroc": 0.9282642141809869,
+          "auprc": 0.9030197201207533,
+          "threshold_at_val_fpr": 0.6879419088363647,
+          "target_fpr": 0.05,
+          "unknown_recall": 0.016538136133089586,
+          "known_false_positive_rate": 0.0030303030303030303
+        },
+        "one_minus_msp": {
+          "auroc": 0.9282641757423318,
+          "auprc": 0.9030215081916361,
+          "threshold_at_val_fpr": 0.4490281939506531,
+          "target_fpr": 0.05,
+          "unknown_recall": 0.016538136133089586,
+          "known_false_positive_rate": 0.0030303030303030303
+        }
+      }
+    },
+    {
+      "model": "lightgbm",
+      "task": "binary",
+      "seed": 2024,
+      "scores": {
+        "entropy": {
+          "auroc": 0.9305055893517917,
+          "auprc": 0.909996785419486,
+          "threshold_at_val_fpr": 0.678627610206604,
+          "target_fpr": 0.05,
+          "unknown_recall": 0.018024814719907464,
+          "known_false_positive_rate": 0.004173767009952829
+        },
+        "one_minus_msp": {
+          "auroc": 0.9305055864615124,
+          "auprc": 0.9099974517460262,
+          "threshold_at_val_fpr": 0.4150024652481079,
+          "target_fpr": 0.05,
+          "unknown_recall": 0.018024814719907464,
+          "known_false_positive_rate": 0.004173767009952829
         }
       }
     },
@@ -81,20 +219,66 @@
       "seed": 42,
       "scores": {
         "entropy": {
-          "auroc": 0.5330716264263895,
-          "auprc": 0.3197901018636316,
-          "threshold_at_val_fpr": 1.0720747709274292,
+          "auroc": 0.6279720763941478,
+          "auprc": 0.702737163315004,
+          "threshold_at_val_fpr": 1.0983057022094727,
           "target_fpr": 0.05,
-          "unknown_recall": 0.02459211179937498,
-          "known_false_positive_rate": 0.048703406478513574
+          "unknown_recall": 0.147244884666095,
+          "known_false_positive_rate": 0.038010092777818937
         },
         "one_minus_msp": {
-          "auroc": 0.4751952731284192,
-          "auprc": 0.2774610213922888,
-          "threshold_at_val_fpr": 0.5116513967514038,
+          "auroc": 0.4635564159843057,
+          "auprc": 0.5439397935968183,
+          "threshold_at_val_fpr": 0.5181108713150024,
           "target_fpr": 0.05,
-          "unknown_recall": 0.017848016640492917,
-          "known_false_positive_rate": 0.046097873158412114
+          "unknown_recall": 0.07324307803308916,
+          "known_false_positive_rate": 0.03361240769553728
+        }
+      }
+    },
+    {
+      "model": "logreg",
+      "task": "multiclass",
+      "seed": 13,
+      "scores": {
+        "entropy": {
+          "auroc": 0.6279720763941478,
+          "auprc": 0.702737163315004,
+          "threshold_at_val_fpr": 1.0983057022094727,
+          "target_fpr": 0.05,
+          "unknown_recall": 0.147244884666095,
+          "known_false_positive_rate": 0.038010092777818937
+        },
+        "one_minus_msp": {
+          "auroc": 0.4635564159843057,
+          "auprc": 0.5439397935968183,
+          "threshold_at_val_fpr": 0.5181108713150024,
+          "target_fpr": 0.05,
+          "unknown_recall": 0.07324307803308916,
+          "known_false_positive_rate": 0.03361240769553728
+        }
+      }
+    },
+    {
+      "model": "logreg",
+      "task": "multiclass",
+      "seed": 2024,
+      "scores": {
+        "entropy": {
+          "auroc": 0.6279720763941478,
+          "auprc": 0.702737163315004,
+          "threshold_at_val_fpr": 1.0983057022094727,
+          "target_fpr": 0.05,
+          "unknown_recall": 0.147244884666095,
+          "known_false_positive_rate": 0.038010092777818937
+        },
+        "one_minus_msp": {
+          "auroc": 0.4635564159843057,
+          "auprc": 0.5439397935968183,
+          "threshold_at_val_fpr": 0.5181108713150024,
+          "target_fpr": 0.05,
+          "unknown_recall": 0.07324307803308916,
+          "known_false_positive_rate": 0.03361240769553728
         }
       }
     },
@@ -104,20 +288,66 @@
       "seed": 42,
       "scores": {
         "entropy": {
-          "auroc": 0.920763700834389,
-          "auprc": 0.8156379767752734,
-          "threshold_at_val_fpr": 1.255549430847168,
+          "auroc": 0.9565657954970616,
+          "auprc": 0.9665766655608184,
+          "threshold_at_val_fpr": 1.1565537452697754,
           "target_fpr": 0.05,
-          "unknown_recall": 0.18113714806803363,
-          "known_false_positive_rate": 0.002854646810519028
+          "unknown_recall": 0.4743077317307458,
+          "known_false_positive_rate": 0.002348670074831444
         },
         "one_minus_msp": {
-          "auroc": 0.9260668443144043,
-          "auprc": 0.8297677076587145,
-          "threshold_at_val_fpr": 0.45640432834625244,
+          "auroc": 0.9544595988465342,
+          "auprc": 0.9631618996653271,
+          "threshold_at_val_fpr": 0.42325204610824585,
           "target_fpr": 0.05,
-          "unknown_recall": 0.28517744944075973,
-          "known_false_positive_rate": 0.008069464218457216
+          "unknown_recall": 0.5271889677998445,
+          "known_false_positive_rate": 0.006462341425666609
+        }
+      }
+    },
+    {
+      "model": "random_forest",
+      "task": "multiclass",
+      "seed": 13,
+      "scores": {
+        "entropy": {
+          "auroc": 0.9698523269072311,
+          "auprc": 0.9735279999268284,
+          "threshold_at_val_fpr": 1.1586391925811768,
+          "target_fpr": 0.05,
+          "unknown_recall": 0.4669444854030638,
+          "known_false_positive_rate": 0.003180953792200736
+        },
+        "one_minus_msp": {
+          "auroc": 0.9675345028015968,
+          "auprc": 0.9701873394447713,
+          "threshold_at_val_fpr": 0.4240521192550659,
+          "target_fpr": 0.05,
+          "unknown_recall": 0.49594438089893594,
+          "known_false_positive_rate": 0.006737299646835099
+        }
+      }
+    },
+    {
+      "model": "random_forest",
+      "task": "multiclass",
+      "seed": 2024,
+      "scores": {
+        "entropy": {
+          "auroc": 0.959986629658204,
+          "auprc": 0.9668649182578362,
+          "threshold_at_val_fpr": 1.1715505123138428,
+          "target_fpr": 0.05,
+          "unknown_recall": 0.4649789488602608,
+          "known_false_positive_rate": 0.0024268767545051165
+        },
+        "one_minus_msp": {
+          "auroc": 0.9571895827658237,
+          "auprc": 0.9629021647190918,
+          "threshold_at_val_fpr": 0.4323911666870117,
+          "target_fpr": 0.05,
+          "unknown_recall": 0.5065823284951262,
+          "known_false_positive_rate": 0.0058934907345665295
         }
       }
     },
@@ -127,20 +357,66 @@
       "seed": 42,
       "scores": {
         "entropy": {
-          "auroc": 0.5158653682949087,
-          "auprc": 0.31827842932824574,
-          "threshold_at_val_fpr": 1.9341714341258864e-10,
+          "auroc": 0.9404348155310429,
+          "auprc": 0.9376916691058956,
+          "threshold_at_val_fpr": 0.6958240270614624,
           "target_fpr": 0.05,
-          "unknown_recall": 0.05243172516273297,
-          "known_false_positive_rate": 0.02102149033630321
+          "unknown_recall": 0.29297732260424286,
+          "known_false_positive_rate": 0.003718521811431347
         },
         "one_minus_msp": {
-          "auroc": 0.5164654692946153,
-          "auprc": 0.3189050136984364,
+          "auroc": 0.9372673019967056,
+          "auprc": 0.9296010836870257,
+          "threshold_at_val_fpr": 0.3170328140258789,
+          "target_fpr": 0.05,
+          "unknown_recall": 0.18931996443996524,
+          "known_false_positive_rate": 0.008397750940538226
+        }
+      }
+    },
+    {
+      "model": "lightgbm",
+      "task": "multiclass",
+      "seed": 13,
+      "scores": {
+        "entropy": {
+          "auroc": 0.5,
+          "auprc": 0.5349076730106853,
+          "threshold_at_val_fpr": 1.9341714341258864e-10,
+          "target_fpr": 0.05,
+          "unknown_recall": 0.0,
+          "known_false_positive_rate": 0.0
+        },
+        "one_minus_msp": {
+          "auroc": 0.5,
+          "auprc": 0.5349076730106853,
           "threshold_at_val_fpr": 0.0,
           "target_fpr": 0.05,
-          "unknown_recall": 0.052320778999537604,
-          "known_false_positive_rate": 0.019654335496797
+          "unknown_recall": 0.0,
+          "known_false_positive_rate": 0.0
+        }
+      }
+    },
+    {
+      "model": "lightgbm",
+      "task": "multiclass",
+      "seed": 2024,
+      "scores": {
+        "entropy": {
+          "auroc": 0.5000164629790548,
+          "auprc": 0.534922986621161,
+          "threshold_at_val_fpr": 1.9341714341258864e-10,
+          "target_fpr": 0.05,
+          "unknown_recall": 3.29259581095919e-05,
+          "known_false_positive_rate": 0.0
+        },
+        "one_minus_msp": {
+          "auroc": 0.5000135998522627,
+          "auprc": 0.5349203233845564,
+          "threshold_at_val_fpr": 0.0,
+          "target_fpr": 0.05,
+          "unknown_recall": 2.7199704525315052e-05,
+          "known_false_positive_rate": 0.0
         }
       }
     }

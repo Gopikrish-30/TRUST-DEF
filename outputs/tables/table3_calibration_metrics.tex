@@ -1,16 +1,16 @@
 \begin{table}[t]
 \centering
-\caption{Post-Hoc Probability Calibration via Temperature Scaling (3,199,345 Test Flows)}
+\caption{Post-Hoc Probability Calibration via Temperature Scaling (1,214,730 Test Flows; 3-Seed Mean)}
 \label{tab:calibration_metrics}
 \begin{tabular}{llrrrrrr}
 \hline
 \textbf{Model} & \textbf{Task} & \textbf{Temp ($T$)} & \textbf{Uncal ECE} & \textbf{Cal ECE} & \textbf{ECE $\Delta$} & \textbf{NLL} & \textbf{Brier Score} \\ \hline
-Logreg & Binary & 1.1272 & 17.94\% & 18.63\% & +3.8\% & 0.4822 $\rightarrow$ 0.4863 & 0.2682 $\rightarrow$ 0.2775 \\
-Random Forest & Binary & 0.8127 & 0.83\% & 0.49\% & -41.3\% & 0.0155 $\rightarrow$ 0.0115 & 0.0058 $\rightarrow$ 0.0052 \\
-Lightgbm & Binary & 0.9034 & 0.69\% & 0.50\% & -27.7\% & 0.0157 $\rightarrow$ 0.0140 & 0.0059 $\rightarrow$ 0.0056 \\
-Logreg & Multiclass & 1.3494 & 13.39\% & 16.89\% & +26.1\% & 0.7117 $\rightarrow$ 0.7060 & 0.2854 $\rightarrow$ 0.3133 \\
-Random Forest & Multiclass & 0.8631 & 1.57\% & 0.91\% & -42.2\% & 0.0518 $\rightarrow$ 0.0467 & 0.0242 $\rightarrow$ 0.0229 \\
-Lightgbm & Multiclass & 6.4271 & 25.78\% & 17.81\% & -30.9\% & 7.1191 $\rightarrow$ 1.2077 & 0.5181 $\rightarrow$ 0.4787 \\
+Logreg & Binary & 4.364$\pm$0.000 & 29.73\% & 37.36\% & +25.7\% & 0.8027 $\rightarrow$ 0.6540 & 0.3468 $\rightarrow$ 0.4495 \\
+Random Forest & Binary & 0.889$\pm$0.011 & 0.70\% & 0.50\% & -29.4\% & 0.0247 $\rightarrow$ 0.0231 & 0.0124 $\rightarrow$ 0.0120 \\
+Lightgbm & Binary & 1.036$\pm$0.002 & 0.40\% & 0.45\% & +12.2\% & 0.0241 $\rightarrow$ 0.0244 & 0.0122 $\rightarrow$ 0.0123 \\
+Logreg & Multiclass & 2.428$\pm$0.000 & 26.23\% & 39.54\% & +50.8\% & 1.2150 $\rightarrow$ 1.0689 & 0.3893 $\rightarrow$ 0.5001 \\
+Random Forest & Multiclass & 0.756$\pm$0.015 & 1.07\% & 0.31\% & -70.7\% & 0.0380 $\rightarrow$ 0.0332 & 0.0163 $\rightarrow$ 0.0151 \\
+Lightgbm & Multiclass & 12.037$\pm$7.883 & 33.32\% & 5.67\% & -83.0\% & 9.1743 $\rightarrow$ 1.1325 & 0.6679 $\rightarrow$ 0.4871 \\
 \hline
 \end{tabular}
 \end{table}

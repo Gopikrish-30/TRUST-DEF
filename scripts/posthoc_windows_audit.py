@@ -175,7 +175,8 @@ def _group_bootstrap_metrics(
         col_sum = cm.sum(axis=0)
         denom = 2 * tp + (row_sum - tp) + (col_sum - tp)
         f1 = np.where(denom > 0, (2 * tp) / np.where(denom > 0, denom, 1.0), 0.0)
-        macro_f1s[b] = float(f1.mean())
+        present = (row_sum + col_sum) > 0
+        macro_f1s[b] = float(f1[present].mean()) if present.any() else 0.0
         weighted_f1s[b] = float((f1 * row_sum).sum() / row_sum.sum())
 
         # Multiclass Gorodkin MCC from confusion matrix
@@ -191,8 +192,10 @@ def _group_bootstrap_metrics(
         nh = np.tensordot(w, neg_hist_g, axes=(0, 0))
         err_aurocs[b] = _histogram_auc(ph, nh)
 
-    def _ci(arr: np.ndarray) -> dict[str, float]:
+    def _ci(arr: np.ndarray) -> dict[str, float | None]:
         valid = arr[np.isfinite(arr)]
+        if len(valid) == 0:
+            return {"boot_mean": None, "boot_std": None, "ci95_lo": None, "ci95_hi": None}
         return {
             "boot_mean": float(np.mean(valid)),
             "boot_std": float(np.std(valid)),
@@ -341,8 +344,10 @@ def _union_group_bootstrap_unknown(
         rec_msp[b] = float((w * u_tp_msp).sum() / denom_u) if denom_u > 0 else float("nan")
         fpr_msp[b] = float((w * k_fp_msp).sum() / denom_k) if denom_k > 0 else float("nan")
 
-    def _ci(arr: np.ndarray) -> dict[str, float]:
+    def _ci(arr: np.ndarray) -> dict[str, float | None]:
         valid = arr[np.isfinite(arr)]
+        if len(valid) == 0:
+            return {"boot_mean": None, "boot_std": None, "ci95_lo": None, "ci95_hi": None}
         return {
             "boot_mean": float(np.mean(valid)),
             "boot_std": float(np.std(valid)),
@@ -482,8 +487,10 @@ def _stratified_group_bootstrap_unknown(
     rec_msp = np.where(denom_u > 0, (weights_mat.T @ u_tp_msp) / np.where(denom_u > 0, denom_u, 1.0), np.nan)
     fpr_msp = np.where(denom_k > 0, (weights_mat.T @ k_fp_msp) / np.where(denom_k > 0, denom_k, 1.0), np.nan)
 
-    def _ci(arr: np.ndarray) -> dict[str, float]:
+    def _ci(arr: np.ndarray) -> dict[str, float | None]:
         valid = arr[np.isfinite(arr)]
+        if len(valid) == 0:
+            return {"boot_mean": None, "boot_std": None, "ci95_lo": None, "ci95_hi": None}
         return {
             "boot_mean": float(np.mean(valid)),
             "boot_std": float(np.std(valid)),
@@ -660,7 +667,12 @@ def _load_host_pairs_and_batch(config: Config, test_idx: np.ndarray, unk_idx: np
     sorted_first = np.sort(test_idx)[:batch_size]
     max_row = int(sorted_first[-1]) + 1
     df_batch = pd.read_csv(csv_path, usecols=config.model_features, nrows=max_row, low_memory=False)
-    raw_batch = df_batch[config.model_features].iloc[sorted_first].to_numpy(dtype="float32")
+    fi32 = np.finfo(np.float32)
+    raw_batch = np.clip(
+        df_batch[config.model_features].iloc[sorted_first].to_numpy(dtype="float64"),
+        float(fi32.min),
+        float(fi32.max),
+    ).astype("float32")
     del df_batch
     gc.collect()
 
@@ -687,10 +699,12 @@ def main() -> None:
         config, ref_test_idx, ref_unk_idx, batch_size=50000
     )
 
+    seeds = sorted({int(r["seed"]) for r in manifest["runs"]})
     out: dict[str, Any] = {
         "metadata": {
             "dataset": config["dataset"]["name"],
-            "seed": 42,
+            "seed": config.primary_seed,
+            "seeds": seeds,
             "n_test": int(len(ref_test_idx)),
             "n_unknown_holdout": int(len(ref_unk_idx)),
             "n_boot": N_BOOT,
@@ -720,13 +734,13 @@ def main() -> None:
     det_json = read_json(config.path("metrics_dir") / f"detection_{config['dataset']['name']}_test.json")
     unc_json = read_json(config.path("metrics_dir") / f"uncertainty_{config['dataset']['name']}_test.json")
 
-    cal_lookup = {(m["model"], m["task"]): m for m in cal_json["models"]}
-    det_lookup = {(m["model"], m["task"]): m for m in det_json["models"]}
-    unc_lookup = {(m["model"], m["task"]): m for m in unc_json["models"]}
+    cal_lookup = {(m["model"], m["task"], int(m["seed"])): m for m in cal_json["models"]}
+    det_lookup = {(m["model"], m["task"], int(m["seed"])): m for m in det_json["models"]}
+    unc_lookup = {(m["model"], m["task"], int(m["seed"])): m for m in unc_json["models"]}
 
-    temperatures: dict[tuple[str, str], float] = {}
-    val_thresholds: dict[tuple[str, str], dict[str, float]] = {}
-    ton_raw_entropy_means: dict[tuple[str, str], float] = {}
+    temperatures: dict[tuple[str, str, int], float] = {}
+    val_thresholds: dict[tuple[str, str, int], dict[str, float]] = {}
+    ton_raw_entropy_means: dict[tuple[str, str, int], float] = {}
 
     # ------------------------------------------------------------------
     # 1-4. In-distribution test, calibration extras, error capture, CIs, unknown holdout
@@ -734,7 +748,7 @@ def main() -> None:
     for art in manifest["runs"]:
         model_name = art["model"]
         task = art["task"]
-        seed = art["seed"]
+        seed = int(art["seed"])
         classes = art["classes"]
         cls_to_idx = {c: i for i, c in enumerate(classes)}
         print(f"[Audit] Processing {model_name}/{task}/seed{seed}...", flush=True)
@@ -761,13 +775,13 @@ def main() -> None:
         y_test_idx = np.array([cls_to_idx[c] for c in y_test], dtype=np.int64)
         preds_test_idx = np.array([cls_to_idx[c] for c in preds_test], dtype=np.int64)
 
-        T = float(cal_lookup[(model_name, task)]["temperature"])
-        temperatures[(model_name, task)] = T
+        T = float(cal_lookup[(model_name, task, seed)]["temperature"])
+        temperatures[(model_name, task, seed)] = T
         p_test_cal = apply_temperature(p_test, T)
 
         ent_raw = predictive_entropy(p_test)
         ent_cal = predictive_entropy(p_test_cal)
-        ton_raw_entropy_means[(model_name, task)] = float(ent_raw.mean())
+        ton_raw_entropy_means[(model_name, task, seed)] = float(ent_raw.mean())
 
         # Calibration extras (standard ECE, adaptive ECE, positive-class ECE for binary)
         correct_test = (preds_test == y_test).astype(np.float64)
@@ -794,7 +808,7 @@ def main() -> None:
             cal_info["positive_class_ece_cal"] = _positive_class_ece(p_test_cal[:, pos_i], y_bin, 15)
 
         # Detection AUROC/AUPRC (reuse committed macro OvR + add weighted OvR for multiclass)
-        dmet = det_lookup[(model_name, task)]["metrics"]
+        dmet = det_lookup[(model_name, task, seed)]["metrics"]
         auc_info: dict[str, Any] = {}
         if task == "binary":
             auc_info["auroc"] = float(dmet["auroc"])
@@ -811,7 +825,7 @@ def main() -> None:
         # Error capture & top-k%
         is_err = (preds_test != y_test).astype(np.int64)
         neg_msp = -max_softmax_probability(p_test)
-        ed = unc_lookup[(model_name, task)]["error_detection"]
+        ed = unc_lookup[(model_name, task, seed)]["error_detection"]
         err_info = {
             "n_errors": int(is_err.sum()),
             "error_rate": float(is_err.mean()),
@@ -892,7 +906,7 @@ def main() -> None:
         msp_val_ood = 1.0 - max_softmax_probability(p_val)
         thr_ent = float(np.quantile(ent_val, 0.95))
         thr_msp = float(np.quantile(msp_val_ood, 0.95))
-        val_thresholds[(model_name, task)] = {"entropy_5pct_val": thr_ent, "one_minus_msp_5pct_val": thr_msp}
+        val_thresholds[(model_name, task, seed)] = {"entropy_5pct_val": thr_ent, "one_minus_msp_5pct_val": thr_msp}
 
         ent_unk = predictive_entropy(p_unk)
         msp_unk_ood = 1.0 - max_softmax_probability(p_unk)
@@ -968,8 +982,15 @@ def main() -> None:
         )
         s_disj = np.concatenate([ent_raw, ent_unk[unk_disjoint_mask]])
         y_disj = np.concatenate([np.zeros(len(ent_raw)), np.ones(int(unk_disjoint_mask.sum()))])
-        s_ovlp = np.concatenate([ent_raw, ent_unk[~unk_disjoint_mask]])
-        y_ovlp = np.concatenate([np.zeros(len(ent_raw)), np.ones(int((~unk_disjoint_mask).sum()))])
+        has_ovlp = bool((~unk_disjoint_mask).any())
+        if has_ovlp:
+            s_ovlp = np.concatenate([ent_raw, ent_unk[~unk_disjoint_mask]])
+            y_ovlp = np.concatenate([np.zeros(len(ent_raw)), np.ones(int((~unk_disjoint_mask).sum()))])
+            ovlp_auroc = float(roc_auc_score(y_ovlp, s_ovlp))
+            ovlp_auprc = float(average_precision_score(y_ovlp, s_ovlp))
+        else:
+            ovlp_auroc = None
+            ovlp_auprc = None
         out["unknown_holdout_breakdown"].append({
             "model": model_name,
             "task": task,
@@ -987,8 +1008,8 @@ def main() -> None:
                 "disjoint_entropy_auroc": float(roc_auc_score(y_disj, s_disj)),
                 "disjoint_entropy_auprc": float(average_precision_score(y_disj, s_disj)),
                 "overlapping_n": int((~unk_disjoint_mask).sum()),
-                "overlapping_entropy_auroc": float(roc_auc_score(y_ovlp, s_ovlp)),
-                "overlapping_entropy_auprc": float(average_precision_score(y_ovlp, s_ovlp)),
+                "overlapping_entropy_auroc": ovlp_auroc,
+                "overlapping_entropy_auprc": ovlp_auprc,
             },
             "per_family": per_fam,
             "group_bootstrap_95ci": boot_unk,
@@ -1014,72 +1035,73 @@ def main() -> None:
     gc.collect()
 
     for model_name in ("random_forest", "lightgbm", "logreg"):
-        print(f"[UNSW] Evaluating {model_name}/binary/seed42...", flush=True)
-        mp = config.path("processed_dir") / "models" / f"{config['dataset']['name']}_{model_name}_binary_seed42.joblib"
-        clf = joblib.load(mp)
-        classes = [str(c) for c in clf.classes_]
-        cls_to_idx = {c: i for i, c in enumerate(classes)}
-        y_unsw_idx = np.array([cls_to_idx[c] for c in y_unsw], dtype=np.int64)
+        for seed in seeds:
+            print(f"[UNSW] Evaluating {model_name}/binary/seed{seed}...", flush=True)
+            mp = config.path("processed_dir") / "models" / f"{config['dataset']['name']}_{model_name}_binary_seed{seed}.joblib"
+            clf = joblib.load(mp)
+            classes = [str(c) for c in clf.classes_]
+            cls_to_idx = {c: i for i, c in enumerate(classes)}
+            y_unsw_idx = np.array([cls_to_idx[c] for c in y_unsw], dtype=np.int64)
 
-        proba = clf.predict_proba(Xt_unsw).astype(np.float64)
-        preds = clf.predict(Xt_unsw).astype(str)
-        det = detection_metrics(y_unsw, preds, proba, classes, "binary")
+            proba = clf.predict_proba(Xt_unsw).astype(np.float64)
+            preds = clf.predict(Xt_unsw).astype(str)
+            det = detection_metrics(y_unsw, preds, proba, classes, "binary")
 
-        T = temperatures[(model_name, "binary")]
-        proba_cal = apply_temperature(proba, T)
+            T = temperatures[(model_name, "binary", seed)]
+            proba_cal = apply_temperature(proba, T)
 
-        ent_u = predictive_entropy(proba)
-        ent_u_cal = predictive_entropy(proba_cal)
-        neg_msp_u = -max_softmax_probability(proba)
-        is_err_u = (preds != y_unsw).astype(np.int64)
-        correct_u = (preds == y_unsw).astype(np.float64)
+            ent_u = predictive_entropy(proba)
+            ent_u_cal = predictive_entropy(proba_cal)
+            neg_msp_u = -max_softmax_probability(proba)
+            is_err_u = (preds != y_unsw).astype(np.int64)
+            correct_u = (preds == y_unsw).astype(np.float64)
 
-        ece_u_raw, _ = expected_calibration_error(proba.max(axis=1), correct_u, 15)
-        ece_u_cal, _ = expected_calibration_error(proba_cal.max(axis=1), correct_u, 15)
+            ece_u_raw, _ = expected_calibration_error(proba.max(axis=1), correct_u, 15)
+            ece_u_cal, _ = expected_calibration_error(proba_cal.max(axis=1), correct_u, 15)
 
-        thr_e = val_thresholds[(model_name, "binary")]["entropy_5pct_val"]
-        thr_m = val_thresholds[(model_name, "binary")]["one_minus_msp_5pct_val"]
-        def_e = ent_u > thr_e
-        def_m = (1.0 - max_softmax_probability(proba)) > thr_m
+            thr_e = val_thresholds[(model_name, "binary", seed)]["entropy_5pct_val"]
+            thr_m = val_thresholds[(model_name, "binary", seed)]["one_minus_msp_5pct_val"]
+            def_e = ent_u > thr_e
+            def_m = (1.0 - max_softmax_probability(proba)) > thr_m
 
-        ton_ent = ton_raw_entropy_means[(model_name, "binary")]
-        out["cross_dataset_unsw"].append({
-            "model": model_name,
-            "task": "binary",
-            "seed": 42,
-            "n_target": int(len(y_unsw)),
-            "detection": det,
-            "entropy_raw": _stats(ent_u),
-            "entropy_calibrated": _stats(ent_u_cal),
-            "ton_test_mean_entropy": ton_ent,
-            "entropy_surge_ratio_vs_ton_test": float(ent_u.mean() / ton_ent),
-            "error_detection": {
-                "error_rate": float(is_err_u.mean()),
-                "entropy_auroc": float(roc_auc_score(is_err_u, ent_u)),
-                "entropy_auprc": float(average_precision_score(is_err_u, ent_u)),
-                "neg_msp_auroc": float(roc_auc_score(is_err_u, neg_msp_u)),
-                "neg_msp_auprc": float(average_precision_score(is_err_u, neg_msp_u)),
-            },
-            "calibration_under_shift": {
-                "source_temperature": T,
-                "ece_uncal": float(ece_u_raw),
-                "ece_cal": float(ece_u_cal),
-                "nll_uncal": nll(proba, y_unsw_idx),
-                "nll_cal": nll(proba_cal, y_unsw_idx),
-                "brier_uncal": brier_score(proba, y_unsw_idx, len(classes)),
-                "brier_cal": brier_score(proba_cal, y_unsw_idx, len(classes)),
-            },
-            "deferral_at_val_5pct_fpr": {
-                "defer_rate_entropy": float(def_e.mean()),
-                "accepted_error_rate_entropy": float(is_err_u[~def_e].mean()) if (~def_e).any() else None,
-                "deferred_error_rate_entropy": float(is_err_u[def_e].mean()) if def_e.any() else None,
-                "defer_rate_1m_msp": float(def_m.mean()),
-                "accepted_error_rate_1m_msp": float(is_err_u[~def_m].mean()) if (~def_m).any() else None,
-                "deferred_error_rate_1m_msp": float(is_err_u[def_m].mean()) if def_m.any() else None,
-            },
-        })
-        del clf, proba, proba_cal
-        gc.collect()
+            ton_ent = ton_raw_entropy_means[(model_name, "binary", seed)]
+            out["cross_dataset_unsw"].append({
+                "model": model_name,
+                "task": "binary",
+                "seed": seed,
+                "n_target": int(len(y_unsw)),
+                "detection": det,
+                "entropy_raw": _stats(ent_u),
+                "entropy_calibrated": _stats(ent_u_cal),
+                "ton_test_mean_entropy": ton_ent,
+                "entropy_surge_ratio_vs_ton_test": float(ent_u.mean() / ton_ent) if ton_ent else None,
+                "error_detection": {
+                    "error_rate": float(is_err_u.mean()),
+                    "entropy_auroc": float(roc_auc_score(is_err_u, ent_u)),
+                    "entropy_auprc": float(average_precision_score(is_err_u, ent_u)),
+                    "neg_msp_auroc": float(roc_auc_score(is_err_u, neg_msp_u)),
+                    "neg_msp_auprc": float(average_precision_score(is_err_u, neg_msp_u)),
+                },
+                "calibration_under_shift": {
+                    "source_temperature": T,
+                    "ece_uncal": float(ece_u_raw),
+                    "ece_cal": float(ece_u_cal),
+                    "nll_uncal": nll(proba, y_unsw_idx),
+                    "nll_cal": nll(proba_cal, y_unsw_idx),
+                    "brier_uncal": brier_score(proba, y_unsw_idx, len(classes)),
+                    "brier_cal": brier_score(proba_cal, y_unsw_idx, len(classes)),
+                },
+                "deferral_at_val_5pct_fpr": {
+                    "defer_rate_entropy": float(def_e.mean()),
+                    "accepted_error_rate_entropy": float(is_err_u[~def_e].mean()) if (~def_e).any() else None,
+                    "deferred_error_rate_entropy": float(is_err_u[def_e].mean()) if def_e.any() else None,
+                    "defer_rate_1m_msp": float(def_m.mean()),
+                    "accepted_error_rate_1m_msp": float(is_err_u[~def_m].mean()) if (~def_m).any() else None,
+                    "deferred_error_rate_1m_msp": float(is_err_u[def_m].mean()) if def_m.any() else None,
+                },
+            })
+            del clf, proba, proba_cal
+            gc.collect()
 
     del Xt_unsw
     gc.collect()
@@ -1108,10 +1130,11 @@ def main() -> None:
     Xt_batch = _preprocess_fn()
     n_b = len(raw_batch)
 
+    prim_seed = config.primary_seed
     eff_models = []
     for model_name in ("logreg", "random_forest", "lightgbm"):
         for task in ("binary", "multiclass"):
-            mp = config.path("processed_dir") / "models" / f"{config['dataset']['name']}_{model_name}_{task}_seed42.joblib"
+            mp = config.path("processed_dir") / "models" / f"{config['dataset']['name']}_{model_name}_{task}_seed{prim_seed}.joblib"
             gc.collect()
             rss_before = proc.memory_info().rss
             clf = joblib.load(mp)
@@ -1119,7 +1142,7 @@ def main() -> None:
 
             pp_mean, pp_std = _time_fn(lambda: clf.predict_proba(Xt_batch), 5)
 
-            T = temperatures[(model_name, task)]
+            T = temperatures[(model_name, task, prim_seed)]
             def _e2e():
                 xt = _preprocess_fn()
                 p = clf.predict_proba(xt)
@@ -1133,6 +1156,7 @@ def main() -> None:
             eff_models.append({
                 "model": model_name,
                 "task": task,
+                "seed": prim_seed,
                 "model_size_bytes": int(mp.stat().st_size),
                 "predict_proba_only": {
                     "batch_mean_s": pp_mean,
@@ -1155,6 +1179,7 @@ def main() -> None:
     out["efficiency_windows"] = {
         "batch_size": n_b,
         "n_repeat": 5,
+        "seed": prim_seed,
         "preprocess_only": {
             "batch_mean_s": prep_mean,
             "batch_std_s": prep_std,
@@ -1163,6 +1188,63 @@ def main() -> None:
         },
         "models": eff_models,
     }
+
+    # Aggregate 3-seed mean +/- std across all completed runs
+    def _agg(vals: list[float | None]) -> dict[str, Any]:
+        clean = [float(v) for v in vals if v is not None and np.isfinite(v)]
+        if not clean:
+            return {"n": 0, "mean": None, "std": None, "values": []}
+        arr = np.asarray(clean, dtype=np.float64)
+        return {
+            "n": int(len(arr)),
+            "mean": float(arr.mean()),
+            "std": float(arr.std(ddof=0)),
+            "min": float(arr.min()),
+            "max": float(arr.max()),
+            "values": [float(x) for x in clean],
+        }
+
+    ms_summary: dict[str, Any] = {"in_distribution_test": {}, "unknown_holdout": {}, "cross_dataset_unsw": {}}
+    for mt in sorted({(r["model"], r["task"]) for r in out["in_distribution_test"]}):
+        m, t = mt
+        key = f"{m}/{t}"
+        rows_id = [r for r in out["in_distribution_test"] if r["model"] == m and r["task"] == t]
+        ms_summary["in_distribution_test"][key] = {
+            "seeds": [r["seed"] for r in rows_id],
+            "macro_f1": _agg([det_lookup[(m, t, r["seed"])]["metrics"]["macro_f1"] for r in rows_id]),
+            "mcc": _agg([det_lookup[(m, t, r["seed"])]["metrics"]["mcc"] for r in rows_id]),
+            "error_rate": _agg([r["error_detection"]["error_rate"] for r in rows_id]),
+            "ece_uncal": _agg([r["calibration"]["ece_uncal"] for r in rows_id]),
+            "ece_cal": _agg([r["calibration"]["ece_cal"] for r in rows_id]),
+            "temperature": _agg([r["calibration"]["temperature"] for r in rows_id]),
+            "error_entropy_auroc": _agg([r["error_detection"]["entropy_auroc"] for r in rows_id]),
+            "error_1m_msp_auroc": _agg([r["error_detection"]["neg_msp_auroc"] for r in rows_id]),
+            "tie_safe_test_coverage": _agg([r["selective_extras"]["validation_calibrated_1pct_risk_tie_safe"]["tie_safe_test_coverage"] for r in rows_id]),
+            "tie_safe_test_risk": _agg([r["selective_extras"]["validation_calibrated_1pct_risk_tie_safe"]["tie_safe_test_risk"] for r in rows_id]),
+        }
+        rows_uk = [r for r in out["unknown_holdout_breakdown"] if r["model"] == m and r["task"] == t]
+        ms_summary["unknown_holdout"][key] = {
+            "seeds": [r["seed"] for r in rows_uk],
+            "unknown_auroc_entropy": _agg([r["stratified_joint_bootstrap_95ci"]["unknown_auroc_entropy"]["boot_mean"] for r in rows_uk]),
+            "unknown_auroc_1m_msp": _agg([r["stratified_joint_bootstrap_95ci"]["unknown_auroc_1m_msp"]["boot_mean"] for r in rows_uk]),
+            "disjoint_entropy_auroc": _agg([r["host_pair_overlap_disjoint_eval"]["disjoint_entropy_auroc"] for r in rows_uk]),
+            "recall_val5pct_entropy": _agg([r["stratified_joint_bootstrap_95ci"]["unknown_recall_at_val_5pct_fpr_entropy"]["boot_mean"] for r in rows_uk]),
+            "recall_val5pct_1m_msp": _agg([r["stratified_joint_bootstrap_95ci"]["unknown_recall_at_val_5pct_fpr_1m_msp"]["boot_mean"] for r in rows_uk]),
+            "dos_miss_benign_pct": _agg([r["per_family"]["dos"]["miss_rate_predicted_benign_pct"] for r in rows_uk]),
+            "injection_miss_benign_pct": _agg([r["per_family"]["injection"]["miss_rate_predicted_benign_pct"] for r in rows_uk]),
+        }
+
+    for m in ("random_forest", "lightgbm", "logreg"):
+        rows_u = [r for r in out["cross_dataset_unsw"] if r["model"] == m]
+        if rows_u:
+            ms_summary["cross_dataset_unsw"][f"{m}/binary"] = {
+                "seeds": [r["seed"] for r in rows_u],
+                "mcc": _agg([r["detection"]["mcc"] for r in rows_u]),
+                "error_det_auroc_entropy": _agg([r["error_detection"]["entropy_auroc"] for r in rows_u]),
+                "defer_rate_entropy": _agg([r["deferral_at_val_5pct_fpr"]["defer_rate_entropy"] for r in rows_u]),
+                "entropy_surge_ratio": _agg([r["entropy_surge_ratio_vs_ton_test"] for r in rows_u]),
+            }
+    out["multi_seed_summary"] = ms_summary
 
     write_json(out, OUT_PATH)
     print(f"[DONE] Saved complete audit to {OUT_PATH} in {time.perf_counter() - t_start:.1f}s")

@@ -98,11 +98,11 @@ def main() -> None:
 
     # --- Column 2 ---
     parts = [
-        (35.0, "Train (9.23M | 54.5%)", "Fit scaler & classifiers", "#DBEAFE", "#0072B2"),
-        (27.0, "Calibration (2.07M | 12.2%)", "Fit scalar temperature T*", "#D1FAE5", "#009E73"),
-        (19.0, "Validation (1.04M | 6.2%)", "Tune 5%-FPR / MSP thresholds", "#FEF3C7", "#E69F00"),
-        (11.0, "Test (3.20M | 18.9%)", "Untouched eval + 500x group CI", "#E0E7FF", "#4F46E5"),
-        (2.5,  "Holdout (1.40M) & UNSW (2.39M)", "Held-out dos+inj & shift target", "#FCE7F3", "#CC79A7"),
+        (35.0, "Train (6.64M | 39.2%)", "Zero-overlap fit + 5.54M excl.", "#DBEAFE", "#0072B2"),
+        (27.0, "Calibration (0.48M | 2.8%)", "Fit scalar temperature T*", "#D1FAE5", "#009E73"),
+        (19.0, "Validation (1.67M | 9.9%)", "Tune 5%-FPR / MSP thresholds", "#FEF3C7", "#E69F00"),
+        (11.0, "Test (1.21M | 7.2%)", "3-seed eval + 500x group CI", "#E0E7FF", "#4F46E5"),
+        (2.5,  "Holdout (1.40M) & UNSW (2.39M)", "0 shared pairs | shift target", "#FCE7F3", "#CC79A7"),
     ]
     for py, ptitle, pbody, pfc, pec in parts:
         _box(ax, 26.2, py, 19.6, 6.3, ptitle, pbody, fc=pfc, ec=pec, title_fs=8.7, body_fs=7.5)
@@ -140,18 +140,18 @@ def main() -> None:
 
     _box(ax, 77.7, 13.5, 13.2, 12.2,
          "ACCEPT (MSP >= tau_val)",
-         "RF Multi: 95.20% cov\n(0.3073% test risk)\nRF Bin: 99.56% (0.1757%)\nLGBM Bin: 99.89% (0.2888%)",
+         "RF Multi: 95.55% cov\n(0.1091% test risk)\nRF Bin: 97.27% (0.1315%)\nLGBM Bin: 98.04% (0.2472%)",
          fc="#DCFCE7", ec="#009E73", title_color="#065F46", title_fs=8.5, body_fs=7.2)
 
     _box(ax, 92.1, 13.5, 13.2, 12.2,
          "DEFER (MSP < tau_val)",
-         "Unknown OOD eval (1.40M)\n& UNSW shift (14.2x ent.)\nLogReg/LGBM-M: full defer\n(tau_val = 1.01, 0% cov.)",
+         "Unknown OOD (RF-M: 0.9611)\nUNSW ent. surge: 12.73x\nLogReg/LGBM-M(13,2024):\nfull defer (0% cov.)",
          fc="#FEE2E2", ec="#D55E00", title_color="#991B1B", title_fs=8.5, body_fs=7.2)
 
     _box(ax, 77.7, 2.2, 27.6, 8.8,
          "Retrospective Test Analysis & Batch Efficiency",
-         "Tie-aware AURC (RF-M: 0.000571, 98.66% curve bound)\n"
-         "Offline 50k batch CPU: 106k-143k flows/s (no live NIC)",
+         "Tie-aware AURC (RF-M: 0.000292, 3-seed mean)\n"
+         "Offline 50k batch CPU: 128k-195k flows/s (no live NIC)",
          fc="#F8FAFC", ec="#64748B", title_color="#334155", title_fs=8.6, body_fs=7.3)
 
     # Validation threshold arrow through open corridor
