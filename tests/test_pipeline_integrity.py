@@ -68,6 +68,38 @@ def test_data_audit_samples_uniformly_across_multiple_chunks(tmp_path, config, s
     assert lk["label_correlation"] == rep2["leakage"]["label_correlation"]
 
 
+def test_data_audit_reservoir_matches_exact_full_stream_priority(tmp_path, config, synthetic_df):
+    """Regression test: multi-chunk reservoir keys must stay aligned with kept rows across >2 chunks."""
+    n = 500
+    chunk_size = 100
+    sample_cap = 120
+    sample_seed = 7
+    df = synthetic_df.iloc[:n].copy().reset_index(drop=True)
+    # Encode row identity into IN_BYTES and use nonlinear signal in Label so wrong-row evictions shift corr.
+    row_id = np.arange(n, dtype=float)
+    df["IN_BYTES"] = row_id
+    df[config.binary_label_col] = ((np.sin(row_id * 0.37) > 0.0)).astype(int)
+
+    cfg = _write_synthetic_csv_and_config(tmp_path, config, df)
+    rep = audit(cfg, chunk_size=chunk_size, sample_cap=sample_cap, sample_seed=sample_seed)
+    assert rep["leakage"]["n_chunks_processed"] == 5
+
+    # Exact unchunked priority reference using identical RNG chunk key draws
+    ref_rng = np.random.default_rng(sample_seed)
+    all_keys = np.concatenate([ref_rng.random(chunk_size) for _ in range(5)])
+    true_keep = np.argpartition(all_keys, sample_cap - 1)[:sample_cap]
+    expected_r = round(
+        float(
+            np.corrcoef(
+                row_id[true_keep],
+                df[config.binary_label_col].to_numpy(dtype=float)[true_keep],
+            )[0, 1]
+        ),
+        4,
+    )
+    assert rep["leakage"]["label_correlation"]["IN_BYTES"] == expected_r
+
+
 def test_data_audit_handles_small_single_chunk_and_empty(tmp_path, config, synthetic_df):
     small_df = synthetic_df.iloc[:150].copy()
     cfg_small = _write_synthetic_csv_and_config(tmp_path, config, small_df)

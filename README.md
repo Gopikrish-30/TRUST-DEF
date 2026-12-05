@@ -7,7 +7,7 @@
     <a href="https://github.com/"><img src="https://img.shields.io/badge/Python-3.11%2B-blue.svg?style=for-the-badge&logo=python" alt="Python 3.11+"></a>
     <a href="https://github.com/"><img src="https://img.shields.io/badge/Dataset-16.9M%20Flows-orange.svg?style=for-the-badge&logo=database" alt="16.9M Flows"></a>
     <a href="https://github.com/"><img src="https://img.shields.io/badge/Known%20Splits-Host--Pair%20Isolated-success.svg?style=for-the-badge&logo=shield" alt="Known Splits Host-Pair Isolated"></a>
-    <a href="https://github.com/"><img src="https://img.shields.io/badge/Tests-64%20Passed-brightgreen.svg?style=for-the-badge&logo=pytest" alt="64 Tests Passed"></a>
+    <a href="https://github.com/"><img src="https://img.shields.io/badge/Tests-65%20Passed-brightgreen.svg?style=for-the-badge&logo=pytest" alt="65 Tests Passed"></a>
     <a href="https://github.com/"><img src="https://img.shields.io/badge/Provenance-Single%20Machine%20Verified-blue.svg?style=for-the-badge" alt="Verified Provenance"></a>
   </p>
 </p>
@@ -149,7 +149,7 @@ TRUST-DEF/
 │   ├── unknown_attack.py            # Held-out attack isolation evaluation
 │   ├── decision_policy.py           # Risk-coverage curves and selective gating
 │   └── cross_dataset.py             # Cross-network transfer with schema guard
-└── tests/                           # 64 tests (known-split isolation, tie-aware policy, reservoir, provenance)
+└── tests/                           # 65 tests (known-split isolation, tie-aware policy, reservoir, provenance)
 ```
 
 ---
@@ -194,7 +194,7 @@ pip install -e . -r requirements.txt
 
 ### 2. Verify Suite Integrity
 ```bash
-# Run the 64 tests (known-split isolation, tie-aware policy, reservoir sampling, provenance)
+# Run the 65 tests (known-split isolation, tie-aware policy, reservoir sampling, provenance)
 pytest -q
 ```
 

@@ -25,7 +25,7 @@ This report summarizes the verified Windows full-scale (`seed 42`) evaluation of
 
 ## 2. Data Hygiene & Partitioning Scope (Known Isolation vs. Held-Out Overlap)
 
-- **Primary (`NF-ToN-IoT-v2`):** `16,940,496` flows, 10 classes. Dropped: `IPV4_SRC_ADDR`, `IPV4_DST_ADDR`, `L4_SRC_PORT`, `L4_DST_PORT`, `MIN_TTL`, `MAX_TTL` (`37` model features retained). Streaming data audit (`data/manifests/audit_NF-ToN-IoT-v2.json`) confirmed `0` exact duplicates and bounded uniform label correlations across `200,000` rows sampled from all `17/17` chunks (`max |r| = 0.317` for `TCP_WIN_MAX_IN`).
+- **Primary (`NF-ToN-IoT-v2`):** `16,940,496` flows, 10 classes. Dropped: `IPV4_SRC_ADDR`, `IPV4_DST_ADDR`, `L4_SRC_PORT`, `L4_DST_PORT`, `MIN_TTL`, `MAX_TTL` (`37` model features retained). Streaming data audit (`data/manifests/audit_NF-ToN-IoT-v2.json`) confirmed `0` exact duplicates and bounded uniform label correlations across `200,000` rows sampled from all `17/17` chunks (`max |r| = 0.3600` for `TCP_WIN_MAX_IN`; `MIN_TTL`/`MAX_TTL` `0.2874`/`0.2864`).
 - **Grouped Host-Pair Splitting:** `31,483` unique `(src_ip, dst_ip)` pairs across known classes are strictly isolated between `train` (`18,890`), `calibration` (`4,722`), `validation` (`3,149`), and `test` (`4,722`); held-out `dos`+`injection` spans `256` pairs (`94` overlapping known splits; `162` strictly disjoint).
 - **Realised Partitions (from `data/manifests/splits_NF-ToN-IoT-v2.json`):**
   - `train`: `9,234,364` (`54.51%`)

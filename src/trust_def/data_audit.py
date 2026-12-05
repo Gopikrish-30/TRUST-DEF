@@ -133,7 +133,7 @@ def audit(
                     old_keep = keep_idx[old_mask]
                     new_keep = keep_idx[~old_mask] - n_res
 
-                    res_keys = combined_keys[keep_idx]
+                    res_keys = np.concatenate([res_keys[old_keep], chunk_keys[new_keep]])
                     kept_chunks_old = res_chunk_ids[old_keep]
                     kept_chunks_new = np.full(len(new_keep), chunk_id, dtype=np.int64)
                     res_chunk_ids = np.concatenate([kept_chunks_old, kept_chunks_new])

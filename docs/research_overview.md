@@ -367,7 +367,7 @@ python -m trust_def.run crossdataset --config configs/nf_ton_iot_v2.yaml \
 ### 8.4 Tests and figures
 
 ```bash
-pytest -q                               # 64 tests: leakage safety, tie-aware policy, reservoir sampling, provenance, bootstrap
+pytest -q                               # 65 tests: leakage safety, tie-aware policy, reservoir sampling, provenance, bootstrap
 jupyter notebook notebooks/figures.ipynb  # renders figures from outputs/ only
 ```
 
