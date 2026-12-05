@@ -14,14 +14,18 @@ partition indices match the active bundle identically.
 from __future__ import annotations
 
 from datetime import datetime, timezone
+import gc
 import hashlib
 import json
+import os
 from pathlib import Path
 import sys
+import time
 from typing import Any
 
 import joblib
 import numpy as np
+import psutil
 
 from .config_loader import Config
 from .datasets import DataBundle, load_bundle
@@ -273,6 +277,7 @@ def train_one(
                         "model_path": str(model_path),
                         "provenance_path": str(prov_path),
                         "provenance": saved_prov,
+                        "resource_metrics": saved_prov.get("resource_metrics", {}),
                     }
                 LOG.warning("Partition index mismatch on cached run (%s/%s/seed%s); retraining.", name, task, seed)
         except Exception as exc:
@@ -285,11 +290,21 @@ def train_one(
         stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
         _archive_stale_artifacts([model_path, prov_path, *part_files.values()], stamp)
 
+    proc = psutil.Process(os.getpid())
+    rss_before_mb = round(proc.memory_info().rss / (1024 ** 2), 2)
+    t0 = time.perf_counter()
+
     model = _make_model(name, config, task, seed)
     y_train = _targets(bundle, task, "train")
     LOG.info("fit %s | task=%s | seed=%s | n_train=%d", name, task, seed, len(y_train))
     model.fit(Xt["train"], y_train)
-    classes = [str(c) for c in model.classes_]
+    fit_s = time.perf_counter() - t0
+    mi_fit = proc.memory_info()
+    rss_after_fit_mb = round(mi_fit.rss / (1024 ** 2), 2)
+    peak_wset_mb = round(getattr(mi_fit, "peak_wset", mi_fit.rss) / (1024 ** 2), 2)
+
+    cls_arr = np.asarray(model.classes_)
+    classes = [str(c) for c in cls_arr]
 
     artefacts: dict[str, Any] = {
         "model": name,
@@ -302,7 +317,7 @@ def train_one(
         if part not in bundle.partitions:
             continue
         proba = model.predict_proba(Xt[part])
-        preds = model.predict(Xt[part])
+        preds = cls_arr[np.argmax(proba, axis=1)]
         npz = pred_dir / f"pred_{config['dataset']['name']}_{name}_{task}_seed{seed}_{part}.npz"
         npz.parent.mkdir(parents=True, exist_ok=True)
         y_true = _targets(bundle, task, part)
@@ -314,14 +329,34 @@ def train_one(
             index=bundle[part].index,
         )
         artefacts["partitions"][part] = str(npz)
+        del proba, preds
 
+    total_s = time.perf_counter() - t0
     mdir.mkdir(parents=True, exist_ok=True)
     joblib.dump(model, model_path)
+    del model
+    gc.collect()
+    rss_after_gc_mb = round(proc.memory_info().rss / (1024 ** 2), 2)
+
+    resource_metrics = {
+        "fit_runtime_s": round(fit_s, 3),
+        "total_runtime_s": round(total_s, 3),
+        "rss_before_mb": rss_before_mb,
+        "rss_after_fit_mb": rss_after_fit_mb,
+        "rss_after_gc_mb": rss_after_gc_mb,
+        "peak_wset_mb": peak_wset_mb,
+    }
     expected_prov["timestamp_utc"] = datetime.now(timezone.utc).isoformat()
+    expected_prov["resource_metrics"] = resource_metrics
     write_json(expected_prov, prov_path)
     artefacts["model_path"] = str(model_path)
     artefacts["provenance_path"] = str(prov_path)
     artefacts["provenance"] = expected_prov
+    artefacts["resource_metrics"] = resource_metrics
+    LOG.info(
+        "done %s/%s/seed%s fit=%.1fs total=%.1fs peak_wset=%.0fMB",
+        name, task, seed, fit_s, total_s, peak_wset_mb,
+    )
     return artefacts
 
 
@@ -390,6 +425,7 @@ def run(config: Config) -> Path:
         "feature_schema_hash": schema_hash,
         "runs": [],
     }
+    out = config.path("metrics_dir") / f"train_manifest_{config['dataset']['name']}.json"
     for task in tasks:
         for name in enabled:
             for seed in config.seeds:
@@ -404,8 +440,7 @@ def run(config: Config) -> Path:
                     manifest["runs"].append(
                         {"model": name, "task": task, "seed": seed, "error": str(exc)}
                     )
+                write_json(manifest, out)
 
-    out = config.path("metrics_dir") / f"train_manifest_{config['dataset']['name']}.json"
-    write_json(manifest, out)
     LOG.info("Training manifest -> %s (%d runs)", out, len(manifest["runs"]))
     return out
