@@ -2,9 +2,8 @@
 
 **Trustworthiness-Aware Intrusion Detection under Distribution Shift and Unseen Attacks**
 
-Status: implementation complete through the dataset-audit stage; full experimental
-pipeline implemented and unit-tested, ready to execute on the verified dataset.
-Last updated: 2026-10-24.
+Status: Stage 3 complete — strictly overlap-free splits (`0` held-out overlap), `3`-seed (`[42, 13, 2024]`) full-scale `16.94M`-row execution (`18` runs), and `2.39M` cross-dataset transfer verified; see `docs/FINAL_RESEARCH_AUDIT.md` and `docs/training_and_results_report.md`.
+Last updated: 2026-12-05.
 
 This document is the single authoritative description of the project: what it is,
 the problem it solves, how it differs from prior work, the novelty claim, the
