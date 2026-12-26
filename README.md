@@ -26,6 +26,8 @@ Modern machine learning-based Network Intrusion Detection Systems (NIDS) routine
 
 > **Evaluation Scale:** Evaluated across all **16,940,496 standardized NetFlow records** of `NF-ToN-IoT-v2` (2.68 GB) and **2,390,275 flows** of `NF-UNSW-NB15-v2` (421.4 MB) with zero subsampling and strict grouped host-pair partitioning.
 
+> **Branch `neurocomputing-v2` Update:** Adds **Stage 3 `Approach A`** zero-overlap splitting (verified row-for-row against `6,635,735` train / `1,214,730` test / `5,543,314` excluded), **Extended Calibration** (Temperature, Isotonic, Beta, Dirichlet), **Conformal Risk Control & LAC/Mondrian/APS sets**, **DeLong/McNemar/Algorithm 3 bootstrap**, **`MahalanobisOOD` + `DriftAwareGate`** (`0.9506` AUROC on UNSW shift; lifts deferral from `5.15% → 86.17%`), **`FT-Transformer` + Evidential Dirichlet + Deep Ensemble**, and **Contrastive `Flow–Text CLIP`** (`+0.055` Cosine OOD AUROC over no-text prototype control, with 3-template paraphrase sensitivity). See [`docs/NEUROCOMPUTING_V2_RUNBOOK.md`](docs/NEUROCOMPUTING_V2_RUNBOOK.md), [`outputs/metrics/option2_results_NF-ToN-IoT-v2.json`](outputs/metrics/option2_results_NF-ToN-IoT-v2.json), and [`paper/manuscript/NEUROCOMPUTING_FIX_CHECKLIST.md`](paper/manuscript/NEUROCOMPUTING_FIX_CHECKLIST.md). **47/47 tests passing.**
+
 ---
 
 ## 🚀 Key Benchmark Highlights (3.20M Test Flows)
