@@ -1,0 +1,40 @@
+2026-12-05 11:51:20,506 | INFO    | stage3_runner | Fitting Stage 3 preprocessor on 6635735 train rows
+2026-12-05 11:53:40,302 | INFO    | stage3_runner | Fitting Stage 3 preprocessor on 6635735 train rows
+2026-12-05 11:55:10,429 | INFO    | stage3_runner | Transformed feature arrays ready: {'train': (6635735, 37), 'calibration': (480567, 37), 'validation': (1669076, 37), 'test': (1214730, 37), 'unknown_holdout': (1397074, 37)}
+2026-12-05 11:55:10,436 | INFO    | stage3_runner | === START logreg | binary | seed=42 ===
+2026-12-05 11:59:13,445 | INFO    | stage3_runner | === DONE  logreg | binary | seed=42 | fit=231.4s | total=242.2s | peak_wset=4093MB ===
+2026-12-05 11:59:13,451 | INFO    | stage3_runner | === START random_forest | binary | seed=42 ===
+2026-12-05 12:02:03,578 | INFO    | stage3_runner | === DONE  random_forest | binary | seed=42 | fit=139.5s | total=169.8s | peak_wset=4093MB ===
+2026-12-05 12:02:03,582 | INFO    | stage3_runner | === START lightgbm | binary | seed=42 ===
+2026-12-05 12:06:33,828 | INFO    | stage3_runner | === DONE  lightgbm | binary | seed=42 | fit=175.9s | total=269.7s | peak_wset=4093MB ===
+2026-12-05 12:06:33,834 | INFO    | stage3_runner | === START random_forest | multiclass | seed=42 ===
+2026-12-05 12:09:24,483 | INFO    | stage3_runner | === DONE  random_forest | multiclass | seed=42 | fit=141.6s | total=170.3s | peak_wset=4093MB ===
+2026-12-05 12:09:24,485 | INFO    | stage3_runner | === START lightgbm | multiclass | seed=42 ===
+2026-12-05 12:42:42,557 | INFO    | stage3_runner | === DONE  lightgbm | multiclass | seed=42 | fit=840.3s | total=1997.2s | peak_wset=4093MB ===
+2026-12-05 12:42:42,561 | INFO    | stage3_runner | === START logreg | multiclass | seed=42 ===
+2026-12-05 13:14:04,454 | INFO    | stage3_runner | === DONE  logreg | multiclass | seed=42 | fit=1872.3s | total=1881.6s | peak_wset=4093MB ===
+2026-12-05 13:14:04,458 | INFO    | stage3_runner | === START logreg | binary | seed=13 ===
+2026-12-05 13:17:58,503 | INFO    | stage3_runner | === DONE  logreg | binary | seed=13 | fit=202.7s | total=233.5s | peak_wset=4093MB ===
+2026-12-05 13:17:58,515 | INFO    | stage3_runner | === START random_forest | binary | seed=13 ===
+2026-12-05 13:21:14,344 | INFO    | stage3_runner | === DONE  random_forest | binary | seed=13 | fit=159.8s | total=195.4s | peak_wset=4093MB ===
+2026-12-05 13:21:14,351 | INFO    | stage3_runner | === START lightgbm | binary | seed=13 ===
+2026-12-05 13:25:22,684 | INFO    | stage3_runner | === DONE  lightgbm | binary | seed=13 | fit=172.8s | total=248.1s | peak_wset=4093MB ===
+2026-12-05 13:25:22,692 | INFO    | stage3_runner | === START random_forest | multiclass | seed=13 ===
+2026-12-05 13:28:11,981 | INFO    | stage3_runner | === DONE  random_forest | multiclass | seed=13 | fit=136.8s | total=169.0s | peak_wset=4093MB ===
+2026-12-05 13:28:11,986 | INFO    | stage3_runner | === START lightgbm | multiclass | seed=13 ===
+2026-12-05 14:01:40,805 | INFO    | stage3_runner | === DONE  lightgbm | multiclass | seed=13 | fit=950.8s | total=2007.8s | peak_wset=4093MB ===
+2026-12-05 14:01:40,811 | INFO    | stage3_runner | === START logreg | multiclass | seed=13 ===
+2026-12-05 14:39:28,328 | INFO    | stage3_runner | === DONE  logreg | multiclass | seed=13 | fit=2255.0s | total=2267.2s | peak_wset=4093MB ===
+2026-12-05 14:39:28,337 | INFO    | stage3_runner | === START logreg | binary | seed=2024 ===
+2026-12-05 14:43:23,966 | INFO    | stage3_runner | === DONE  logreg | binary | seed=2024 | fit=221.9s | total=235.4s | peak_wset=4093MB ===
+2026-12-05 14:43:23,976 | INFO    | stage3_runner | === START random_forest | binary | seed=2024 ===
+2026-12-05 14:45:48,090 | INFO    | stage3_runner | === DONE  random_forest | binary | seed=2024 | fit=114.7s | total=143.9s | peak_wset=4093MB ===
+2026-12-05 14:45:48,096 | INFO    | stage3_runner | === START lightgbm | binary | seed=2024 ===
+2026-12-05 14:49:29,081 | INFO    | stage3_runner | === DONE  lightgbm | binary | seed=2024 | fit=147.1s | total=220.7s | peak_wset=4093MB ===
+2026-12-05 14:49:29,089 | INFO    | stage3_runner | === START random_forest | multiclass | seed=2024 ===
+2026-12-05 14:52:20,057 | INFO    | stage3_runner | === DONE  random_forest | multiclass | seed=2024 | fit=137.9s | total=170.7s | peak_wset=4093MB ===
+2026-12-05 14:52:20,095 | INFO    | stage3_runner | === START lightgbm | multiclass | seed=2024 ===
+2026-12-05 15:26:56,603 | INFO    | stage3_runner | === DONE  lightgbm | multiclass | seed=2024 | fit=969.7s | total=2075.3s | peak_wset=4093MB ===
+2026-12-05 15:26:56,614 | INFO    | stage3_runner | === START logreg | multiclass | seed=2024 ===
+2026-12-05 16:10:04,371 | INFO    | stage3_runner | === DONE  logreg | multiclass | seed=2024 | fit=2574.0s | total=2587.5s | peak_wset=4093MB ===
+2026-12-05 16:10:04,385 | INFO    | stage3_runner | Stage 3C runner finished all 18 scheduled runs.

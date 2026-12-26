@@ -1,0 +1,27 @@
+{
+  "split_manifest_hash": "26f211240874a583b3924b7bd9aa7332e82184b55327f5e2d986c4fcae2d95b3",
+  "feature_schema_hash": "02d37bf971b0a44ccc716a8f2f11f126cb7c27e406e0ffd3cded73d549d31316",
+  "dataset_identifier": {
+    "dataset": "NF-ToN-IoT-v2",
+    "size_bytes": 2676491000,
+    "sha256": "7751fb955ca50a2c113ec455eddd39ca23fcfa99eb1ab488c4526c43c2a20081"
+  },
+  "preprocessing": {
+    "float_dtype": "float32",
+    "scaler": "standard",
+    "log1p_features": [
+      "IN_BYTES",
+      "OUT_BYTES",
+      "IN_PKTS",
+      "OUT_PKTS",
+      "FLOW_DURATION_MILLISECONDS",
+      "SRC_TO_DST_SECOND_BYTES",
+      "DST_TO_SRC_SECOND_BYTES",
+      "SRC_TO_DST_AVG_THROUGHPUT",
+      "DST_TO_SRC_AVG_THROUGHPUT",
+      "LONGEST_FLOW_PKT",
+      "SHORTEST_FLOW_PKT"
+    ]
+  },
+  "config_hash": "66c74f1be646e750ce594512a773d8df3fabc6bc1492fa67986dcecea461eb90"
+}

@@ -19,5 +19,6 @@ tqdm>=4.66
 # Testing / quality
 pytest>=8.0
 
-# Optional (enable later if compute budget allows):
-# torch>=2.2            # MLP / deep ensemble baseline
+# Optional (Option 2: Neurocomputing v2 neural + contrastive Flow-Text suite):
+# torch>=2.2
+# transformers>=4.40
