@@ -2,9 +2,8 @@
 
 **Trustworthiness-Aware Intrusion Detection under Distribution Shift and Unseen Attacks**
 
-Status: implementation complete through the dataset-audit stage; full experimental
-pipeline implemented and unit-tested, ready to execute on the verified dataset.
-Last updated: 2026-10-24.
+Status: Stage 3 complete — strictly overlap-free splits (`0` held-out overlap), `3`-seed (`[42, 13, 2024]`) full-scale `16.94M`-row execution (`18` runs), and `2.39M` cross-dataset transfer verified; see `docs/FINAL_RESEARCH_AUDIT.md` and `docs/training_and_results_report.md`.
+Last updated: 2026-12-05.
 
 This document is the single authoritative description of the project: what it is,
 the problem it solves, how it differs from prior work, the novelty claim, the
@@ -71,7 +70,8 @@ confidence — and be allowed to abstain.
   calibration error (`ECE`/`NLL`) on an untouched set when raw probabilities
   are miscalibrated.
 - **H2** Predictive uncertainty separates in-distribution classification errors
-  from correct predictions under leakage-free evaluation.
+  from correct predictions under shortcut-removed, host-pair-isolated known
+  evaluation.
 - **H3** Held-out attack families and cross-dataset distribution shift trigger
   elevated predictive uncertainty relative to known in-distribution test flows.
 - **H4** A two-way selective deferral policy (`ACCEPT` vs. `DEFER`) lowers
@@ -366,7 +366,7 @@ python -m trust_def.run crossdataset --config configs/nf_ton_iot_v2.yaml \
 ### 8.4 Tests and figures
 
 ```bash
-pytest -q                               # 39 tests: leakage safety, determinism, metrics
+pytest -q                               # 65 tests: leakage safety, tie-aware policy, reservoir sampling, provenance, bootstrap
 jupyter notebook notebooks/figures.ipynb  # renders figures from outputs/ only
 ```
 

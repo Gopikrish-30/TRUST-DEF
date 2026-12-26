@@ -98,7 +98,6 @@ preprocessing:
 
 split:
   strategy: grouped
-  holdout_isolation: exclude_conflicting_known_flows
   fractions:
     train: 0.60
     calibration: 0.15
@@ -112,6 +111,7 @@ unknown_attack:
   held_out_classes:
     - dos
     - injection
+  overlap_policy: exclude_conflicting_known_flows
 
 seeds:
   values: [42, 13, 2024]

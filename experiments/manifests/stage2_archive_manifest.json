@@ -1,0 +1,602 @@
+{
+  "archive_name": "stage2_overlap_seed42",
+  "created_at_utc": "2026-12-05T05:58:29.009209+00:00",
+  "source_commit": "877082d",
+  "branch": "audit/joint-bootstrap-tie-check",
+  "master_commit": "c0e7284",
+  "seed": 42,
+  "protocol": "Stage 2 baseline (known host-pair isolated; 94/256 held-out host pairs overlap known partitions)",
+  "n_files": 84,
+  "total_bytes": 492144030,
+  "checksum_verification": "PASSED_ALL_SHA256_MATCH",
+  "files": [
+    {
+      "relative_path": "data/manifests/.gitkeep",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\manifests\\.gitkeep",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\data\\manifests\\.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "data/manifests/audit_NF-ToN-IoT-v2.json",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\manifests\\audit_NF-ToN-IoT-v2.json",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\data\\manifests\\audit_NF-ToN-IoT-v2.json",
+      "size_bytes": 6944,
+      "sha256": "759f9cb3f4f59954d18bde4aedb01c088c819bcc24fcea98e71646f5157f6816"
+    },
+    {
+      "relative_path": "data/manifests/splits_NF-ToN-IoT-v2.json",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\manifests\\splits_NF-ToN-IoT-v2.json",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\data\\manifests\\splits_NF-ToN-IoT-v2.json",
+      "size_bytes": 2423,
+      "sha256": "061d1f8d4a8f39f1bd128a4399bb4ebd649f3587b34e8a6dea92026f6ca31893"
+    },
+    {
+      "relative_path": "data/manifests/splits_NF-ToN-IoT-v2.npz",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\manifests\\splits_NF-ToN-IoT-v2.npz",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\data\\manifests\\splits_NF-ToN-IoT-v2.npz",
+      "size_bytes": 25961247,
+      "sha256": "0cb36575787e03b05888b92db61c08e40b84defdad8ff05fa5822afbadd21f60"
+    },
+    {
+      "relative_path": "data/processed/preprocessor_NF-ToN-IoT-v2.joblib",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\preprocessor_NF-ToN-IoT-v2.joblib",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\data\\processed\\preprocessor_NF-ToN-IoT-v2.joblib",
+      "size_bytes": 2265,
+      "sha256": "45ce0f40120eaf3f1539520adce4f6c852da859a4935866407e9cb1cf54b1007"
+    },
+    {
+      "relative_path": "data/processed/feature_schema_NF-ToN-IoT-v2.json",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\feature_schema_NF-ToN-IoT-v2.json",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\data\\processed\\feature_schema_NF-ToN-IoT-v2.json",
+      "size_bytes": 1503,
+      "sha256": "e249e4caa1b0a997ba29f3fc578f36bb654a0ce5f4ca42dfb10b1eaa2204a640"
+    },
+    {
+      "relative_path": "data/processed/models/NF-ToN-IoT-v2_lightgbm_binary_seed42.joblib",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_lightgbm_binary_seed42.joblib",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\data\\processed\\models\\NF-ToN-IoT-v2_lightgbm_binary_seed42.joblib",
+      "size_bytes": 3580806,
+      "sha256": "d18e3ec04fc849440d29c36a9f0a500c7189d2645ea9c1ce860a4305cf9f104d"
+    },
+    {
+      "relative_path": "data/processed/models/NF-ToN-IoT-v2_lightgbm_binary_seed42.provenance.json",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_lightgbm_binary_seed42.provenance.json",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\data\\processed\\models\\NF-ToN-IoT-v2_lightgbm_binary_seed42.provenance.json",
+      "size_bytes": 2689,
+      "sha256": "a5aaa89cf654ff8e578953f9465dcd30ef061d614655f87d36b3679a6904e75c"
+    },
+    {
+      "relative_path": "data/processed/models/NF-ToN-IoT-v2_lightgbm_multiclass_seed42.joblib",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_lightgbm_multiclass_seed42.joblib",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\data\\processed\\models\\NF-ToN-IoT-v2_lightgbm_multiclass_seed42.joblib",
+      "size_bytes": 25865940,
+      "sha256": "53c794645e72dc2d7ed90544ca0c76c160ce2bf858941c185113a7848191f294"
+    },
+    {
+      "relative_path": "data/processed/models/NF-ToN-IoT-v2_lightgbm_multiclass_seed42.provenance.json",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_lightgbm_multiclass_seed42.provenance.json",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\data\\processed\\models\\NF-ToN-IoT-v2_lightgbm_multiclass_seed42.provenance.json",
+      "size_bytes": 2713,
+      "sha256": "0f626db24998932558d93fbe449114e2efcc431b18aad36797748e58e73327d6"
+    },
+    {
+      "relative_path": "data/processed/models/NF-ToN-IoT-v2_logreg_binary_seed42.joblib",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_logreg_binary_seed42.joblib",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\data\\processed\\models\\NF-ToN-IoT-v2_logreg_binary_seed42.joblib",
+      "size_bytes": 1167,
+      "sha256": "d1fe75ba30c5df1f0fe27c2afc303ab0d11b9b99634e3f91e0f1c7452e19acbd"
+    },
+    {
+      "relative_path": "data/processed/models/NF-ToN-IoT-v2_logreg_binary_seed42.provenance.json",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_logreg_binary_seed42.provenance.json",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\data\\processed\\models\\NF-ToN-IoT-v2_logreg_binary_seed42.provenance.json",
+      "size_bytes": 2637,
+      "sha256": "c8659010752d1eecb1183ff81e0eb9426daf96344ea4c93736d5b4545af42fa6"
+    },
+    {
+      "relative_path": "data/processed/models/NF-ToN-IoT-v2_logreg_multiclass_seed42.joblib",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_logreg_multiclass_seed42.joblib",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\data\\processed\\models\\NF-ToN-IoT-v2_logreg_multiclass_seed42.joblib",
+      "size_bytes": 3511,
+      "sha256": "71e6df6585826fae509bc91520db9b0c58b992318b265b17a94d59d23ed9f4c5"
+    },
+    {
+      "relative_path": "data/processed/models/NF-ToN-IoT-v2_logreg_multiclass_seed42.provenance.json",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_logreg_multiclass_seed42.provenance.json",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\data\\processed\\models\\NF-ToN-IoT-v2_logreg_multiclass_seed42.provenance.json",
+      "size_bytes": 2661,
+      "sha256": "323cca5ac3c0fa161303bfc59c82b56597ad71fa543a3d02e05d4c4008e61c46"
+    },
+    {
+      "relative_path": "data/processed/models/NF-ToN-IoT-v2_random_forest_binary_seed42.joblib",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_random_forest_binary_seed42.joblib",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\data\\processed\\models\\NF-ToN-IoT-v2_random_forest_binary_seed42.joblib",
+      "size_bytes": 55260201,
+      "sha256": "4938fecffaaccbc0c4dd59b15b6554e41d32131c4e63405830665f667e56cb46"
+    },
+    {
+      "relative_path": "data/processed/models/NF-ToN-IoT-v2_random_forest_binary_seed42.provenance.json",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_random_forest_binary_seed42.provenance.json",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\data\\processed\\models\\NF-ToN-IoT-v2_random_forest_binary_seed42.provenance.json",
+      "size_bytes": 2724,
+      "sha256": "617d60ebb1394e1ca8b88d364403dce5c5a225198fd97ee0e5fdca2a7c8162db"
+    },
+    {
+      "relative_path": "data/processed/models/NF-ToN-IoT-v2_random_forest_multiclass_seed42.joblib",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_random_forest_multiclass_seed42.joblib",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\data\\processed\\models\\NF-ToN-IoT-v2_random_forest_multiclass_seed42.joblib",
+      "size_bytes": 136361881,
+      "sha256": "3f5a382375f70a8fc9ef094221f14de7a8f3a170ee457ed25159517f11d2c95c"
+    },
+    {
+      "relative_path": "data/processed/models/NF-ToN-IoT-v2_random_forest_multiclass_seed42.provenance.json",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\data\\processed\\models\\NF-ToN-IoT-v2_random_forest_multiclass_seed42.provenance.json",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\data\\processed\\models\\NF-ToN-IoT-v2_random_forest_multiclass_seed42.provenance.json",
+      "size_bytes": 2748,
+      "sha256": "c6016fceeace30234076f70e1015f719ee3a29e1beaaa7760880fa6c3a4d646b"
+    },
+    {
+      "relative_path": "outputs/predictions/pred_NF-ToN-IoT-v2_lightgbm_binary_seed42_calibration.npz",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_lightgbm_binary_seed42_calibration.npz",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\predictions\\pred_NF-ToN-IoT-v2_lightgbm_binary_seed42_calibration.npz",
+      "size_bytes": 5214582,
+      "sha256": "afd4be765f228666718f435a085699b10d0aa709e5791fb32aec2bf2a746558c"
+    },
+    {
+      "relative_path": "outputs/predictions/pred_NF-ToN-IoT-v2_lightgbm_binary_seed42_test.npz",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_lightgbm_binary_seed42_test.npz",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\predictions\\pred_NF-ToN-IoT-v2_lightgbm_binary_seed42_test.npz",
+      "size_bytes": 10067571,
+      "sha256": "ce0ace58a067479d6f6b4b50d7f2796780c497742030805175a1067817d9522e"
+    },
+    {
+      "relative_path": "outputs/predictions/pred_NF-ToN-IoT-v2_lightgbm_binary_seed42_unknown_holdout.npz",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_lightgbm_binary_seed42_unknown_holdout.npz",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\predictions\\pred_NF-ToN-IoT-v2_lightgbm_binary_seed42_unknown_holdout.npz",
+      "size_bytes": 5267024,
+      "sha256": "3ca9872c2d20b32a04071dd7ac82b431a0ce3d4a19814fa0344635056b8f6082"
+    },
+    {
+      "relative_path": "outputs/predictions/pred_NF-ToN-IoT-v2_lightgbm_binary_seed42_validation.npz",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_lightgbm_binary_seed42_validation.npz",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\predictions\\pred_NF-ToN-IoT-v2_lightgbm_binary_seed42_validation.npz",
+      "size_bytes": 3667678,
+      "sha256": "add9250f656fdd435c7a916c2fd2444fc3f3b6d1a937d12523be17ad022fd907"
+    },
+    {
+      "relative_path": "outputs/predictions/pred_NF-ToN-IoT-v2_lightgbm_multiclass_seed42_calibration.npz",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_lightgbm_multiclass_seed42_calibration.npz",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\predictions\\pred_NF-ToN-IoT-v2_lightgbm_multiclass_seed42_calibration.npz",
+      "size_bytes": 4499612,
+      "sha256": "720d452b644a05a39e0df1c2a4d193c10aa5eb31030f3b685f38f25ce2130561"
+    },
+    {
+      "relative_path": "outputs/predictions/pred_NF-ToN-IoT-v2_lightgbm_multiclass_seed42_test.npz",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_lightgbm_multiclass_seed42_test.npz",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\predictions\\pred_NF-ToN-IoT-v2_lightgbm_multiclass_seed42_test.npz",
+      "size_bytes": 7983123,
+      "sha256": "66995715438fbb9861b5b9a07d6497def63878f9f32c9e85de7cb1f8a5435183"
+    },
+    {
+      "relative_path": "outputs/predictions/pred_NF-ToN-IoT-v2_lightgbm_multiclass_seed42_unknown_holdout.npz",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_lightgbm_multiclass_seed42_unknown_holdout.npz",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\predictions\\pred_NF-ToN-IoT-v2_lightgbm_multiclass_seed42_unknown_holdout.npz",
+      "size_bytes": 4127187,
+      "sha256": "1b1e5e531540437744ad4802c3855d693b16a983c104616def14736d230b65b0"
+    },
+    {
+      "relative_path": "outputs/predictions/pred_NF-ToN-IoT-v2_lightgbm_multiclass_seed42_validation.npz",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_lightgbm_multiclass_seed42_validation.npz",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\predictions\\pred_NF-ToN-IoT-v2_lightgbm_multiclass_seed42_validation.npz",
+      "size_bytes": 2787761,
+      "sha256": "599f883d6a9ae6c9f3aabfa6801b2d1e8cfda66f8f9654f327ac45bc2859edb4"
+    },
+    {
+      "relative_path": "outputs/predictions/pred_NF-ToN-IoT-v2_logreg_binary_seed42_calibration.npz",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_logreg_binary_seed42_calibration.npz",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\predictions\\pred_NF-ToN-IoT-v2_logreg_binary_seed42_calibration.npz",
+      "size_bytes": 5697489,
+      "sha256": "e8fc3eda3abeb66cc892f232e170a8821bf91fef6b233724027eef292630fb51"
+    },
+    {
+      "relative_path": "outputs/predictions/pred_NF-ToN-IoT-v2_logreg_binary_seed42_test.npz",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_logreg_binary_seed42_test.npz",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\predictions\\pred_NF-ToN-IoT-v2_logreg_binary_seed42_test.npz",
+      "size_bytes": 15334863,
+      "sha256": "de6c7e193e586ec25565b0b40f882a8cc9232d111fd275e7aa099064d89dcc09"
+    },
+    {
+      "relative_path": "outputs/predictions/pred_NF-ToN-IoT-v2_logreg_binary_seed42_unknown_holdout.npz",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_logreg_binary_seed42_unknown_holdout.npz",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\predictions\\pred_NF-ToN-IoT-v2_logreg_binary_seed42_unknown_holdout.npz",
+      "size_bytes": 9493573,
+      "sha256": "e38d4263487a8d6dc40ccae17db01592be13ad60a9fd862cf0aa7afaa33bf9ae"
+    },
+    {
+      "relative_path": "outputs/predictions/pred_NF-ToN-IoT-v2_logreg_binary_seed42_validation.npz",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_logreg_binary_seed42_validation.npz",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\predictions\\pred_NF-ToN-IoT-v2_logreg_binary_seed42_validation.npz",
+      "size_bytes": 4279857,
+      "sha256": "d5d546ee4ab639f3bf322595ad38e9dd5823edda39096d1b614debdbb9d2b515"
+    },
+    {
+      "relative_path": "outputs/predictions/pred_NF-ToN-IoT-v2_logreg_multiclass_seed42_calibration.npz",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_logreg_multiclass_seed42_calibration.npz",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\predictions\\pred_NF-ToN-IoT-v2_logreg_multiclass_seed42_calibration.npz",
+      "size_bytes": 10516778,
+      "sha256": "66fb8d0eaa37064f58da612d8dbd750947afe2e462522f094290d09886297871"
+    },
+    {
+      "relative_path": "outputs/predictions/pred_NF-ToN-IoT-v2_logreg_multiclass_seed42_test.npz",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_logreg_multiclass_seed42_test.npz",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\predictions\\pred_NF-ToN-IoT-v2_logreg_multiclass_seed42_test.npz",
+      "size_bytes": 43939362,
+      "sha256": "8a151cbdb2d82a89513d490bc49bb17e336d5db4a1ea94b6c24725813df3ba73"
+    },
+    {
+      "relative_path": "outputs/predictions/pred_NF-ToN-IoT-v2_logreg_multiclass_seed42_unknown_holdout.npz",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_logreg_multiclass_seed42_unknown_holdout.npz",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\predictions\\pred_NF-ToN-IoT-v2_logreg_multiclass_seed42_unknown_holdout.npz",
+      "size_bytes": 31998860,
+      "sha256": "55a1dbff46a737294d707294f8853eb56a72b4c1d3f67b2dcad270b6942ed8a8"
+    },
+    {
+      "relative_path": "outputs/predictions/pred_NF-ToN-IoT-v2_logreg_multiclass_seed42_validation.npz",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_logreg_multiclass_seed42_validation.npz",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\predictions\\pred_NF-ToN-IoT-v2_logreg_multiclass_seed42_validation.npz",
+      "size_bytes": 10372349,
+      "sha256": "b163f04fc7fab8a2d73c13b6ffcada1fa20e256bdb23e1700ac00f15e8e52e75"
+    },
+    {
+      "relative_path": "outputs/predictions/pred_NF-ToN-IoT-v2_random_forest_binary_seed42_calibration.npz",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_random_forest_binary_seed42_calibration.npz",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\predictions\\pred_NF-ToN-IoT-v2_random_forest_binary_seed42_calibration.npz",
+      "size_bytes": 4593543,
+      "sha256": "e082be40adacf9f808e8209d3cb8a35b8f194a5e0b8e5c2ac8d32dab0399840b"
+    },
+    {
+      "relative_path": "outputs/predictions/pred_NF-ToN-IoT-v2_random_forest_binary_seed42_test.npz",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_random_forest_binary_seed42_test.npz",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\predictions\\pred_NF-ToN-IoT-v2_random_forest_binary_seed42_test.npz",
+      "size_bytes": 9521927,
+      "sha256": "c3802ea85340a22f649135687206861f35ecb4296dea231f5ca3f9d61726a0e1"
+    },
+    {
+      "relative_path": "outputs/predictions/pred_NF-ToN-IoT-v2_random_forest_binary_seed42_unknown_holdout.npz",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_random_forest_binary_seed42_unknown_holdout.npz",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\predictions\\pred_NF-ToN-IoT-v2_random_forest_binary_seed42_unknown_holdout.npz",
+      "size_bytes": 5128312,
+      "sha256": "bf42321a928256761b3d7d386a5e370260908073d1748621fc8c68242382be52"
+    },
+    {
+      "relative_path": "outputs/predictions/pred_NF-ToN-IoT-v2_random_forest_binary_seed42_validation.npz",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_random_forest_binary_seed42_validation.npz",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\predictions\\pred_NF-ToN-IoT-v2_random_forest_binary_seed42_validation.npz",
+      "size_bytes": 3056754,
+      "sha256": "bebeb7e945afe642cafe8b4b92b3c0382c0d106475e9498675a550e65793c937"
+    },
+    {
+      "relative_path": "outputs/predictions/pred_NF-ToN-IoT-v2_random_forest_multiclass_seed42_calibration.npz",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_random_forest_multiclass_seed42_calibration.npz",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\predictions\\pred_NF-ToN-IoT-v2_random_forest_multiclass_seed42_calibration.npz",
+      "size_bytes": 6463126,
+      "sha256": "269a070c34a4620b9d95d84688525523b4be5fc1d7703ac1ae371d10c004252e"
+    },
+    {
+      "relative_path": "outputs/predictions/pred_NF-ToN-IoT-v2_random_forest_multiclass_seed42_test.npz",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_random_forest_multiclass_seed42_test.npz",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\predictions\\pred_NF-ToN-IoT-v2_random_forest_multiclass_seed42_test.npz",
+      "size_bytes": 18151655,
+      "sha256": "526ea9eb1eb8a481ba22fb703d071ea593a61feb5966eeb749b1f26ca4e890ac"
+    },
+    {
+      "relative_path": "outputs/predictions/pred_NF-ToN-IoT-v2_random_forest_multiclass_seed42_unknown_holdout.npz",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_random_forest_multiclass_seed42_unknown_holdout.npz",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\predictions\\pred_NF-ToN-IoT-v2_random_forest_multiclass_seed42_unknown_holdout.npz",
+      "size_bytes": 14946311,
+      "sha256": "5ca50daed4e01458d7c30400254ac063afff65cedead7408222a78afdaa17b1d"
+    },
+    {
+      "relative_path": "outputs/predictions/pred_NF-ToN-IoT-v2_random_forest_multiclass_seed42_validation.npz",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\predictions\\pred_NF-ToN-IoT-v2_random_forest_multiclass_seed42_validation.npz",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\predictions\\pred_NF-ToN-IoT-v2_random_forest_multiclass_seed42_validation.npz",
+      "size_bytes": 5330253,
+      "sha256": "c717199a86a2c1ec491ea358f4133bdc1489c2e076799a88f5195b14eaa49ff0"
+    },
+    {
+      "relative_path": "outputs/metrics/ablation_NF-ToN-IoT-v2.json",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\metrics\\ablation_NF-ToN-IoT-v2.json",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\metrics\\ablation_NF-ToN-IoT-v2.json",
+      "size_bytes": 7848,
+      "sha256": "879607604d92a9de1824ffcec5b8ebadc707a51fa222c3161d0abd12437ccd13"
+    },
+    {
+      "relative_path": "outputs/metrics/calibration_NF-ToN-IoT-v2.json",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\metrics\\calibration_NF-ToN-IoT-v2.json",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\metrics\\calibration_NF-ToN-IoT-v2.json",
+      "size_bytes": 39103,
+      "sha256": "bdef9e5fdee052c1f3f34e32f3774f2ecd24aaf9ea11d22afb82666999a95540"
+    },
+    {
+      "relative_path": "outputs/metrics/cross_dataset_NF-ToN-IoT-v2_to_NF-UNSW-NB15-v2_lightgbm_binary.json",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\metrics\\cross_dataset_NF-ToN-IoT-v2_to_NF-UNSW-NB15-v2_lightgbm_binary.json",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\metrics\\cross_dataset_NF-ToN-IoT-v2_to_NF-UNSW-NB15-v2_lightgbm_binary.json",
+      "size_bytes": 1151,
+      "sha256": "1c79855605253fea46699bbf2282b84c59fb4462f080d7f9f4aa461505beb414"
+    },
+    {
+      "relative_path": "outputs/metrics/cross_dataset_NF-ToN-IoT-v2_to_NF-UNSW-NB15-v2_random_forest_binary.json",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\metrics\\cross_dataset_NF-ToN-IoT-v2_to_NF-UNSW-NB15-v2_random_forest_binary.json",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\metrics\\cross_dataset_NF-ToN-IoT-v2_to_NF-UNSW-NB15-v2_random_forest_binary.json",
+      "size_bytes": 1150,
+      "sha256": "718709e70a459f4b3e0d4addc5e1aadfaa648e0b5c5fb5bead56d37860844d89"
+    },
+    {
+      "relative_path": "outputs/metrics/detection_NF-ToN-IoT-v2_test.json",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\metrics\\detection_NF-ToN-IoT-v2_test.json",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\metrics\\detection_NF-ToN-IoT-v2_test.json",
+      "size_bytes": 14549,
+      "sha256": "7042ff2275233d177dd6ad1e87ea5e33b6bff23f9a02cec6eccff0ea437bce61"
+    },
+    {
+      "relative_path": "outputs/metrics/drift_NF-ToN-IoT-v2.json",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\metrics\\drift_NF-ToN-IoT-v2.json",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\metrics\\drift_NF-ToN-IoT-v2.json",
+      "size_bytes": 14470,
+      "sha256": "696024ff65c0c153e36694cc2d698020895c2b598ef1fdcc7825949155de3fa9"
+    },
+    {
+      "relative_path": "outputs/metrics/efficiency_NF-ToN-IoT-v2.json",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\metrics\\efficiency_NF-ToN-IoT-v2.json",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\metrics\\efficiency_NF-ToN-IoT-v2.json",
+      "size_bytes": 4589,
+      "sha256": "ab10c54784938065110767232e056bd0354b0561170a55f3ea91c3ca60d3660b"
+    },
+    {
+      "relative_path": "outputs/metrics/final_results_manifest.json",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\metrics\\final_results_manifest.json",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\metrics\\final_results_manifest.json",
+      "size_bytes": 63591,
+      "sha256": "53f4cf653ffee84faf9079d65084d47c878ab1f1dab5bf4746ff1d44ee739e63"
+    },
+    {
+      "relative_path": "outputs/metrics/posthoc_windows_audit.json",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\metrics\\posthoc_windows_audit.json",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\metrics\\posthoc_windows_audit.json",
+      "size_bytes": 119127,
+      "sha256": "ee52915360dbe5acc5f8b2195e19344fbc0a6cfa407eae5dc0a37eacb4aa5257"
+    },
+    {
+      "relative_path": "outputs/metrics/risk_coverage_NF-ToN-IoT-v2.json",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\metrics\\risk_coverage_NF-ToN-IoT-v2.json",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\metrics\\risk_coverage_NF-ToN-IoT-v2.json",
+      "size_bytes": 193471,
+      "sha256": "527ed66b72d026392e29c1601e547c2581a150ff0dfd7e715bfc96a4e9676baa"
+    },
+    {
+      "relative_path": "outputs/metrics/robustness_NF-ToN-IoT-v2_random_forest_binary.json",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\metrics\\robustness_NF-ToN-IoT-v2_random_forest_binary.json",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\metrics\\robustness_NF-ToN-IoT-v2_random_forest_binary.json",
+      "size_bytes": 3609,
+      "sha256": "52012a400dd55209d54b66c241b4b664b43a79abdf908d6bec7f1a0dfb61815a"
+    },
+    {
+      "relative_path": "outputs/metrics/train_manifest_NF-ToN-IoT-v2.json",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\metrics\\train_manifest_NF-ToN-IoT-v2.json",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\metrics\\train_manifest_NF-ToN-IoT-v2.json",
+      "size_bytes": 26131,
+      "sha256": "a6a78ab59c7029b127b9f5f412c2fe515c839b6bc8dd39cd54e14cb3f58f090c"
+    },
+    {
+      "relative_path": "outputs/metrics/uncertainty_NF-ToN-IoT-v2_test.json",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\metrics\\uncertainty_NF-ToN-IoT-v2_test.json",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\metrics\\uncertainty_NF-ToN-IoT-v2_test.json",
+      "size_bytes": 3275,
+      "sha256": "7671be0a65fba3b3c9e951294b2074d1827c267069cf248be2518609035ea507"
+    },
+    {
+      "relative_path": "outputs/metrics/unknown_attack_NF-ToN-IoT-v2.json",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\metrics\\unknown_attack_NF-ToN-IoT-v2.json",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\metrics\\unknown_attack_NF-ToN-IoT-v2.json",
+      "size_bytes": 4638,
+      "sha256": "d8136268c8bc00d01227691d1663dd02af089027ec0630537d669385fc2b045e"
+    },
+    {
+      "relative_path": "outputs/figures/.gitkeep",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\figures\\.gitkeep",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\figures\\.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "outputs/figures/fig0_architecture_pipeline.pdf",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\figures\\fig0_architecture_pipeline.pdf",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\figures\\fig0_architecture_pipeline.pdf",
+      "size_bytes": 58706,
+      "sha256": "b69f2cdd7fd3b1a6515ecd8dc15dca0aa93546459e4b241b18b45803ca9fca85"
+    },
+    {
+      "relative_path": "outputs/figures/fig0_architecture_pipeline.png",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\figures\\fig0_architecture_pipeline.png",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\figures\\fig0_architecture_pipeline.png",
+      "size_bytes": 649036,
+      "sha256": "0e9140c3ba325ee6bc8e3c8cad964455077ec44a3e8b692a569f2ba0367443a5"
+    },
+    {
+      "relative_path": "outputs/figures/fig1_reliability_diagrams.pdf",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\figures\\fig1_reliability_diagrams.pdf",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\figures\\fig1_reliability_diagrams.pdf",
+      "size_bytes": 25811,
+      "sha256": "083bc47c833ea217ed490b82516e5d3bad070876f273c504f400d57c1220855e"
+    },
+    {
+      "relative_path": "outputs/figures/fig1_reliability_diagrams.png",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\figures\\fig1_reliability_diagrams.png",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\figures\\fig1_reliability_diagrams.png",
+      "size_bytes": 349344,
+      "sha256": "78d3e4f82c3ff69a31b45aeabe269b727907d23b13399dc8cdaccae9a3174bc5"
+    },
+    {
+      "relative_path": "outputs/figures/fig2_error_detection_auroc.pdf",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\figures\\fig2_error_detection_auroc.pdf",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\figures\\fig2_error_detection_auroc.pdf",
+      "size_bytes": 31716,
+      "sha256": "25d5cc05379ac4b09e539ed329b3a6e24bdd47d77c4efc2254fd0224a3b94f75"
+    },
+    {
+      "relative_path": "outputs/figures/fig2_error_detection_auroc.png",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\figures\\fig2_error_detection_auroc.png",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\figures\\fig2_error_detection_auroc.png",
+      "size_bytes": 202866,
+      "sha256": "456eef5d665e123b0c444795163e6233178d366fcc2239677c169ae4bb3aa7ab"
+    },
+    {
+      "relative_path": "outputs/figures/fig3_unknown_attacks.pdf",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\figures\\fig3_unknown_attacks.pdf",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\figures\\fig3_unknown_attacks.pdf",
+      "size_bytes": 33373,
+      "sha256": "4ad9f6f817684e5bf821eaca976e63f8f8a250792dee2b6347ec7434b4592bb2"
+    },
+    {
+      "relative_path": "outputs/figures/fig3_unknown_attacks.png",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\figures\\fig3_unknown_attacks.png",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\figures\\fig3_unknown_attacks.png",
+      "size_bytes": 162504,
+      "sha256": "e816a427752aadd994dd1e856d000fe11d9fdc673f35fc431427b91e829aa53b"
+    },
+    {
+      "relative_path": "outputs/figures/fig4_risk_coverage.pdf",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\figures\\fig4_risk_coverage.pdf",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\figures\\fig4_risk_coverage.pdf",
+      "size_bytes": 21063,
+      "sha256": "977e2cc85702cd3cb7c45a34833ceea188a74d01100bb0f3bbf0bcb3ccf59145"
+    },
+    {
+      "relative_path": "outputs/figures/fig4_risk_coverage.png",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\figures\\fig4_risk_coverage.png",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\figures\\fig4_risk_coverage.png",
+      "size_bytes": 196591,
+      "sha256": "240964476712523a0fdf7bd7dc820bb6cc13a61abb2a1e947cec168e7633e944"
+    },
+    {
+      "relative_path": "outputs/figures/fig5_cross_dataset_entropy.pdf",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\figures\\fig5_cross_dataset_entropy.pdf",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\figures\\fig5_cross_dataset_entropy.pdf",
+      "size_bytes": 19428,
+      "sha256": "2b41b674fdc965fc07e7cd6e17769b90b5b1dbfe60980a612e9b4e90d17b6df8"
+    },
+    {
+      "relative_path": "outputs/figures/fig5_cross_dataset_entropy.png",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\figures\\fig5_cross_dataset_entropy.png",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\figures\\fig5_cross_dataset_entropy.png",
+      "size_bytes": 137224,
+      "sha256": "612e64b669fc2e6d661c52926e6662efa39cec4d68aa9d120de675b616ccbb3c"
+    },
+    {
+      "relative_path": "outputs/figures/fig6_confusion_matrix.pdf",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\figures\\fig6_confusion_matrix.pdf",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\figures\\fig6_confusion_matrix.pdf",
+      "size_bytes": 19610,
+      "sha256": "b199c5d3d70f2d7a8e3eb94d14c31a71497e0f6760950afe378a30adeab61ded"
+    },
+    {
+      "relative_path": "outputs/figures/fig6_confusion_matrix.png",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\figures\\fig6_confusion_matrix.png",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\figures\\fig6_confusion_matrix.png",
+      "size_bytes": 201434,
+      "sha256": "b22be31ee5c68d32f7d51252af766c40e4e8399f60f864d413d0a0046428d4e5"
+    },
+    {
+      "relative_path": "outputs/tables/.gitkeep",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\tables\\.gitkeep",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\tables\\.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative_path": "outputs/tables/table1_dataset_splits.tex",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\tables\\table1_dataset_splits.tex",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\tables\\table1_dataset_splits.tex",
+      "size_bytes": 885,
+      "sha256": "ee795e6098a3f7648c5c408f546adbf993ee96d0c8ab70e4a14a4857793d91c1"
+    },
+    {
+      "relative_path": "outputs/tables/table2_baseline_detection.tex",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\tables\\table2_baseline_detection.tex",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\tables\\table2_baseline_detection.tex",
+      "size_bytes": 873,
+      "sha256": "6780eceddf61669c1d3cdd13d93e641ee9c9f251c3c478b77b338a95ba3e0729"
+    },
+    {
+      "relative_path": "outputs/tables/table3_calibration_metrics.tex",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\tables\\table3_calibration_metrics.tex",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\tables\\table3_calibration_metrics.tex",
+      "size_bytes": 1128,
+      "sha256": "e54d7b369fe92c55141f70c8db8f279cca84e253f54bdc32bde84dc196942a95"
+    },
+    {
+      "relative_path": "outputs/tables/table5_ablation_study.tex",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\tables\\table5_ablation_study.tex",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\tables\\table5_ablation_study.tex",
+      "size_bytes": 1178,
+      "sha256": "3f29346a58ea4a3db3f8ef23cdb6fec8b6bd5f39ff2774cd38b5f5a2b8ca3813"
+    },
+    {
+      "relative_path": "outputs/tables/table6_cross_dataset.tex",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\tables\\table6_cross_dataset.tex",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\tables\\table6_cross_dataset.tex",
+      "size_bytes": 1006,
+      "sha256": "d39b81aaf9a599ae6c7d49aa4e1b26bb046301f52ab184b5710831fcf56bd1a3"
+    },
+    {
+      "relative_path": "outputs/tables/table7_efficiency_latency.tex",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\tables\\table7_efficiency_latency.tex",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\outputs\\tables\\table7_efficiency_latency.tex",
+      "size_bytes": 904,
+      "sha256": "f466ffb286fdb7ae62375e48e7eb467042d456dcd160b827b670e942d9b92c80"
+    },
+    {
+      "relative_path": "configs/nf_ton_iot_v2.yaml",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\configs\\nf_ton_iot_v2.yaml",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\configs\\nf_ton_iot_v2.yaml",
+      "size_bytes": 5961,
+      "sha256": "7f41315b12f7fa7769b73451025433137da6e40892bba9f44561740c18d66a4b"
+    },
+    {
+      "relative_path": "configs/nf_unsw_nb15_v2.yaml",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\configs\\nf_unsw_nb15_v2.yaml",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\configs\\nf_unsw_nb15_v2.yaml",
+      "size_bytes": 3519,
+      "sha256": "67b4d5cff7c181659ec0e25d417c5a62ebbb9e174638a8d80235fef07d68c096"
+    },
+    {
+      "relative_path": "experiments/manifests/run_manifest.json",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\experiments\\manifests\\run_manifest.json",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\experiments\\manifests\\run_manifest.json",
+      "size_bytes": 7487,
+      "sha256": "1e67c7de3fb95e9074a6bab440e8593c7965691f0dc89466bd9197d793ebec0e"
+    },
+    {
+      "relative_path": "experiments/manifests/pipeline_registry.json",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\experiments\\manifests\\pipeline_registry.json",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\experiments\\manifests\\pipeline_registry.json",
+      "size_bytes": 3977,
+      "sha256": "00a3b9309b6d49337c8cb65206278b04e8c6ed24610be2160a437e25ac7d8a64"
+    },
+    {
+      "relative_path": "experiments/logs/full_pipeline_execution.log",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\experiments\\logs\\full_pipeline_execution.log",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\experiments\\logs\\full_pipeline_execution.log",
+      "size_bytes": 4790,
+      "sha256": "dc84fc5fe42282aa170bafcfe4e6526609732a2a2ea41009521d09dc30fa1bdf"
+    },
+    {
+      "relative_path": "RUN_PROVENANCE.md",
+      "original_source": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\RUN_PROVENANCE.md",
+      "archived_path": "c:\\Users\\admin\\Desktop\\TRUST-DEF\\TRUST-DEF\\outputs\\archive_stage2_overlap_seed42\\RUN_PROVENANCE.md",
+      "size_bytes": 3304,
+      "sha256": "7a1e12ba8e9e0ea92c6c5d0fb930a7fb4187d44e3041890041323ea1cc1584ac"
+    }
+  ]
+}

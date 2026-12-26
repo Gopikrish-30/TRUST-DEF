@@ -137,10 +137,15 @@ unknown_attack:
   held_out_classes:
     - dos
     - injection
+  # Stage 3B strictly overlap-free protocol (Approach A): exclude known-class
+  # observations whose host pair appears in unknown_holdout (tracked explicitly
+  # in splits_*.json/.npz under excluded_overlap).
+  isolate_host_pairs: true
+  overlap_policy: exclude_conflicting_known_flows
 
 seeds:
-  # Multiple seeds for repeated runs (plan Section 13).
-  values: [42]
+  # Multi-seed full-scale evaluation (Stage 3C).
+  values: [42, 13, 2024]
   primary: 42
 
 models:

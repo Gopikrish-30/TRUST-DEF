@@ -4,137 +4,137 @@
     "platform": "Windows-10-10.0.26200-SP0",
     "machine": "AMD64",
     "processor": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel",
-    "cpu_count_logical": 8,
-    "ram_total_gb": 7.65,
     "python": "3.11.9",
-    "sklearn": "1.6.1",
-    "lightgbm": "4.7.0",
-    "numpy": "2.4.6",
-    "pandas": "2.3.3",
-    "scipy": "1.17.1"
+    "cpu_count": 8
   },
   "batch_size": 50000,
   "n_repeat": 5,
-  "preprocess_only": {
-    "batch_mean_s": 0.11669322001980617,
-    "batch_std_s": 0.003926108075815855,
-    "us_per_record": 2.3338644003961235,
-    "throughput_rec_per_s": 428473.907837264
-  },
   "models": [
     {
       "model": "logreg",
       "task": "binary",
-      "model_size_bytes": 1167,
-      "predict_proba_only": {
-        "batch_mean_s": 0.01893603999633342,
-        "batch_std_s": 0.0013002891171014683,
-        "us_per_record": 0.3787207999266684,
-        "throughput_rec_per_s": 2640467.5956367585
+      "model_size_bytes": 1183,
+      "predict_proba": {
+        "batch_mean_s": 0.013883020001230761,
+        "batch_std_s": 0.002738122260698199,
+        "latency_ms_per_record": 0.0002776604000246152,
+        "throughput_rec_per_s": 3601521.8587574884
       },
-      "end_to_end_full_trust": {
-        "batch_mean_s": 0.14090725999558346,
-        "batch_std_s": 0.007516622392011473,
-        "us_per_record": 2.818145199911669,
-        "throughput_rec_per_s": 354843.32036239427
+      "trust_pipeline": {
+        "batch_mean_s": 0.021974059991771357,
+        "batch_std_s": 0.0035523943389519485,
+        "latency_ms_per_record": 0.0004394811998354271
       },
-      "rss_mb_loaded_delta": 0.00390625,
-      "rss_mb_total_process": 457.8828125
+      "trust_overhead": {
+        "extra_ms_per_record": 0.00016182079981081192,
+        "relative_overhead_pct": 58.28011477202587
+      },
+      "peak_memory_mb": 15.200992
     },
     {
       "model": "logreg",
       "task": "multiclass",
-      "model_size_bytes": 3511,
-      "predict_proba_only": {
-        "batch_mean_s": 0.029837819992098957,
-        "batch_std_s": 0.0018586597724064464,
-        "us_per_record": 0.5967563998419791,
-        "throughput_rec_per_s": 1675725.6399173927
+      "model_size_bytes": 3607,
+      "predict_proba": {
+        "batch_mean_s": 0.022917879995657132,
+        "batch_std_s": 0.004239192183268151,
+        "latency_ms_per_record": 0.0004583575999131426,
+        "throughput_rec_per_s": 2181702.6709920308
       },
-      "end_to_end_full_trust": {
-        "batch_mean_s": 0.20026233998360113,
-        "batch_std_s": 0.013522650761790227,
-        "us_per_record": 4.0052467996720225,
-        "throughput_rec_per_s": 249672.5045961929
+      "trust_pipeline": {
+        "batch_mean_s": 0.050694120005937295,
+        "batch_std_s": 0.004339325929692729,
+        "latency_ms_per_record": 0.0010138824001187459
       },
-      "rss_mb_loaded_delta": 0.01171875,
-      "rss_mb_total_process": 473.48828125
+      "trust_overhead": {
+        "extra_ms_per_record": 0.0005555248002056032,
+        "relative_overhead_pct": 121.1989940410879
+      },
+      "peak_memory_mb": 18.000992
     },
     {
       "model": "random_forest",
       "task": "binary",
-      "model_size_bytes": 55260201,
-      "predict_proba_only": {
-        "batch_mean_s": 0.33501988000934946,
-        "batch_std_s": 0.008449791502781257,
-        "us_per_record": 6.700397600186989,
-        "throughput_rec_per_s": 149244.87465819833
+      "model_size_bytes": 38722569,
+      "predict_proba": {
+        "batch_mean_s": 0.17472713999450207,
+        "batch_std_s": 0.016509170662821086,
+        "latency_ms_per_record": 0.003494542799890041,
+        "throughput_rec_per_s": 286160.4671236151
       },
-      "end_to_end_full_trust": {
-        "batch_mean_s": 0.47098363999975845,
-        "batch_std_s": 0.015026225253867044,
-        "us_per_record": 9.419672799995169,
-        "throughput_rec_per_s": 106160.79998028306
+      "trust_pipeline": {
+        "batch_mean_s": 0.19668691999977456,
+        "batch_std_s": 0.01778816594077243,
+        "latency_ms_per_record": 0.003933738399995491
       },
-      "rss_mb_loaded_delta": 53.0546875,
-      "rss_mb_total_process": 530.02734375
+      "trust_overhead": {
+        "extra_ms_per_record": 0.0004391956001054498,
+        "relative_overhead_pct": 12.568041808481194
+      },
+      "peak_memory_mb": 3.253145
     },
     {
       "model": "random_forest",
       "task": "multiclass",
-      "model_size_bytes": 136361881,
-      "predict_proba_only": {
-        "batch_mean_s": 0.1974279799964279,
-        "batch_std_s": 0.0074479609765532445,
-        "us_per_record": 3.948559599928558,
-        "throughput_rec_per_s": 253256.90918229858
+      "model_size_bytes": 78685689,
+      "predict_proba": {
+        "batch_mean_s": 0.2747527799918316,
+        "batch_std_s": 0.01219203481477442,
+        "latency_ms_per_record": 0.005495055599836632,
+        "throughput_rec_per_s": 181981.78013516913
       },
-      "end_to_end_full_trust": {
-        "batch_mean_s": 0.34990580001613125,
-        "batch_std_s": 0.013019903858332236,
-        "us_per_record": 6.998116000322625,
-        "throughput_rec_per_s": 142895.6021812011
+      "trust_pipeline": {
+        "batch_mean_s": 0.30252570000011475,
+        "batch_std_s": 0.014892485581966429,
+        "latency_ms_per_record": 0.006050514000002295
       },
-      "rss_mb_loaded_delta": 128.91015625,
-      "rss_mb_total_process": 609.3125
+      "trust_overhead": {
+        "extra_ms_per_record": 0.0005554584001656626,
+        "relative_overhead_pct": 10.108330845318042
+      },
+      "peak_memory_mb": 10.452774
     },
     {
       "model": "lightgbm",
       "task": "binary",
-      "model_size_bytes": 3580806,
-      "predict_proba_only": {
-        "batch_mean_s": 0.6798608400044032,
-        "batch_std_s": 0.020372976855480836,
-        "us_per_record": 13.597216800088063,
-        "throughput_rec_per_s": 73544.46242215711
+      "model_size_bytes": 3564564,
+      "predict_proba": {
+        "batch_mean_s": 0.46398977998760527,
+        "batch_std_s": 0.06305620531934637,
+        "latency_ms_per_record": 0.009279795599752106,
+        "throughput_rec_per_s": 107760.9942213289
       },
-      "end_to_end_full_trust": {
-        "batch_mean_s": 0.8099478600313887,
-        "batch_std_s": 0.03409777387270686,
-        "us_per_record": 16.198957200627774,
-        "throughput_rec_per_s": 61732.36879477933
+      "trust_pipeline": {
+        "batch_mean_s": 0.4771651200018823,
+        "batch_std_s": 0.011410064426985656,
+        "latency_ms_per_record": 0.009543302400037647
       },
-      "rss_mb_loaded_delta": 2.921875,
-      "rss_mb_total_process": 478.71875
+      "trust_overhead": {
+        "extra_ms_per_record": 0.00026350680028554117,
+        "relative_overhead_pct": 2.8395754782851075
+      },
+      "peak_memory_mb": 1.601784
     },
     {
       "model": "lightgbm",
       "task": "multiclass",
-      "model_size_bytes": 25865940,
-      "predict_proba_only": {
-        "batch_mean_s": 8.568301479995716,
-        "batch_std_s": 0.11244025461739879,
-        "us_per_record": 171.36602959991433,
-        "throughput_rec_per_s": 5835.4622694747895
+      "model_size_bytes": 27511412,
+      "predict_proba": {
+        "batch_mean_s": 9.39441824000096,
+        "batch_std_s": 0.4388129878587251,
+        "latency_ms_per_record": 0.1878883648000192,
+        "throughput_rec_per_s": 5322.309346107513
       },
-      "end_to_end_full_trust": {
-        "batch_mean_s": 8.805282219999935,
-        "batch_std_s": 0.10653937906544618,
-        "us_per_record": 176.1056443999987,
-        "throughput_rec_per_s": 5678.409703488229
+      "trust_pipeline": {
+        "batch_mean_s": 8.984378659998765,
+        "batch_std_s": 0.08144584121482779,
+        "latency_ms_per_record": 0.1796875731999753
       },
-      "rss_mb_loaded_delta": 16.32421875,
-      "rss_mb_total_process": 495.33984375
+      "trust_overhead": {
+        "extra_ms_per_record": -0.008200791600043899,
+        "relative_overhead_pct": -4.3647149778393635
+      },
+      "peak_memory_mb": 3.2075
     }
   ]
 }

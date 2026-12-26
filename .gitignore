@@ -7,6 +7,7 @@ data/processed/*.joblib
 data/processed/models/
 outputs/predictions/*.npz
 outputs/archive_mac_dev_2M/
+outputs/archive_stage2_overlap_*/
 
 # Python & Environment
 __pycache__/

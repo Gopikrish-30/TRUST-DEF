@@ -252,10 +252,13 @@ def test_approach_a_zero_host_pair_overlap(config, synthetic_df):
     from trust_def.splitting import make_splits
 
     raw = dict(config.raw)
-    raw["split"] = {**config.raw["split"], "holdout_isolation": "exclude_conflicting_known_flows"}
+    raw["unknown_attack"] = {
+        **config.raw["unknown_attack"],
+        "overlap_policy": "exclude_conflicting_known_flows",
+    }
     cfg_a = Config(raw, source_path=config.source_path)
     splits = make_splits(cfg_a, df=synthetic_df)
-    assert splits["holdout_isolation"] == "exclude_conflicting_known_flows"
+    assert splits["overlap_policy"] == "exclude_conflicting_known_flows"
 
     # Exact row conservation across all 6 partitions.
     all_parts = ("train", "calibration", "validation", "test", "unknown_holdout", "excluded_overlap")
