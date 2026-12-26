@@ -18,6 +18,10 @@ Steps:
     crossdataset Phase 9 transfer to another NF-v2 dataset (needs --target-config)
     ablation     Phase 10 component ablation table (reads stored metrics)
     efficiency   Phase 10 latency/throughput/memory/overhead
+    calext       Neurocomputing v2 extended calibration (temp/isotonic/beta/dirichlet)
+    conformal    Neurocomputing v2 tie-aware gating, LAC/Mondrian/APS CP & CRC
+    trainneural  Neurocomputing v2 FT-Transformer + Evidential + Deep Ensemble
+    flowtext     Neurocomputing v2 Contrastive Flow-Text CLIP + prototype control
     all          Run the core sequence (audit..riskcoverage) then robustness,
                  ablation, efficiency (crossdataset skipped unless --target-config)
 """
@@ -36,7 +40,8 @@ CORE_STEPS = [
     "calibrate", "uncertainty", "drift", "unknown", "riskcoverage",
 ]
 EXTRA_STEPS = ["robustness", "crossdataset", "ablation", "efficiency"]
-STEPS = CORE_STEPS + EXTRA_STEPS
+V2_STEPS = ["calext", "conformal", "trainneural", "flowtext"]
+STEPS = CORE_STEPS + EXTRA_STEPS + V2_STEPS
 
 
 def _dispatch(step: str, config: Config, args: argparse.Namespace) -> None:
@@ -76,6 +81,14 @@ def _dispatch(step: str, config: Config, args: argparse.Namespace) -> None:
         from . import ablation; ablation.run(config)
     elif step == "efficiency":
         from . import efficiency; efficiency.run(config)
+    elif step == "calext":
+        from . import calibration_ext; calibration_ext.run(config)
+    elif step == "conformal":
+        from . import conformal; conformal.run(config)
+    elif step == "trainneural":
+        from . import train_neural; train_neural.run(config)
+    elif step == "flowtext":
+        from . import flow_text_clip; flow_text_clip.run(config)
     else:
         raise ValueError(f"Unknown step: {step}")
 

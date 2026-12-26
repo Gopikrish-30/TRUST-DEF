@@ -1,0 +1,1189 @@
+{
+  "dataset": "NF-ToN-IoT-v2",
+  "device": "mps",
+  "train_cap": 1000000,
+  "n_train_used": 1000000,
+  "epochs": 6,
+  "batch_size": 8192,
+  "d_token": 64,
+  "n_layers": 2,
+  "seeds": [
+    42
+  ],
+  "descriptions_sha256": "abdbdb14d7dc8ad876e05fd2ed239527735bbba8c46070e0a8edb96aae52dcda",
+  "mahalanobis_feature_ood": {
+    "heldout_dos_inj": {
+      "auroc": 0.8322460514276212,
+      "auprc": 0.7717981936146522,
+      "val_threshold": 110.21026590266402,
+      "ood_recall_at_val_fpr": 0.009791893629113419,
+      "known_fpr_realised": 0.005992278119417484
+    },
+    "unsw_shift": {
+      "auroc": 0.9505985294165786,
+      "auprc": 0.9713613338541276,
+      "val_threshold": 110.21026590266402,
+      "ood_recall_at_val_fpr": 0.5243739737059543,
+      "known_fpr_realised": 0.005992278119417484
+    }
+  },
+  "models": [
+    {
+      "model": "ft_transformer",
+      "task": "binary",
+      "seed": 42,
+      "fit_sec": 686.5324909687042,
+      "best_val_nll": 0.223358616232872,
+      "eval": {
+        "detection": {
+          "macro_f1": 0.9674733216965568,
+          "weighted_f1": 0.9687980448189775,
+          "mcc": 0.9352420930356898,
+          "error_rate": 0.03127773250022636,
+          "auroc": 0.9959214878845909,
+          "auprc": 0.9937719198822953
+        },
+        "calibration_ext": {
+          "n_cal_fit": 480567,
+          "n_test": 1214730,
+          "used_true_logits": true,
+          "methods": {
+            "uncalibrated": {
+              "ece": 0.004560247354194276,
+              "aece": 0.006661951254360852,
+              "nll": 0.08247917750792057,
+              "brier": 0.045657021789187374,
+              "accuracy": 0.9687222674997736
+            },
+            "temperature": {
+              "ece": 0.007978378411689264,
+              "aece": 0.006405186193985625,
+              "nll": 0.08269450735984256,
+              "brier": 0.045727631416665096,
+              "accuracy": 0.9687222674997736,
+              "temperature": 1.198964055004757
+            },
+            "isotonic": {
+              "ece": 0.016723698458225203,
+              "aece": 0.017561333232614204,
+              "nll": 0.08672259605417851,
+              "brier": 0.050484415824399304,
+              "accuracy": 0.9712125328262248
+            },
+            "beta": {
+              "ece": 0.008550430126422353,
+              "aece": 0.008492241647179884,
+              "nll": 0.08852693201283862,
+              "brier": 0.04948630133911305,
+              "accuracy": 0.9656030558231047,
+              "params": {
+                "a": 0.8318417991279549,
+                "b": 0.8529115453017571,
+                "c": 0.3153687221066095
+              }
+            }
+          },
+          "best_by_ece": "uncalibrated",
+          "best_by_nll": "uncalibrated"
+        },
+        "error_detection": {
+          "entropy": {
+            "auroc": 0.9474093936519834,
+            "auprc": 0.3845184243880336
+          },
+          "one_minus_msp": {
+            "auroc": 0.9474567266805529,
+            "auprc": 0.38488481396815555
+          },
+          "energy": {
+            "auroc": 0.9231073847075995,
+            "auprc": 0.2453857113699133
+          }
+        },
+        "top_k_error_capture": {
+          "top_1pct_capture_1m_msp": 0.17279044059588355,
+          "top_5pct_capture_1m_msp": 0.5990156340474811,
+          "top_10pct_capture_1m_msp": 0.8033900089487814,
+          "top_20pct_capture_1m_msp": 0.9123545823024688
+        },
+        "selective": {
+          "tie_aware_aurc_msp": 0.0022803527542537448,
+          "val_gate": {
+            "tau_val": 0.9851894974708557,
+            "val_coverage": 0.6101933045589296,
+            "val_risk": 0.00999843881786111,
+            "full_abstention": false,
+            "n_boundary_ties": 2,
+            "test": {
+              "tau": 0.9851894974708557,
+              "coverage": 0.8060853029068188,
+              "risk": 0.003611199620905725,
+              "n_accepted": 979176,
+              "n_deferred": 235554
+            }
+          },
+          "crc": {
+            "lambda_hat": 0.8996752500534058,
+            "cal_coverage": 0.839830866455666,
+            "cal_uncond_risk": 0.009952826556962922,
+            "crc_upper": 0.00995488671738443,
+            "full_abstention": false,
+            "test": {
+              "tau": 0.8996752500534058,
+              "coverage": 0.9038650564322936,
+              "risk": 0.007148764244702899,
+              "n_accepted": 1097952,
+              "n_deferred": 116778
+            }
+          },
+          "conformal_lac": {
+            "qhat": 0.716861367225647,
+            "empirical_coverage": 0.980079523844805,
+            "avg_set_size": 1.0238769109184758,
+            "singleton_rate": 0.9761230890815243,
+            "abstention_rate_gt1": 0.02387691091847571,
+            "empty_set_rate": 0.0
+          },
+          "conformal_mondrian": {
+            "empirical_coverage": 0.9715426473372684,
+            "avg_set_size": 1.0154330591983405,
+            "singleton_rate": 0.9845669408016596,
+            "abstention_rate_gt1": 0.015433059198340373,
+            "empty_set_rate": 0.0
+          },
+          "conformal_aps": {
+            "qhat": 0.9999999701976776,
+            "empirical_coverage": 1.0,
+            "avg_set_size": 2.0,
+            "singleton_rate": 0.0,
+            "abstention_rate_gt1": 1.0,
+            "empty_set_rate": 0.0
+          },
+          "drift_aware_gate_test": {
+            "tau_msp": 0.9851894974708557,
+            "tau_ood": 110.21026590266402,
+            "coverage": 0.8019601063610844,
+            "defer_rate": 0.19803989363891564,
+            "defer_by_msp_only": 0.1939146970931812,
+            "defer_by_ood_only": 0.005992278119417484,
+            "defer_by_ood_rescued": 0.004125196545734443,
+            "accepted_risk": 0.0032099285028717173,
+            "deferred_error_rate": 0.14493795855589964
+          }
+        },
+        "heldout_ood": {
+          "entropy": {
+            "auroc": 0.8591849366205698,
+            "auprc": 0.8225439666753616,
+            "val_threshold": 0.6738607287406921,
+            "ood_recall_at_val_fpr": 0.02667145763216551,
+            "known_fpr_realised": 0.013486947716776568
+          },
+          "one_minus_msp": {
+            "auroc": 0.8591849949977343,
+            "auprc": 0.8225502050065365,
+            "val_threshold": 0.4021170139312744,
+            "ood_recall_at_val_fpr": 0.02667145763216551,
+            "known_fpr_realised": 0.013486947716776568
+          },
+          "energy": {
+            "auroc": 0.8273921269976161,
+            "auprc": 0.7516847167415219,
+            "val_threshold": -0.7681810248517045,
+            "ood_recall_at_val_fpr": 0.19245795140414895,
+            "known_fpr_realised": 0.07058687938883539
+          }
+        },
+        "test_mean_entropy": 0.07242576032876968,
+        "val_5pct_entropy_thr": 0.6738607287406921
+      },
+      "unsw_transfer": {
+        "macro_f1": 0.14047692756880026,
+        "mcc": -0.24037015861213956,
+        "auroc": 0.23060934121053192,
+        "mean_entropy": 0.2644553780555725,
+        "entropy_surge_vs_ton_test": 3.6513993740081787,
+        "deferral_val_5pct_entropy": 0.05152461536852454,
+        "drift_aware_gate_unsw": {
+          "tau_msp": 0.9851894974708557,
+          "tau_ood": 110.21026590266402,
+          "coverage": 0.13833638388888309,
+          "defer_rate": 0.861663616111117,
+          "defer_by_msp_only": 0.6770764870150924,
+          "defer_by_ood_only": 0.5243739737059543,
+          "defer_by_ood_rescued": 0.1845871290960245,
+          "accepted_risk": 0.980669082023335,
+          "deferred_error_rate": 0.8255380986622244
+        }
+      }
+    },
+    {
+      "model": "evidential_ftt",
+      "task": "binary",
+      "seed": 42,
+      "fit_sec": 0.0,
+      "best_val_nll": null,
+      "eval": {
+        "detection": {
+          "macro_f1": 0.96384568090218,
+          "weighted_f1": 0.9652690430479441,
+          "mcc": 0.928394628772025,
+          "error_rate": 0.034857128744659294,
+          "auroc": 0.9941054655968742,
+          "auprc": 0.9899204358751535
+        },
+        "calibration_ext": {
+          "n_cal_fit": 480567,
+          "n_test": 1214730,
+          "used_true_logits": true,
+          "methods": {
+            "uncalibrated": {
+              "ece": 0.052285524909396766,
+              "aece": 0.046558955365971044,
+              "nll": 0.12876331646156206,
+              "brier": 0.05504574179500029,
+              "accuracy": 0.9651428712553407
+            },
+            "temperature": {
+              "ece": 0.02379674852477275,
+              "aece": 0.02353049374707618,
+              "nll": 0.10588555364919132,
+              "brier": 0.05299838069243695,
+              "accuracy": 0.9651428712553407,
+              "temperature": 6.374821797586473
+            },
+            "isotonic": {
+              "ece": 0.038535489864426085,
+              "aece": 0.037697802361759396,
+              "nll": 0.11581308737261287,
+              "brier": 0.06902062642049138,
+              "accuracy": 0.9717344595095206
+            },
+            "beta": {
+              "ece": 0.018613392536728245,
+              "aece": 0.020087463021105777,
+              "nll": 0.10835119121163801,
+              "brier": 0.05275491330954754,
+              "accuracy": 0.96257604570563,
+              "params": {
+                "a": 1.2124187173822056,
+                "b": 1.5276166052817914,
+                "c": -0.05937946142982183
+              }
+            }
+          },
+          "best_by_ece": "beta",
+          "best_by_nll": "temperature"
+        },
+        "error_detection": {
+          "entropy": {
+            "auroc": 0.9283916915177599,
+            "auprc": 0.3755059272553734
+          },
+          "one_minus_msp": {
+            "auroc": 0.9282324188952816,
+            "auprc": 0.373336647609562
+          },
+          "energy": {
+            "auroc": 0.9285069252334566,
+            "auprc": 0.3778493912289324
+          },
+          "evidential_vacuity": {
+            "auroc": 0.928298080614577,
+            "auprc": 0.3752286764368927
+          }
+        },
+        "top_k_error_capture": {
+          "top_1pct_capture_1m_msp": 0.1458835199093099,
+          "top_5pct_capture_1m_msp": 0.5227669925841953,
+          "top_10pct_capture_1m_msp": 0.7559161116621794,
+          "top_20pct_capture_1m_msp": 0.8779934816494261
+        },
+        "selective": {
+          "tie_aware_aurc_msp": 0.003566600641693107,
+          "val_gate": {
+            "tau_val": 0.8993378281593323,
+            "val_coverage": 0.687892582482763,
+            "val_risk": 0.009976091869929316,
+            "full_abstention": false,
+            "n_boundary_ties": 2,
+            "test": {
+              "tau": 0.8993378281593323,
+              "coverage": 0.8809694335366707,
+              "risk": 0.007579382136916668,
+              "n_accepted": 1070140,
+              "n_deferred": 144590
+            }
+          },
+          "crc": {
+            "lambda_hat": 0.8985908627510071,
+            "cal_coverage": 0.8567795957691643,
+            "cal_uncond_risk": 0.00950751924289433,
+            "crc_upper": 0.009509580329942901,
+            "full_abstention": false,
+            "test": {
+              "tau": 0.8985908627510071,
+              "coverage": 0.8812501543552889,
+              "risk": 0.007700276791461014,
+              "n_accepted": 1070481,
+              "n_deferred": 144249
+            }
+          },
+          "conformal_lac": {
+            "qhat": 0.5412218272686005,
+            "empirical_coverage": 0.974930231409449,
+            "avg_set_size": 1.0179957686070156,
+            "singleton_rate": 0.9820042313929844,
+            "abstention_rate_gt1": 0.01799576860701555,
+            "empty_set_rate": 0.0
+          },
+          "conformal_mondrian": {
+            "empirical_coverage": 0.9735587332164349,
+            "avg_set_size": 1.03480032599837,
+            "singleton_rate": 0.96519967400163,
+            "abstention_rate_gt1": 0.034800325998370005,
+            "empty_set_rate": 0.0
+          },
+          "conformal_aps": {
+            "qhat": 1.0,
+            "empirical_coverage": 1.0,
+            "avg_set_size": 2.0,
+            "singleton_rate": 0.0,
+            "abstention_rate_gt1": 1.0,
+            "empty_set_rate": 0.0
+          },
+          "drift_aware_gate_test": {
+            "tau_msp": 0.8993378281593323,
+            "tau_ood": 110.21026590266402,
+            "coverage": 0.8770121755451828,
+            "defer_rate": 0.12298782445481712,
+            "defer_by_msp_only": 0.1190305664633293,
+            "defer_by_ood_only": 0.005992278119417484,
+            "defer_by_ood_rescued": 0.00395725799148782,
+            "accepted_risk": 0.007018462771734235,
+            "deferred_error_rate": 0.23337148670990715
+          }
+        },
+        "heldout_ood": {
+          "entropy": {
+            "auroc": 0.7296776369651643,
+            "auprc": 0.6860503821598334,
+            "val_threshold": 0.691241517663002,
+            "ood_recall_at_val_fpr": 0.010364518987541104,
+            "known_fpr_realised": 0.0135972602965268
+          },
+          "one_minus_msp": {
+            "auroc": 0.7296779769754657,
+            "auprc": 0.6860575754415628,
+            "val_threshold": 0.46914201974868774,
+            "ood_recall_at_val_fpr": 0.010364518987541104,
+            "known_fpr_realised": 0.0135972602965268
+          },
+          "energy": {
+            "auroc": 0.729674961697407,
+            "auprc": 0.6847301843966841,
+            "val_threshold": 1.4582598742194455,
+            "ood_recall_at_val_fpr": 0.007026828929605733,
+            "known_fpr_realised": 0.018734204308776436
+          },
+          "evidential_vacuity": {
+            "auroc": 0.7296790390497718,
+            "auprc": 0.6846129925157256,
+            "val_threshold": 0.9025033265352249,
+            "ood_recall_at_val_fpr": 0.007070491613185844,
+            "known_fpr_realised": 0.01902480386587966
+          }
+        },
+        "test_mean_entropy": 0.25811219215393066,
+        "val_5pct_entropy_thr": 0.6912415027618408
+      },
+      "unsw_transfer": {
+        "macro_f1": 0.4869113102767759,
+        "mcc": 0.05359772100689602,
+        "auroc": 0.4290971521738282,
+        "mean_entropy": 0.3761354386806488,
+        "entropy_surge_vs_ton_test": 1.4572556018829346,
+        "deferral_val_5pct_entropy": 0.07637949608308667,
+        "drift_aware_gate_unsw": {
+          "tau_msp": 0.8993378281593323,
+          "tau_ood": 110.21026590266402,
+          "coverage": 0.26094905397914464,
+          "defer_rate": 0.7390509460208553,
+          "defer_by_msp_only": 0.40262982292832417,
+          "defer_by_ood_only": 0.5243739737059543,
+          "defer_by_ood_rescued": 0.3364211230925312,
+          "accepted_risk": 0.3983214159746048,
+          "deferred_error_rate": 0.1610231328561279
+        },
+        "mean_vacuity": 0.3387504518032074,
+        "vacuity_surge_vs_ton_test": 2.0833194255828857
+      }
+    },
+    {
+      "model": "ft_transformer",
+      "task": "multiclass",
+      "seed": 42,
+      "fit_sec": 809.4063103199005,
+      "best_val_nll": 0.49644118547439575,
+      "eval": {
+        "detection": {
+          "macro_f1": 0.4168200816049699,
+          "weighted_f1": 0.9525976220606449,
+          "mcc": 0.895859280932287,
+          "error_rate": 0.05760374733479867
+        },
+        "calibration_ext": {
+          "n_cal_fit": 480567,
+          "n_test": 1214730,
+          "used_true_logits": true,
+          "methods": {
+            "uncalibrated": {
+              "ece": 0.020462308410809833,
+              "aece": 0.019284348341844136,
+              "nll": 0.1709969693692201,
+              "brier": 0.08127223831261472,
+              "accuracy": 0.9423962526652013
+            },
+            "temperature": {
+              "ece": 0.02427911806303054,
+              "aece": 0.016712647511569978,
+              "nll": 0.17092896630876225,
+              "brier": 0.08126448394924321,
+              "accuracy": 0.9423962526652013,
+              "temperature": 1.1947033108149183
+            },
+            "isotonic": {
+              "ece": 0.02299434744803285,
+              "aece": 0.011608474984639933,
+              "nll": 0.14777536149298023,
+              "brier": 0.07418193228233097,
+              "accuracy": 0.9440155425485499
+            },
+            "dirichlet": {
+              "ece": 0.015199223451422331,
+              "aece": 0.017376286128451355,
+              "nll": 0.1491390861652815,
+              "brier": 0.07741163056566346,
+              "accuracy": 0.9503157080174195
+            }
+          },
+          "best_by_ece": "dirichlet",
+          "best_by_nll": "isotonic"
+        },
+        "error_detection": {
+          "entropy": {
+            "auroc": 0.9348324120637892,
+            "auprc": 0.4186911874452386
+          },
+          "one_minus_msp": {
+            "auroc": 0.9365600380543148,
+            "auprc": 0.4749611242937523
+          },
+          "energy": {
+            "auroc": 0.9216778802717837,
+            "auprc": 0.32332686830671803
+          }
+        },
+        "top_k_error_capture": {
+          "top_1pct_capture_1m_msp": 0.08631900876052191,
+          "top_5pct_capture_1m_msp": 0.48514426993268833,
+          "top_10pct_capture_1m_msp": 0.705429236991411,
+          "top_20pct_capture_1m_msp": 0.8519286010318265
+        },
+        "selective": {
+          "tie_aware_aurc_msp": 0.0056502962614873135,
+          "val_gate": {
+            "tau_val": 0.9437988996505737,
+            "val_coverage": 0.6517923689514438,
+            "val_risk": 0.009246330744532294,
+            "full_abstention": false,
+            "n_boundary_ties": 8,
+            "test": {
+              "tau": 0.9437988996505737,
+              "coverage": 0.8073390794662189,
+              "risk": 0.013876836827609651,
+              "n_accepted": 980699,
+              "n_deferred": 234031
+            }
+          },
+          "crc": {
+            "lambda_hat": 0.9652625322341919,
+            "cal_coverage": 0.6614561549170043,
+            "cal_uncond_risk": 0.009996524938250026,
+            "crc_upper": 0.00999858500774084,
+            "full_abstention": false,
+            "test": {
+              "tau": 0.9652625322341919,
+              "coverage": 0.788845257793913,
+              "risk": 0.006150898423558315,
+              "n_accepted": 958234,
+              "n_deferred": 256496
+            }
+          },
+          "conformal_lac": {
+            "qhat": 0.8407605737447739,
+            "empirical_coverage": 0.977202341261021,
+            "avg_set_size": 1.0939731462958846,
+            "singleton_rate": 0.9099330715467635,
+            "abstention_rate_gt1": 0.09006692845323652,
+            "empty_set_rate": 0.0
+          },
+          "conformal_mondrian": {
+            "empirical_coverage": 0.969248310324105,
+            "avg_set_size": 1.7680356951750595,
+            "singleton_rate": 0.49819713022647005,
+            "abstention_rate_gt1": 0.50180286977353,
+            "empty_set_rate": 0.0
+          },
+          "conformal_aps": {
+            "qhat": 0.9978458881378174,
+            "empirical_coverage": 0.9990203584335614,
+            "avg_set_size": 2.5530076642546082,
+            "singleton_rate": 0.4288763758201411,
+            "abstention_rate_gt1": 0.5711236241798588,
+            "empty_set_rate": 0.0
+          },
+          "drift_aware_gate_test": {
+            "tau_msp": 0.9437988996505737,
+            "tau_ood": 110.21026590266402,
+            "coverage": 0.8044174425592518,
+            "defer_rate": 0.19558255744074815,
+            "defer_by_msp_only": 0.19266092053378117,
+            "defer_by_ood_only": 0.005992278119417484,
+            "defer_by_ood_rescued": 0.0029216369069669803,
+            "accepted_risk": 0.013440106431970578,
+            "deferred_error_rate": 0.23924572775486153
+          }
+        },
+        "heldout_ood": {
+          "entropy": {
+            "auroc": 0.8758330632702417,
+            "auprc": 0.8718839981223246,
+            "val_threshold": 1.232940435409546,
+            "ood_recall_at_val_fpr": 0.18084797226202765,
+            "known_fpr_realised": 0.0032410494513184
+          },
+          "one_minus_msp": {
+            "auroc": 0.8692287177344872,
+            "auprc": 0.8601769557880231,
+            "val_threshold": 0.5536323934793472,
+            "ood_recall_at_val_fpr": 0.17100239500556164,
+            "known_fpr_realised": 0.0023667810953874524
+          },
+          "energy": {
+            "auroc": 0.8946105694705686,
+            "auprc": 0.8766821185683599,
+            "val_threshold": -3.961608743537516,
+            "ood_recall_at_val_fpr": 0.23863374452605945,
+            "known_fpr_realised": 0.016274398425987668
+          }
+        },
+        "test_mean_entropy": 0.13770242035388947,
+        "val_5pct_entropy_thr": 1.232940435409546
+      },
+      "unsw_transfer": null
+    },
+    {
+      "model": "evidential_ftt",
+      "task": "multiclass",
+      "seed": 42,
+      "fit_sec": 393.4889988899231,
+      "best_val_nll": 1.1224597692489624,
+      "eval": {
+        "detection": {
+          "macro_f1": 0.31103057809314627,
+          "weighted_f1": 0.8826809993362994,
+          "mcc": 0.7625306454368292,
+          "error_rate": 0.15164933771290745
+        },
+        "calibration_ext": {
+          "n_cal_fit": 480567,
+          "n_test": 1214730,
+          "used_true_logits": true,
+          "methods": {
+            "uncalibrated": {
+              "ece": 0.30133204686400084,
+              "aece": 0.3116343499070765,
+              "nll": 0.8382844453384557,
+              "brier": 0.32169910917821,
+              "accuracy": 0.8483506622870925
+            },
+            "temperature": {
+              "ece": 0.07107597970715863,
+              "aece": 0.08289170721050224,
+              "nll": 0.524711095507951,
+              "brier": 0.22119320163045533,
+              "accuracy": 0.8483498390588855,
+              "temperature": 1.8834391715304986
+            },
+            "isotonic": {
+              "ece": 0.04884318696356255,
+              "aece": 0.027434145836588947,
+              "nll": 0.264699859969678,
+              "brier": 0.13276784967431826,
+              "accuracy": 0.896851975336083
+            },
+            "dirichlet": {
+              "ece": 0.033504166160410354,
+              "aece": 0.047504272688865916,
+              "nll": 0.33789038526264736,
+              "brier": 0.16260998377775723,
+              "accuracy": 0.8816378948408288
+            }
+          },
+          "best_by_ece": "dirichlet",
+          "best_by_nll": "isotonic"
+        },
+        "error_detection": {
+          "entropy": {
+            "auroc": 0.950838758516431,
+            "auprc": 0.6856850854041029
+          },
+          "one_minus_msp": {
+            "auroc": 0.967747714918495,
+            "auprc": 0.8386499239232267
+          },
+          "energy": {
+            "auroc": 0.9396607576795794,
+            "auprc": 0.5665650030788433
+          },
+          "evidential_vacuity": {
+            "auroc": 0.9397468776733963,
+            "auprc": 0.5669118596499751
+          }
+        },
+        "top_k_error_capture": {
+          "top_1pct_capture_1m_msp": 0.06016404922562468,
+          "top_5pct_capture_1m_msp": 0.3113243907867523,
+          "top_10pct_capture_1m_msp": 0.6311878097636975,
+          "top_20pct_capture_1m_msp": 0.80208780053525
+        },
+        "selective": {
+          "tie_aware_aurc_msp": 0.01734625298930287,
+          "val_gate": {
+            "tau_val": 0.13914217054843903,
+            "val_coverage": 0.5701166393861035,
+            "val_risk": 0.009999285390008938,
+            "full_abstention": false,
+            "n_boundary_ties": 1,
+            "test": {
+              "tau": 0.13914217054843903,
+              "coverage": 0.7432252434697423,
+              "risk": 0.002906455121630236,
+              "n_accepted": 902818,
+              "n_deferred": 311912
+            }
+          },
+          "crc": {
+            "lambda_hat": 0.5891204476356506,
+            "cal_coverage": 0.5061958062039216,
+            "cal_uncond_risk": 0.0006117773380194645,
+            "crc_upper": 0.0006138569359591151,
+            "full_abstention": false,
+            "test": {
+              "tau": 0.5891204476356506,
+              "coverage": 0.6891268018407383,
+              "risk": 0.0003846599522400185,
+              "n_accepted": 837103,
+              "n_deferred": 377627
+            }
+          },
+          "conformal_lac": {
+            "qhat": 0.8755466714501381,
+            "empirical_coverage": 0.9854831937961522,
+            "avg_set_size": 2.553946967638899,
+            "singleton_rate": 0.748128390671178,
+            "abstention_rate_gt1": 0.251871609328822,
+            "empty_set_rate": 0.0
+          },
+          "conformal_mondrian": {
+            "empirical_coverage": 0.9667209997283347,
+            "avg_set_size": 2.4958673944004017,
+            "singleton_rate": 0.6816255464177224,
+            "abstention_rate_gt1": 0.31837445358227756,
+            "empty_set_rate": 0.0
+          },
+          "conformal_aps": {
+            "qhat": 0.9999999105930328,
+            "empirical_coverage": 1.0,
+            "avg_set_size": 8.0,
+            "singleton_rate": 0.0,
+            "abstention_rate_gt1": 1.0,
+            "empty_set_rate": 0.0
+          },
+          "drift_aware_gate_test": {
+            "tau_msp": 0.13914217054843903,
+            "tau_ood": 110.21026590266402,
+            "coverage": 0.7407753163254386,
+            "defer_rate": 0.2592246836745614,
+            "defer_by_msp_only": 0.2567747565302578,
+            "defer_by_ood_only": 0.005992278119417484,
+            "defer_by_ood_rescued": 0.0024499271443036725,
+            "accepted_risk": 0.0026638009783940264,
+            "deferred_error_rate": 0.5773989481974544
+          }
+        },
+        "heldout_ood": {
+          "entropy": {
+            "auroc": 0.768123730416375,
+            "auprc": 0.6747554633643768,
+            "val_threshold": 2.0794363021850586,
+            "ood_recall_at_val_fpr": 0.044880944030165904,
+            "known_fpr_realised": 0.09657784034312152
+          },
+          "one_minus_msp": {
+            "auroc": 0.779652302575735,
+            "auprc": 0.6937849397684683,
+            "val_threshold": 0.8744519352912903,
+            "ood_recall_at_val_fpr": 0.03864433809519038,
+            "known_fpr_realised": 0.06054761140335713
+          },
+          "energy": {
+            "auroc": 0.7801241811251242,
+            "auprc": 0.6824341128905309,
+            "val_threshold": 2.8718841021060584,
+            "ood_recall_at_val_fpr": 0.21359570072880893,
+            "known_fpr_realised": 0.10957743696130004
+          },
+          "evidential_vacuity": {
+            "auroc": 0.7801099557297555,
+            "auprc": 0.6826575723463781,
+            "val_threshold": 0.9930144846439362,
+            "ood_recall_at_val_fpr": 0.21311254808263558,
+            "known_fpr_realised": 0.10951075547652565
+          }
+        },
+        "test_mean_entropy": 1.4067708253860474,
+        "val_5pct_entropy_thr": 2.0794363021850586
+      },
+      "unsw_transfer": null
+    }
+  ],
+  "flow_text": [
+    {
+      "variant": "flow_text_clip",
+      "seed": 42,
+      "fit_sec": 2712.8653733730316,
+      "best_val_nll": 0.5434615015983582,
+      "eval": {
+        "detection": {
+          "macro_f1": 0.4119253104453843,
+          "weighted_f1": 0.9481625260955966,
+          "mcc": 0.8899926257916275,
+          "error_rate": 0.06170507026252747
+        },
+        "calibration_ext": {
+          "n_cal_fit": 480567,
+          "n_test": 1214730,
+          "used_true_logits": true,
+          "methods": {
+            "uncalibrated": {
+              "ece": 0.01966006996652022,
+              "aece": 0.011831854273112782,
+              "nll": 0.1903784746864133,
+              "brier": 0.09580452322448116,
+              "accuracy": 0.9382949297374725
+            },
+            "temperature": {
+              "ece": 0.015370056391282232,
+              "aece": 0.015060500102298972,
+              "nll": 0.18937826507507743,
+              "brier": 0.09606045677162871,
+              "accuracy": 0.9382949297374725,
+              "temperature": 1.2144918798135382
+            },
+            "isotonic": {
+              "ece": 0.026805139330715953,
+              "aece": 0.02921330656177395,
+              "nll": 0.1290513451030904,
+              "brier": 0.06567055179433977,
+              "accuracy": 0.9664509808764088
+            },
+            "dirichlet": {
+              "ece": 0.02433710513324656,
+              "aece": 0.01884163793957262,
+              "nll": 0.14038503883893585,
+              "brier": 0.0712999140006514,
+              "accuracy": 0.960871140088744
+            }
+          },
+          "best_by_ece": "temperature",
+          "best_by_nll": "isotonic"
+        },
+        "error_detection": {
+          "entropy": {
+            "auroc": 0.9292701269595955,
+            "auprc": 0.4236280980607965
+          },
+          "one_minus_msp": {
+            "auroc": 0.9266659508562208,
+            "auprc": 0.41557477451194125
+          },
+          "energy": {
+            "auroc": 0.9030692899270667,
+            "auprc": 0.3457188617859433
+          }
+        },
+        "top_k_error_capture": {
+          "top_1pct_capture_1m_msp": 0.12197985457941432,
+          "top_5pct_capture_1m_msp": 0.3637782669601761,
+          "top_10pct_capture_1m_msp": 0.5990394236541925,
+          "top_20pct_capture_1m_msp": 0.8400240144086452
+        },
+        "selective": {
+          "tie_aware_aurc_msp": 0.0067913320846956495,
+          "val_gate": {
+            "tau_val": 0.9746477603912354,
+            "val_coverage": 0.5825037326041475,
+            "val_risk": 0.00999955772373784,
+            "full_abstention": false,
+            "n_boundary_ties": 2,
+            "test": {
+              "tau": 0.9746477603912354,
+              "coverage": 0.7558132259843752,
+              "risk": 0.007275824548065635,
+              "n_accepted": 918109,
+              "n_deferred": 296621
+            }
+          },
+          "crc": {
+            "lambda_hat": 0.9248474836349487,
+            "cal_coverage": 0.808596928211883,
+            "cal_uncond_risk": 0.00999444406295064,
+            "crc_upper": 0.009996504136771486,
+            "full_abstention": false,
+            "test": {
+              "tau": 0.9248474836349487,
+              "coverage": 0.831914911132515,
+              "risk": 0.012954306161385043,
+              "n_accepted": 1010552,
+              "n_deferred": 204178
+            }
+          },
+          "conformal_lac": {
+            "qhat": 0.8973928391933441,
+            "empirical_coverage": 0.9790216755986927,
+            "avg_set_size": 1.177346406197262,
+            "singleton_rate": 0.8742313106616285,
+            "abstention_rate_gt1": 0.1257686893383715,
+            "empty_set_rate": 0.0
+          },
+          "conformal_mondrian": {
+            "empirical_coverage": 0.9704922081450199,
+            "avg_set_size": 1.5427592963045287,
+            "singleton_rate": 0.668048866826373,
+            "abstention_rate_gt1": 0.3304067570571238,
+            "empty_set_rate": 0.001544376116503256
+          },
+          "conformal_aps": {
+            "qhat": 0.9989721775054932,
+            "empirical_coverage": 0.9993134276752859,
+            "avg_set_size": 2.4520922344883225,
+            "singleton_rate": 0.2390802894470376,
+            "abstention_rate_gt1": 0.7609197105529624,
+            "empty_set_rate": 0.0
+          },
+          "drift_aware_gate_test": {
+            "tau_msp": 0.9746477603912354,
+            "tau_ood": 110.21026590266402,
+            "coverage": 0.753529590937904,
+            "defer_rate": 0.2464704090620961,
+            "defer_by_msp_only": 0.24418677401562486,
+            "defer_by_ood_only": 0.005992278119417484,
+            "defer_by_ood_rescued": 0.0022836350464712322,
+            "accepted_risk": 0.00710778021161651,
+            "deferred_error_rate": 0.22862439252492528
+          }
+        },
+        "heldout_ood": {
+          "entropy": {
+            "auroc": 0.8397568500206001,
+            "auprc": 0.7874584132738718,
+            "val_threshold": 1.1548070907592773,
+            "ood_recall_at_val_fpr": 0.0439976694147912,
+            "known_fpr_realised": 0.01529146394672067
+          },
+          "one_minus_msp": {
+            "auroc": 0.8323750281266638,
+            "auprc": 0.7817165004942034,
+            "val_threshold": 0.5462268590927124,
+            "ood_recall_at_val_fpr": 0.0168280277207936,
+            "known_fpr_realised": 0.009312357478616647
+          },
+          "energy": {
+            "auroc": 0.8654034217654911,
+            "auprc": 0.7921999162922277,
+            "val_threshold": -3.345258280398289,
+            "ood_recall_at_val_fpr": 0.08960727921355634,
+            "known_fpr_realised": 0.03225572761025084
+          },
+          "neg_max_cosine": {
+            "auroc": 0.8641784533567616,
+            "auprc": 0.7948174640468748,
+            "val_threshold": -0.25121796131134033,
+            "ood_recall_at_val_fpr": 0.06491281063136241,
+            "known_fpr_realised": 0.026226404221514246
+          }
+        },
+        "test_mean_entropy": 0.15837104618549347,
+        "val_5pct_entropy_thr": 1.1548070907592773
+      },
+      "prompt_sensitivity": {
+        "templates": {
+          "technical_netflow": {
+            "closed_set_macro_f1": 0.4119253104453843,
+            "closed_set_mcc": 0.8899926257916275,
+            "ood_neg_cosine_auroc": 0.8641784533567616,
+            "ood_neg_cosine_auprc": 0.7948174640468748,
+            "zero_shot_unseen_overall_recall": 1.4315633960692132e-06,
+            "zero_shot_flagged_as_unseen": 0.00026913391846101207,
+            "per_unseen_family": {
+              "dos": {
+                "n": 712609,
+                "zero_shot_exact_recall": 0.0,
+                "flagged_as_any_unseen": 0.0005248319906147692,
+                "absorbed_as_benign": 0.1097390013317261
+              },
+              "injection": {
+                "n": 684465,
+                "zero_shot_exact_recall": 2.9219901675030865e-06,
+                "flagged_as_any_unseen": 2.9219901675030865e-06,
+                "absorbed_as_benign": 0.25541846551686354
+              }
+            }
+          },
+          "concise_mitre": {
+            "closed_set_macro_f1": 0.15571456669895653,
+            "closed_set_mcc": 0.3482307640929824,
+            "ood_neg_cosine_auroc": 0.2566625246723314,
+            "ood_neg_cosine_auprc": 0.4021292447889261,
+            "zero_shot_unseen_overall_recall": 3.149439471352269e-05,
+            "zero_shot_flagged_as_unseen": 4.29469018820764e-05,
+            "per_unseen_family": {
+              "dos": {
+                "n": 712609,
+                "zero_shot_exact_recall": 1.5436235018081445e-05,
+                "flagged_as_any_unseen": 1.5436235018081445e-05,
+                "absorbed_as_benign": 0.34046721273517455
+              },
+              "injection": {
+                "n": 684465,
+                "zero_shot_exact_recall": 4.821283776380092e-05,
+                "flagged_as_any_unseen": 7.158875910382562e-05,
+                "absorbed_as_benign": 0.0004689794218842454
+              }
+            }
+          },
+          "behavioral_minimal": {
+            "closed_set_macro_f1": 0.44136028889567447,
+            "closed_set_mcc": 0.816430530189802,
+            "ood_neg_cosine_auroc": 0.7174547664192483,
+            "ood_neg_cosine_auprc": 0.7021581641700839,
+            "zero_shot_unseen_overall_recall": 0.024118980096974104,
+            "zero_shot_flagged_as_unseen": 0.024319398972423793,
+            "per_unseen_family": {
+              "dos": {
+                "n": 712609,
+                "zero_shot_exact_recall": 0.0,
+                "flagged_as_any_unseen": 0.0003929223459148004,
+                "absorbed_as_benign": 0.10602869175101634
+              },
+              "injection": {
+                "n": 684465,
+                "zero_shot_exact_recall": 0.049229690342092,
+                "flagged_as_any_unseen": 0.049229690342092,
+                "absorbed_as_benign": 0.0604968844279839
+              }
+            }
+          }
+        },
+        "ood_auroc_mean": 0.6127652481494471,
+        "ood_auroc_std": 0.2588291873391905,
+        "zero_shot_recall_mean": 0.008050635351694565,
+        "zero_shot_recall_std": 0.011362042160436979,
+        "descriptions_sha256": "abdbdb14d7dc8ad876e05fd2ed239527735bbba8c46070e0a8edb96aae52dcda"
+      },
+      "unsw_zero_shot": {
+        "binary_macro_f1": 0.40866566778313057,
+        "binary_mcc": -0.09935617692271467,
+        "attack_recall": 0.07558940801447614,
+        "benign_recall": 0.6916010738830493,
+        "multiclass_macro_f1": 0.08388334975442283,
+        "multiclass_weighted_f1": 0.7681068459618969,
+        "mean_max_cosine": 0.18291552364826202
+      }
+    },
+    {
+      "variant": "learned_proto_control",
+      "seed": 42,
+      "fit_sec": 444.6894199848175,
+      "best_val_nll": 0.6074870824813843,
+      "eval": {
+        "detection": {
+          "macro_f1": 0.3858413675718877,
+          "weighted_f1": 0.9309204147314178,
+          "mcc": 0.8496044846315669,
+          "error_rate": 0.08624632634412588
+        },
+        "calibration_ext": {
+          "n_cal_fit": 480567,
+          "n_test": 1214730,
+          "used_true_logits": true,
+          "methods": {
+            "uncalibrated": {
+              "ece": 0.03649101211817115,
+              "aece": 0.037592758866953145,
+              "nll": 0.2249055506212653,
+              "brier": 0.11944731953147227,
+              "accuracy": 0.9137536736558741
+            },
+            "temperature": {
+              "ece": 0.025497174548162756,
+              "aece": 0.03249181749676272,
+              "nll": 0.22115534576140133,
+              "brier": 0.11719199804159383,
+              "accuracy": 0.9137536736558741,
+              "temperature": 1.1303853081365396
+            },
+            "isotonic": {
+              "ece": 0.03209036934011083,
+              "aece": 0.025831351776095347,
+              "nll": 0.22063975734993016,
+              "brier": 0.10728203072085404,
+              "accuracy": 0.9355898018489706
+            },
+            "dirichlet": {
+              "ece": 0.027081222201013062,
+              "aece": 0.04211202081243843,
+              "nll": 0.25087114345610345,
+              "brier": 0.12381785204467133,
+              "accuracy": 0.9198949560807752
+            }
+          },
+          "best_by_ece": "temperature",
+          "best_by_nll": "isotonic"
+        },
+        "error_detection": {
+          "entropy": {
+            "auroc": 0.9298462005039245,
+            "auprc": 0.489530325800579
+          },
+          "one_minus_msp": {
+            "auroc": 0.934724239704246,
+            "auprc": 0.562141798305551
+          },
+          "energy": {
+            "auroc": 0.8982375847325208,
+            "auprc": 0.32818952868761864
+          }
+        },
+        "top_k_error_capture": {
+          "top_1pct_capture_1m_msp": 0.09766527308477942,
+          "top_5pct_capture_1m_msp": 0.3781284004352557,
+          "top_10pct_capture_1m_msp": 0.5979134452016875,
+          "top_20pct_capture_1m_msp": 0.8296202966611306
+        },
+        "selective": {
+          "tie_aware_aurc_msp": 0.010547446312764639,
+          "val_gate": {
+            "tau_val": 0.990542471408844,
+            "val_coverage": 0.4061558610872123,
+            "val_risk": 0.003758638747317078,
+            "full_abstention": false,
+            "n_boundary_ties": 1,
+            "test": {
+              "tau": 0.990542471408844,
+              "coverage": 0.6115918763840524,
+              "risk": 0.003585855254745085,
+              "n_accepted": 742919,
+              "n_deferred": 471811
+            }
+          },
+          "crc": {
+            "lambda_hat": 0.9555779695510864,
+            "cal_coverage": 0.6150984149972845,
+            "cal_uncond_risk": 0.009817569662502836,
+            "crc_upper": 0.009819630104376488,
+            "full_abstention": false,
+            "test": {
+              "tau": 0.9555779695510864,
+              "coverage": 0.7590254624484454,
+              "risk": 0.008658248112007327,
+              "n_accepted": 922011,
+              "n_deferred": 292719
+            }
+          },
+          "conformal_lac": {
+            "qhat": 0.9016057103872299,
+            "empirical_coverage": 0.9613453195360285,
+            "avg_set_size": 1.1091575905756834,
+            "singleton_rate": 0.9089493138392893,
+            "abstention_rate_gt1": 0.09105068616071062,
+            "empty_set_rate": 0.0
+          },
+          "conformal_mondrian": {
+            "empirical_coverage": 0.9368880327315535,
+            "avg_set_size": 2.073830398524775,
+            "singleton_rate": 0.17784528249075926,
+            "abstention_rate_gt1": 0.8221547175092407,
+            "empty_set_rate": 0.0
+          },
+          "conformal_aps": {
+            "qhat": 0.9964174032211304,
+            "empirical_coverage": 0.9989923686745202,
+            "avg_set_size": 2.298900167115326,
+            "singleton_rate": 0.2516526306257358,
+            "abstention_rate_gt1": 0.7483473693742643,
+            "empty_set_rate": 0.0
+          },
+          "drift_aware_gate_test": {
+            "tau_msp": 0.990542471408844,
+            "tau_ood": 110.21026590266402,
+            "coverage": 0.6095247503560463,
+            "defer_rate": 0.3904752496439538,
+            "defer_by_msp_only": 0.38840812361594756,
+            "defer_by_ood_only": 0.005992278119417484,
+            "defer_by_ood_rescued": 0.0020671260280062235,
+            "accepted_risk": 0.0032022884679797636,
+            "deferred_error_rate": 0.21587655643212833
+          }
+        },
+        "heldout_ood": {
+          "entropy": {
+            "auroc": 0.8151117284438314,
+            "auprc": 0.7474283386095897,
+            "val_threshold": 1.1672332286834717,
+            "ood_recall_at_val_fpr": 0.02030171630135555,
+            "known_fpr_realised": 0.005737900603426276
+          },
+          "one_minus_msp": {
+            "auroc": 0.7953920119592708,
+            "auprc": 0.7259441610909574,
+            "val_threshold": 0.5254103541374207,
+            "ood_recall_at_val_fpr": 0.01695328951794966,
+            "known_fpr_realised": 0.012943617100096318
+          },
+          "energy": {
+            "auroc": 0.8113347645122073,
+            "auprc": 0.7366022205805449,
+            "val_threshold": -4.100683917604006,
+            "ood_recall_at_val_fpr": 0.0548668144994467,
+            "known_fpr_realised": 0.042448116042248074
+          },
+          "neg_max_cosine": {
+            "auroc": 0.8095450394944816,
+            "auprc": 0.7352930060486919,
+            "val_threshold": -0.3380635380744934,
+            "ood_recall_at_val_fpr": 0.03217367154495753,
+            "known_fpr_realised": 0.016546063734327793
+          }
+        },
+        "test_mean_entropy": 0.168244406580925,
+        "val_5pct_entropy_thr": 1.1672332286834717
+      },
+      "prompt_sensitivity": null,
+      "unsw_zero_shot": null
+    }
+  ],
+  "total_wall_sec": 5117.340166091919
+}

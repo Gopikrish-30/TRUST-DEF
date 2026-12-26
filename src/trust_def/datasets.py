@@ -122,3 +122,62 @@ def load_bundle(config: Config) -> DataBundle:
     import gc
     gc.collect()
     return bundle
+
+
+def load_bundle_arrays(
+    config: Config, chunksize: int = 1_000_000
+) -> tuple[dict[str, np.ndarray], dict[str, np.ndarray], dict[str, np.ndarray], dict[str, np.ndarray]]:
+    """Overflow-safe chunked float32 loader for full 16.94M-row training/eval.
+
+    Clips values to [float32.min, float32.max] BEFORE casting to float32 so
+    extreme throughput rates never overflow to +/-inf (preserving NaNs).
+    Returns (X_by_part, y_bin_by_part, y_mc_by_part, idx_by_part).
+    """
+    splits = load_split_indices(config)
+    names = [n for n in (*PARTITIONS, "unknown_holdout") if n in splits and len(splits[n]) > 0]
+    feats = config.model_features
+    n_feat = len(feats)
+    f32_min = np.float64(np.finfo(np.float32).min)
+    f32_max = np.float64(np.finfo(np.float32).max)
+
+    # Map every row index -> (part_id, local_pos) via compact int8/int32 arrays.
+    total_rows = int(config["dataset"]["expected_rows"])
+    part_id = np.full(total_rows, -1, dtype=np.int8)
+    local_pos = np.empty(total_rows, dtype=np.int32)
+    X_out: dict[str, np.ndarray] = {}
+    yb_out: dict[str, np.ndarray] = {}
+    ym_out: dict[str, np.ndarray] = {}
+    idx_out: dict[str, np.ndarray] = {}
+
+    for pid, name in enumerate(names):
+        idx = np.asarray(splits[name], dtype=np.int64)
+        part_id[idx] = pid
+        local_pos[idx] = np.arange(len(idx), dtype=np.int32)
+        X_out[name] = np.empty((len(idx), n_feat), dtype=np.float32)
+        yb_out[name] = np.empty(len(idx), dtype=np.int8)
+        ym_out[name] = np.empty(len(idx), dtype=object)
+        idx_out[name] = idx
+
+    usecols = list({*feats, config.binary_label_col, config.multiclass_label_col})
+    row_offset = 0
+    for chunk in pd.read_csv(config.raw_csv_path(), usecols=usecols, chunksize=chunksize):
+        m = len(chunk)
+        pids = part_id[row_offset : row_offset + m]
+        lpos = local_pos[row_offset : row_offset + m]
+        if (pids >= 0).any():
+            vals = chunk[feats].to_numpy(dtype=np.float64, copy=False)
+            vals = np.clip(vals, f32_min, f32_max)
+            vals32 = vals.astype(np.float32, copy=False)
+            yb = chunk[config.binary_label_col].to_numpy(dtype=np.int8, copy=False)
+            ym = chunk[config.multiclass_label_col].astype(str).to_numpy()
+            for pid, name in enumerate(names):
+                sel = pids == pid
+                if sel.any():
+                    dst = lpos[sel]
+                    X_out[name][dst] = vals32[sel]
+                    yb_out[name][dst] = yb[sel]
+                    ym_out[name][dst] = ym[sel]
+        row_offset += m
+        LOG.info("streamed %d / %d rows", row_offset, total_rows)
+
+    return X_out, yb_out, ym_out, idx_out

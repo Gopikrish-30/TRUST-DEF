@@ -78,17 +78,19 @@ def build_pipeline(config: Config) -> Pipeline:
 
 
 def fit_transform_train(
-    config: Config, X_train: pd.DataFrame
+    config: Config, X_train: pd.DataFrame | np.ndarray
 ) -> tuple[Pipeline, np.ndarray]:
     pipe = build_pipeline(config)
     fdtype = config["preprocessing"].get("float_dtype", "float32")
-    Xt = pipe.fit_transform(X_train[config.model_features].to_numpy(dtype=fdtype))
+    arr = X_train[config.model_features].to_numpy(dtype=fdtype) if isinstance(X_train, pd.DataFrame) else np.asarray(X_train, dtype=fdtype)
+    Xt = pipe.fit_transform(arr)
     return pipe, Xt.astype(fdtype)
 
 
-def transform(config: Config, pipe: Pipeline, X: pd.DataFrame) -> np.ndarray:
+def transform(config: Config, pipe: Pipeline, X: pd.DataFrame | np.ndarray) -> np.ndarray:
     fdtype = config["preprocessing"].get("float_dtype", "float32")
-    Xt = pipe.transform(X[config.model_features].to_numpy(dtype=fdtype))
+    arr = X[config.model_features].to_numpy(dtype=fdtype) if isinstance(X, pd.DataFrame) else np.asarray(X, dtype=fdtype)
+    Xt = pipe.transform(arr)
     return Xt.astype(fdtype)
 
 

@@ -103,8 +103,20 @@ def make_splits(config: Config, df: pd.DataFrame | None = None) -> dict[str, Any
     # --- unknown-attack holdout ------------------------------------------
     held_out = set(config["unknown_attack"].get("held_out_classes", []))
     holdout_mask = np.isin(mc, list(held_out)) if held_out else np.zeros(len(df), bool)
-    known_idx = np.where(~holdout_mask)[0]
     holdout_idx = np.where(holdout_mask)[0]
+    isolation = scfg.get("holdout_isolation", "none")
+
+    if isolation == "exclude_conflicting_known_flows" and held_out and strategy == "grouped":
+        # Stage 3 Approach A: quarantine any known-class flow whose host pair
+        # appears in unknown_holdout so cross-holdout overlap is strictly 0.
+        all_groups = _group_ids(df, config.group_key_features)
+        holdout_groups = np.unique(all_groups[holdout_mask])
+        conflict_mask = (~holdout_mask) & np.isin(all_groups, holdout_groups)
+        excluded_idx = np.where(conflict_mask)[0]
+        known_idx = np.where((~holdout_mask) & (~conflict_mask))[0]
+    else:
+        excluded_idx = np.array([], dtype=np.int64)
+        known_idx = np.where(~holdout_mask)[0]
 
     known_df = df.iloc[known_idx]
 
@@ -128,14 +140,20 @@ def make_splits(config: Config, df: pd.DataFrame | None = None) -> dict[str, Any
     else:
         raise ValueError(f"Unknown split strategy: {strategy}")
 
-    result: dict[str, Any] = {"strategy": strategy, "seed": seed, "fractions": fractions}
+    result: dict[str, Any] = {
+        "strategy": strategy,
+        "holdout_isolation": isolation,
+        "seed": seed,
+        "fractions": fractions,
+    }
     for i, part in enumerate(PARTITIONS):
         result[part] = known_idx[assign == i].astype(np.int64)
     result["unknown_holdout"] = holdout_idx.astype(np.int64)
+    result["excluded_overlap"] = excluded_idx.astype(np.int64)
     result["held_out_classes"] = sorted(held_out)
 
-    # --- leakage safety invariant: known partitions must be disjoint ------
-    _assert_disjoint({p: result[p] for p in PARTITIONS})
+    # --- leakage safety invariant: all partitions must be disjoint -------
+    _assert_disjoint({p: result[p] for p in (*PARTITIONS, "unknown_holdout", "excluded_overlap")})
 
     return result
 
@@ -153,7 +171,7 @@ def _assert_disjoint(parts: dict[str, np.ndarray]) -> None:
 def partition_stats(config: Config, splits: dict[str, Any], df: pd.DataFrame) -> dict[str, Any]:
     mc_col = config.multiclass_label_col
     stats: dict[str, Any] = {}
-    for part in (*PARTITIONS, "unknown_holdout"):
+    for part in (*PARTITIONS, "unknown_holdout", "excluded_overlap"):
         idx = splits[part]
         sub = df.iloc[idx]
         stats[part] = {
@@ -183,6 +201,7 @@ def run(config: Config) -> Path:
     manifest = {
         "dataset": config["dataset"]["name"],
         "strategy": splits["strategy"],
+        "holdout_isolation": splits.get("holdout_isolation", "none"),
         "seed": splits["seed"],
         "fractions": splits["fractions"],
         "held_out_classes": splits["held_out_classes"],
@@ -193,6 +212,6 @@ def run(config: Config) -> Path:
     manifest_path = mdir / f"splits_{config['dataset']['name']}.json"
     write_json(manifest, manifest_path)
     LOG.info("Splits written: %s (indices) / %s (manifest)", npz_path, manifest_path)
-    for part in (*PARTITIONS, "unknown_holdout"):
+    for part in (*PARTITIONS, "unknown_holdout", "excluded_overlap"):
         LOG.info("  %-16s n=%d", part, stats[part]["n"])
     return manifest_path

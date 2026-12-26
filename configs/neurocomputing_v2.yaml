@@ -1,0 +1,165 @@
+# =============================================================================
+# TRUST-DEF Neurocomputing v2 Configuration (Option 2 + Post-Hoc Upgrades)
+# Reuses frozen Stage 3 Approach A splits & 18 saved classical predictions
+# WITHOUT retraining LogReg, Random Forest, or LightGBM.
+# =============================================================================
+
+dataset:
+  name: NF-ToN-IoT-v2
+  raw_csv: data/raw/NF-ToN-IoT-v2.csv
+  expected_rows: 16940496
+  binary_label_col: Label
+  multiclass_label_col: Attack
+  benign_class_name: Benign
+  classes:
+    Benign: 6099469
+    backdoor: 16809
+    dos: 712609
+    ddos: 2026234
+    injection: 684465
+    mitm: 7723
+    password: 1153323
+    ransomware: 3425
+    scanning: 3781419
+    xss: 2455020
+
+schema:
+  all_features:
+    - IPV4_SRC_ADDR
+    - IPV4_DST_ADDR
+    - L4_SRC_PORT
+    - L4_DST_PORT
+    - PROTOCOL
+    - L7_PROTO
+    - IN_BYTES
+    - OUT_BYTES
+    - IN_PKTS
+    - OUT_PKTS
+    - FLOW_DURATION_MILLISECONDS
+    - TCP_FLAGS
+    - CLIENT_TCP_FLAGS
+    - SERVER_TCP_FLAGS
+    - DURATION_IN
+    - DURATION_OUT
+    - MIN_TTL
+    - MAX_TTL
+    - LONGEST_FLOW_PKT
+    - SHORTEST_FLOW_PKT
+    - MIN_IP_PKT_LEN
+    - MAX_IP_PKT_LEN
+    - SRC_TO_DST_SECOND_BYTES
+    - DST_TO_SRC_SECOND_BYTES
+    - RETRANSMITTED_IN_BYTES
+    - RETRANSMITTED_IN_PKTS
+    - RETRANSMITTED_OUT_BYTES
+    - RETRANSMITTED_OUT_PKTS
+    - SRC_TO_DST_AVG_THROUGHPUT
+    - DST_TO_SRC_AVG_THROUGHPUT
+    - NUM_PKTS_UP_TO_128_BYTES
+    - NUM_PKTS_128_TO_256_BYTES
+    - NUM_PKTS_256_TO_512_BYTES
+    - NUM_PKTS_512_TO_1024_BYTES
+    - NUM_PKTS_1024_TO_1514_BYTES
+    - TCP_WIN_MAX_IN
+    - TCP_WIN_MAX_OUT
+    - ICMP_TYPE
+    - ICMP_IPV4_TYPE
+    - DNS_QUERY_ID
+    - DNS_QUERY_TYPE
+    - DNS_TTL_ANSWER
+    - FTP_COMMAND_RET_CODE
+  identifier_features:
+    - IPV4_SRC_ADDR
+    - IPV4_DST_ADDR
+    - L4_SRC_PORT
+    - L4_DST_PORT
+  leakage_features:
+    - MIN_TTL
+    - MAX_TTL
+  group_key_features:
+    - IPV4_SRC_ADDR
+    - IPV4_DST_ADDR
+
+preprocessing:
+  float_dtype: float32
+  scaler: standard
+  log1p_features:
+    - IN_BYTES
+    - OUT_BYTES
+    - IN_PKTS
+    - OUT_PKTS
+    - FLOW_DURATION_MILLISECONDS
+    - SRC_TO_DST_SECOND_BYTES
+    - DST_TO_SRC_SECOND_BYTES
+    - SRC_TO_DST_AVG_THROUGHPUT
+    - DST_TO_SRC_AVG_THROUGHPUT
+    - LONGEST_FLOW_PKT
+    - SHORTEST_FLOW_PKT
+
+split:
+  strategy: grouped
+  holdout_isolation: exclude_conflicting_known_flows
+  fractions:
+    train: 0.60
+    calibration: 0.15
+    validation: 0.10
+    test: 0.15
+  stratify_by: multiclass
+  dev_subsample_rows: null
+  dev_subsample_stratified: true
+
+unknown_attack:
+  held_out_classes:
+    - dos
+    - injection
+
+seeds:
+  values: [42, 13, 2024]
+  primary: 42
+
+tasks:
+  binary: true
+  multiclass: true
+
+calibration:
+  method: temperature
+  ece_bins: 15
+
+neural:
+  device: auto                 # auto (cuda -> mps -> cpu)
+  d_token: 64
+  n_heads: 4
+  n_layers: 3
+  dropout: 0.1
+  class_weight_mode: sqrt      # none | sqrt | effective | balanced
+  batch_size: 4096
+  epochs: 12
+  lr: 0.001
+  variants:
+    - { name: ft_transformer, evidential: false, loss: ce }
+    - { name: evidential_ftt, evidential: true,  loss: evidential }
+
+flow_text:
+  device: auto
+  text_encoder: BAAI/bge-small-en-v1.5   # 33M frozen encoder; SecBERT also supported
+  offline_hash_fallback: false
+  d_token: 64
+  n_heads: 4
+  n_layers: 3
+  proj_dim: 128
+  dropout: 0.1
+  class_weight_mode: sqrt
+  batch_size: 4096
+  epochs: 12
+  lr: 0.001
+
+paths:
+  interim_dir: data/interim
+  processed_dir: data/processed
+  manifests_dir: data/manifests
+  outputs_dir: outputs
+  predictions_dir: outputs/predictions
+  metrics_dir: outputs/metrics
+  figures_dir: outputs/figures
+  tables_dir: outputs/tables
+  logs_dir: experiments/logs
