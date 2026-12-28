@@ -1,0 +1,154 @@
+[
+  {
+    "event_id": "ft_transformer-def-1",
+    "policy_action": "DEFER_TIER3_RAG",
+    "tier1_model_pred": "Benign",
+    "tier1_confidence": 0.49554455280303955,
+    "tier1_uncertainty": 1.2529687881469727,
+    "tier2_mahalanobis_drift": 15.525247055625497,
+    "tier3_rag_mean_knn_dist": 0.48608672618865967,
+    "tier3_rag_vote_pred": "mitm",
+    "tier3_rag_vote_conf": 0.5160067677497864,
+    "tier1_tier3_agree": false,
+    "conformal_prediction_set": [
+      "Benign",
+      "mitm"
+    ],
+    "top_shifted_features": [
+      {
+        "feature": "DNS_QUERY_ID",
+        "z_score": 4.553166389465332
+      },
+      {
+        "feature": "PROTOCOL",
+        "z_score": 2.3890297412872314
+      },
+      {
+        "feature": "MIN_IP_PKT_LEN",
+        "z_score": 1.9037437438964844
+      }
+    ],
+    "retrieved_mitre_kb_description": "Authorized routine benign traffic exhibiting regular client-server request-response transport dynamics without anomalous flooding or probing."
+  },
+  {
+    "event_id": "ft_transformer-def-845",
+    "policy_action": "DEFER_TIER3_RAG",
+    "tier1_model_pred": "Benign",
+    "tier1_confidence": 0.7972605228424072,
+    "tier1_uncertainty": 0.5336655974388123,
+    "tier2_mahalanobis_drift": 0.8930093915913309,
+    "tier3_rag_mean_knn_dist": 0.0,
+    "tier3_rag_vote_pred": "Benign",
+    "tier3_rag_vote_conf": 1.0,
+    "tier1_tier3_agree": true,
+    "conformal_prediction_set": [
+      "Benign",
+      "scanning"
+    ],
+    "top_shifted_features": [
+      {
+        "feature": "DST_TO_SRC_AVG_THROUGHPUT",
+        "z_score": -0.8383137583732605
+      },
+      {
+        "feature": "MIN_IP_PKT_LEN",
+        "z_score": -0.8230543732643127
+      },
+      {
+        "feature": "OUT_BYTES",
+        "z_score": -0.8164457678794861
+      }
+    ],
+    "retrieved_mitre_kb_description": "Authorized routine benign traffic exhibiting regular client-server request-response transport dynamics without anomalous flooding or probing."
+  },
+  {
+    "event_id": "ft_transformer-def-3815",
+    "policy_action": "DEFER_TIER3_RAG",
+    "tier1_model_pred": "Benign",
+    "tier1_confidence": 0.8036249876022339,
+    "tier1_uncertainty": 0.758161723613739,
+    "tier2_mahalanobis_drift": 37.23863439570589,
+    "tier3_rag_mean_knn_dist": 1.5208580493927002,
+    "tier3_rag_vote_pred": "Benign",
+    "tier3_rag_vote_conf": 1.0,
+    "tier1_tier3_agree": true,
+    "conformal_prediction_set": [
+      "Benign"
+    ],
+    "top_shifted_features": [
+      {
+        "feature": "DNS_QUERY_TYPE",
+        "z_score": 6.099112510681152
+      },
+      {
+        "feature": "LONGEST_FLOW_PKT",
+        "z_score": 3.506401777267456
+      },
+      {
+        "feature": "MAX_IP_PKT_LEN",
+        "z_score": 3.294093608856201
+      }
+    ],
+    "retrieved_mitre_kb_description": "Authorized routine benign traffic exhibiting regular client-server request-response transport dynamics without anomalous flooding or probing."
+  },
+  {
+    "event_id": "ft_transformer-def-4255",
+    "policy_action": "DEFER_TIER3_RAG",
+    "tier1_model_pred": "Benign",
+    "tier1_confidence": 0.9343048930168152,
+    "tier1_uncertainty": 0.25969743728637695,
+    "tier2_mahalanobis_drift": 35.75628196611661,
+    "tier3_rag_mean_knn_dist": 0.0,
+    "tier3_rag_vote_pred": "Benign",
+    "tier3_rag_vote_conf": 1.0,
+    "tier1_tier3_agree": true,
+    "conformal_prediction_set": [
+      "Benign"
+    ],
+    "top_shifted_features": [
+      {
+        "feature": "L7_PROTO",
+        "z_score": 7.163515567779541
+      },
+      {
+        "feature": "DST_TO_SRC_AVG_THROUGHPUT",
+        "z_score": -0.8383137583732605
+      },
+      {
+        "feature": "MIN_IP_PKT_LEN",
+        "z_score": -0.8230543732643127
+      }
+    ],
+    "retrieved_mitre_kb_description": "Authorized routine benign traffic exhibiting regular client-server request-response transport dynamics without anomalous flooding or probing."
+  },
+  {
+    "event_id": "ft_transformer-def-4459",
+    "policy_action": "DEFER_TIER3_RAG",
+    "tier1_model_pred": "Benign",
+    "tier1_confidence": 0.8963572978973389,
+    "tier1_uncertainty": 0.35182833671569824,
+    "tier2_mahalanobis_drift": 20.223004021808208,
+    "tier3_rag_mean_knn_dist": 1.1920928955078125e-07,
+    "tier3_rag_vote_pred": "Benign",
+    "tier3_rag_vote_conf": 1.0,
+    "tier1_tier3_agree": true,
+    "conformal_prediction_set": [
+      "Benign"
+    ],
+    "top_shifted_features": [
+      {
+        "feature": "L7_PROTO",
+        "z_score": 5.370992660522461
+      },
+      {
+        "feature": "DST_TO_SRC_AVG_THROUGHPUT",
+        "z_score": -0.8383137583732605
+      },
+      {
+        "feature": "MIN_IP_PKT_LEN",
+        "z_score": -0.8230543732643127
+      }
+    ],
+    "retrieved_mitre_kb_description": "Authorized routine benign traffic exhibiting regular client-server request-response transport dynamics without anomalous flooding or probing."
+  }
+]

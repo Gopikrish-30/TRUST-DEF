@@ -1,0 +1,84 @@
+{
+  "dataset": "NF-ToN-IoT-v2",
+  "ref_bank_size": 50001,
+  "k_neighbors": 15,
+  "index_build_sec": 1.0343451499938965,
+  "rag_query_us_per_deferred_flow": 42.24001884460449,
+  "rag_knn_ood": {
+    "heldout_dos_inj": {
+      "auroc": 0.8815273224,
+      "auprc": 0.7854958456028163,
+      "val_threshold": 6.350039005279541,
+      "ood_recall_at_val_fpr": 0.00384,
+      "known_fpr_realised": 0.00364
+    },
+    "unsw_shift": {
+      "auroc": 0.9794138631999999,
+      "auprc": 0.9754830199482467,
+      "val_threshold": 6.350039005279541,
+      "ood_recall_at_val_fpr": 0.63704,
+      "known_fpr_realised": 0.00364
+    }
+  },
+  "cascades": [
+    {
+      "tier1_model": "ft_transformer",
+      "n_test_sample": 25000,
+      "crc_lambda": 0.9652625322341919,
+      "defer_rate": 0.1726,
+      "n_deferred": 4315,
+      "tier1_deferred_acc": 0.7443800695249131,
+      "tier3_rag_deferred_acc": 0.8544611819235226,
+      "deferred_acc_delta": 0.11008111239860952,
+      "tier1_mcc": 0.8985110464718986,
+      "hybrid_cascade_mcc": 0.9316051525321474,
+      "tier1_macro_f1": 0.4195633885825891,
+      "hybrid_cascade_macro_f1": 0.47667342699598897,
+      "err_rate_when_t1_t3_agree": 0.01604572396274344,
+      "err_rate_when_t1_t3_disagree": 0.741304347826087,
+      "disagreement_err_enrichment": 46.1994952391878,
+      "err_auroc_1m_msp": 0.9335348301356325,
+      "err_auroc_msp_plus_rag_disagree": 0.9429472280527653,
+      "rag_added_latency_us_per_total_flow": 7.2906272525787355,
+      "faithfulness_checked": 1000,
+      "faithfulness_passed": 1000,
+      "faithfulness_rate": 1.0
+    },
+    {
+      "tier1_model": "flow_text_clip",
+      "n_test_sample": 25000,
+      "crc_lambda": 0.9248474836349487,
+      "defer_rate": 0.24048,
+      "n_deferred": 6012,
+      "tier1_deferred_acc": 0.769294743845642,
+      "tier3_rag_deferred_acc": 0.8755821689953427,
+      "deferred_acc_delta": 0.10628742514970069,
+      "tier1_mcc": 0.892894727184017,
+      "hybrid_cascade_mcc": 0.9363561451101339,
+      "tier1_macro_f1": 0.41508986597364445,
+      "hybrid_cascade_macro_f1": 0.4782264823751001,
+      "err_rate_when_t1_t3_agree": 0.017364052176859223,
+      "err_rate_when_t1_t3_disagree": 0.7838616714697406,
+      "disagreement_err_enrichment": 45.142784845715894,
+      "err_auroc_1m_msp": 0.927521181335134,
+      "err_auroc_msp_plus_rag_disagree": 0.942069555424593,
+      "rag_added_latency_us_per_total_flow": 10.157879731750489,
+      "faithfulness_checked": 1000,
+      "faithfulness_passed": 1000,
+      "faithfulness_rate": 1.0
+    }
+  ],
+  "evidence_log_benchmark": {
+    "n_records": 1000,
+    "append_total_sec": 2.2600905830004194,
+    "append_us_per_record": 2260.0905830004194,
+    "verify_sec": 0.024361292000321555,
+    "chain_ok": true
+  },
+  "total_faithfulness": {
+    "checked": 2000,
+    "passed": 2000,
+    "rate": 1.0
+  },
+  "total_wall_sec": 39.433647871017456
+}

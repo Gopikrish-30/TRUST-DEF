@@ -35,18 +35,24 @@ frozen **Stage 3 Approach A** split (`0/256` holdout host-pair overlap) with
 - **`DriftAwareGate` (`MSP + Mahalanobis`) on UNSW:** lifts deferral from `5.15% → 86.17%` (`ft_transformer`, rescuing `18.46%` high-confidence errors) and `7.64% → 73.91%` (`evidential_ftt`, rescuing `33.64%`).
 - **`Flow–Text CLIP` vs. `learned_proto_control`:** frozen `bge-small` text semantics improved MCC (`+0.0404`), Macro-F1 (`+0.0261`), ECE (`-1.01 pp`), AURC (`-36%`), Cosine OOD (`+0.0547`), and Energy OOD (`+0.0541`); paraphrasing ablation revealed high sensitivity (`technical_netflow`: `0.8642`, `behavioral_minimal`: `0.7175`, `concise_mitre`: `0.2567`) and weak zero-shot UNSW naming (`Macro-F1 = 0.0839`).
 
-## Pending Step (When Old Laptop Is Recovered)
+## Pending Step (Optional / Final Submission)
 
-1. Copy/push the frozen **Stage 3 classical** artifacts (**no retraining**):
-   - `outputs/predictions/pred_NF-ToN-IoT-v2_*_seed{42,13,2024}_*.npz`
-   - `outputs/metrics/train_manifest_NF-ToN-IoT-v2.json` and `final_results_manifest.json`
-   - `experiments/logs/stage3_training.log` + `stage2_archive_manifest.json`
-2. Run zero-retraining post-hoc upgrades on the 18 classical runs:
-   ```bash
-   python scripts/run_neurocomputing_suite.py --config configs/neurocomputing_v2.yaml --mode posthoc
-   ```
-3. Regenerate Figs. 2–7 directly from Stage 3 + v2 JSONs and apply `paper/manuscript/NEUROCOMPUTING_FIX_CHECKLIST.md`.
-4. *(Optional)* Run `scripts/run_option2_m4.py --seeds 13 2024` or `--train-cap 0` on a Colab/Kaggle T4 GPU for full 3-seed / 6.64M-row neural parity.
+1. *(Optional, if old laptop returns)* Copy frozen Stage 3 classical `.npz` files to run full 3-seed `calext` + `conformal` on `LogReg` too. (Note: `RF` bin/multi, `LightGBM` bin, and 3-seed `LightGBM` `none`/`sqrt` weight ablations are **already completed** locally in `outputs/metrics/final_controls_NF-ToN-IoT-v2.json`!)
+2. **All new figures (`fig7`–`fig10`) and ready-to-insert LaTeX (`paper/manuscript/neurocomputing_v2_sections.tex`) are ready** — integrate with fresh Stage 3 `fig0`–`fig6`, fix remaining items in `paper/manuscript/NEUROCOMPUTING_FIX_CHECKLIST.md`, compile, and submit!
+3. *(Optional)* Run `scripts/run_option2_m4.py --seeds 13 2024` or `--train-cap 0` on a Colab/Kaggle T4 GPU for full 3-seed / 6.64M-row neural parity.
+
+## Additional Verified Experiments (Completed on M4)
+
+- **`outputs/metrics/final_controls_NF-ToN-IoT-v2.json`:**
+  - LightGBM multiclass `sqrt` weighting fixes Stage 3 collapse: `MCC 0.4784±0.3611 → 0.9861±0.0002`, `Macro-F1 0.330 → 0.700`, `ErrAUROC 0.9728`, `OOD 0.9453`, `CRC 92.7%–95.0% @ 0.10%–0.16%`.
+  - Isotonic wins on trees (`0.23%–0.35%` ECE); Beta wins on `evidential/binary` (`1.86%`); Dirichlet wins on neural multiclass (`1.52%`, `3.35%`).
+  - `DriftAwareGate` on UNSW: `RF 2.24% → 82.52%`, `LightGBM 0.03% → 52.77%` (`50.78%` rescued!).
+  - DeLong & McNemar: `RF` vs. `LGBM` binary equal accuracy (`p=0.959`), `RF` better OOD (`Δ=+0.0036, p=3.0e-219`).
+- **`outputs/metrics/flow_rag_soc_NF-ToN-IoT-v2.json` & `sample_triage_cards_NF-ToN-IoT-v2.json`:**
+  - `Flow-RAG` k-NN (`50k` rare-preserving train bank, `k=15`, `42.2 µs/deferred flow`): **`0.8815`** holdout AUROC, **`0.9794`** UNSW AUROC (`63.7%` recall @ `0.36%` test FPR).
+  - Deferred accuracy jump: `FT-T` **`74.4% → 85.4%` (`+11.0 pp`, MCC `0.8985 → 0.9316`)**; `Flow–Text CLIP` **`76.9% → 87.6%` (`+10.6 pp`, MCC `0.8929 → 0.9364`)**.
+  - Tier-1/Tier-3 disagreement enrichment: **`46.2×`** / **`45.1×`** higher error rate!
+  - Faithfulness: **`2,000/2,000 (100.0%)`** verified; SHA-256 `EvidenceLog` verified (`chain_ok=true`, `0.024s`).
 
 ## Re-Running From Scratch
 

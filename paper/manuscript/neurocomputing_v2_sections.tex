@@ -1,0 +1,115 @@
+%% =============================================================================
+%% TRUST-DEF Neurocomputing v2 — New Verified Sections & Tables
+%% Generated strictly from verified JSON outputs:
+%%   * outputs/metrics/final_controls_NF-ToN-IoT-v2.json
+%%   * outputs/metrics/option2_results_NF-ToN-IoT-v2.json
+%%   * outputs/metrics/flow_rag_soc_NF-ToN-IoT-v2.json
+%%   * outputs/metrics/final_results_manifest.json
+%% Plug directly into the cas-dc / elsarticle manuscript after Stage 3 Results.
+%% =============================================================================
+
+\section{Mitigating GBDT Collapse, Extended Calibration, and Conformal Risk Control}
+\label{sec:v2_controls}
+
+\subsection{Resolving multiclass LightGBM instability via square-root weighting}
+\label{subsec:v2_lgb_sqrt}
+To isolate whether the non-reproducible multiclass LightGBM collapse observed under \texttt{class\_weight="balanced"} (MCC $0.4784 \pm 0.3611$; seeds 13 and 2024 diverging) stems from boosting itself or from unbounded inverse-frequency gradients ($>2{,}400\times$ amplification of \emph{ransomware}), we evaluate two controlled weighting alternatives across the exact same three seeds (\texttt{42, 13, 2024}) on all 6,635,735 isolated training flows and 1,214,730 test flows (Table~\ref{tab:v2_lgb_ablation}). Removing weights (\texttt{none}) stabilizes MCC ($0.8216 \pm 0.0344$) yet collapses ranking uncertainty to chance (entropy error AUROC $0.5019 \pm 0.0025$; CRC abstains completely at $0.0\%$ coverage). In contrast, square-root inverse weighting (\texttt{sqrt}, $w_c \propto \sqrt{N/(K N_c)}$) eliminates seed divergence entirely: MCC rises to \textbf{$0.9861 \pm 0.0002$} (a $1{,}800\times$ standard-deviation reduction), Macro-F1 more than doubles from $0.3299$ to \textbf{$0.7003 \pm 0.0385$}, error-detection AUROC reaches \textbf{$0.9728 \pm 0.0007$}, zero-overlap held-out OOD AUROC climbs to \textbf{$0.9453 \pm 0.0025$}, and Conformal Risk Control automates $93.5\%$ of test traffic at $0.12\%$ risk.
+
+\begin{table*}[width=\textwidth,cols=7,pos=tp]
+\caption{Three-seed multiclass LightGBM class-weight ablation on the exact zero-overlap Approach~A split (1,214,730 test flows; seeds 42, 13, 2024).}
+\label{tab:v2_lgb_ablation}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr@{}}
+\toprule
+\textbf{Weight Mode} & \textbf{MCC (3-sd)} & \textbf{Macro-F1 (3-sd)} & \textbf{Err.\ AUROC} & \textbf{Holdout OOD} & \textbf{CRC Cov.\ (s42--2024)} & \textbf{CRC Risk} \\
+\midrule
+\texttt{balanced} (Stage~3) & $0.4784 \pm 0.3611$ & $0.3299 \pm 0.1711$ & $0.6514$ & $0.6458$ & 0\% (s13/s2024) & -- \\
+\texttt{none} (unweighted) & $0.8216 \pm 0.0344$ & $0.3518 \pm 0.0142$ & $0.5019 \pm 0.0025$ & $0.5383 \pm 0.0395$ & 0.0\% (all seeds) & -- \\
+\textbf{\texttt{sqrt} (stabilized)} & $\mathbf{0.9861 \pm 0.0002}$ & $\mathbf{0.7003 \pm 0.0385}$ & $\mathbf{0.9728 \pm 0.0007}$ & $\mathbf{0.9453 \pm 0.0025}$ & \textbf{92.7\%--95.0\%} & \textbf{0.10\%--0.16\%} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Neural tabular, evidential, and contrastive Flow--Text baselines}
+\label{subsec:v2_neural}
+To benchmark modern representation-learning and neural uncertainty approaches directly against calibrated tree ensembles on the identical 1,214,730 test and 1,397,074 zero-overlap held-out flows, we train four compact PyTorch architectures (\texttt{d\_token=64}, 2 Transformer layers, \texttt{batch\_size=8192}, 6 epochs on a rare-class-preserving 1,000,000-flow training subset with full train-only preprocessing fit on all 6.64M flows; seed 42): (i) \textbf{FT-Transformer} (binary and 8-class, true pre-softmax logits) \citep{gorishniy2021revisiting}; (ii) \textbf{Evidential FT-Transformer} with a Dirichlet head outputting closed-form epistemic vacuity $u = K/\sum_k \alpha_k$ \citep{sensoy2018evidential}; (iii) \textbf{Contrastive Flow--Text CLIP} aligning flow embeddings with frozen \texttt{BAAI/bge-small-en-v1.5} descriptions \citep{radford2021learning,xiao2023cpack}; and (iv) a \textbf{Learned-Prototype Control} with identical architecture and loss but no text encoder.
+
+Table~\ref{tab:v2_unified} and Figure~\ref{fig:v2_unified} consolidate discrimination, extended calibration (Temperature, Isotonic, Beta \citep{kull2017beta}, and Dirichlet \citep{kull2019dirichlet}), error ranking, held-out OOD detection (including Energy \citep{liu2020energy}, vacuity, and cosine similarity), and distribution-free Conformal Risk Control (CRC) \citep{angelopoulos2024conformal} alongside Split Conformal LAC sets \citep{romano2020classification}. Three findings emerge:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Model-family-specific calibration winners:} Isotonic regression wins on every tree baseline (RF binary $0.26\%$, RF multiclass $0.23\%$, LightGBM binary $0.35\%$ ECE); Beta calibration cuts \texttt{evidential\_ftt/binary} ECE by 64\% ($5.23\% \to 1.86\%$); and Dirichlet calibration cuts \texttt{evidential\_ftt/multiclass} ECE by $9\times$ ($30.13\% \to 3.35\%$, beating temperature scaling's $7.11\%$ by $>2\times$) and \texttt{ft\_transformer/multiclass} from $2.05\%$ to $1.52\%$.
+  \item \textbf{Distribution-free CRC vs.\ heuristic validation gating:} While the empirical validation gate slightly breaches the 1\% target on \texttt{ft\_transformer/multiclass} ($1.39\%$ test risk), CRC cleanly enforces $0.615\%$ test risk at $78.9\%$ coverage (and achieves $98.6\%$--$99.0\%$ coverage at $0.39\%$--$0.43\%$ risk on tree ensembles).
+  \item \textbf{Statistical significance (DeLong \& McNemar):} On identical test and held-out flows, paired DeLong \citep{delong1988comparing} and McNemar \citep{mcnemar1947note} tests confirm that binary RF significantly outperforms binary \texttt{ft\_transformer} on both OOD AUROC ($\Delta=+0.0752$, $z=352.36$, $p<10^{-300}$) and accuracy ($\chi^2=26{,}459$, $p<10^{-300}$). Crucially, binary RF and LightGBM achieve statistically indistinguishable accuracy ($\chi^2=0.0$, $p=0.959$), yet RF achieves significantly superior unknown-attack OOD ranking ($\Delta=+0.0036$, $z=31.61$, $p=3.0\times 10^{-219}$).
+\end{enumerate}
+
+\begin{table*}[width=\textwidth,cols=8,pos=tp]
+\caption{Unified side-by-side comparison across classical trees and Option~2 neural / Flow--Text models on the exact Stage~3 zero-overlap split (seed~42; 1,214,730 test, 1,397,074 held-out).}
+\label{tab:v2_unified}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{llrrrrrr@{}}
+\toprule
+\textbf{Model} & \textbf{Task} & \textbf{MCC / F1} & \textbf{Raw $\to$ Best ECE} & \textbf{Err.\ AUROC} & \textbf{OOD AUROC (best)} & \textbf{CRC Cov.\ @ Risk} & \textbf{LAC Cov.\ (Sz.)} \\
+\midrule
+RF & Binary & 0.9852 / -- & 0.70\% $\to$ \textbf{0.26\%} (Iso.) & -- & -- & \textbf{99.0\%} @ 0.43\% & 97.6\% (0.98) \\
+LightGBM & Binary & 0.9852 / -- & 0.39\% $\to$ \textbf{0.35\%} (Iso.) & -- & -- & \textbf{98.9\%} @ 0.39\% & 97.8\% (0.98) \\
+RF & Multi & 0.9824 / -- & 1.15\% $\to$ \textbf{0.23\%} (Iso.) & -- & -- & \textbf{98.6\%} @ 0.43\% & 98.0\% (0.98) \\
+\midrule
+FT-Transformer & Binary & 0.9352 / 0.9675 & \textbf{0.46\%} (uncal.) & 0.9474 & 0.8592 (Ent.) & 90.4\% @ 0.72\% & 98.0\% (1.02) \\
+Evidential FT-T & Binary & 0.9284 / 0.9638 & 5.23\% $\to$ 1.86\% (Beta) & 0.9284 & 0.7297 (Vac.) & 88.1\% @ 0.77\% & 97.5\% (1.02) \\
+FT-Transformer & Multi & 0.8959 / 0.4168 & 2.05\% $\to$ 1.52\% (Dir.) & 0.9348 & \textbf{0.8946} (Energy) & 78.9\% @ 0.62\% & 97.7\% (1.09) \\
+Evidential FT-T & Multi & 0.7625 / 0.3110 & 30.13\% $\to$ 3.35\% (Dir.) & \textbf{0.9508} & 0.7801 (Vac.) & 68.9\% @ \textbf{0.04\%} & 98.6\% (2.55) \\
+Flow--Text CLIP & Multi & \textbf{0.8900 / 0.4119} & 1.97\% $\to$ 1.54\% (Temp.) & 0.9293 & \textbf{0.8642} (Cos.) & 83.2\% @ 1.30\% & -- \\
+Learned-Proto Ctrl & Multi & 0.8496 / 0.3858 & 3.65\% $\to$ 2.55\% (Temp.) & 0.9298 & 0.8095 (Cos.) & 75.9\% @ 0.87\% & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[width=\textwidth,pos=tp]
+\centering
+\includegraphics[width=0.92\textwidth]{fig7_classical_vs_neural_vs_sqrt.pdf}
+\caption{Unified multiclass comparison contrasting Stage~3 balanced baselines, unweighted and stabilized \texttt{sqrt}-weighted LightGBM (3-seed means), \texttt{FT-Transformer}, \texttt{Evidential FT-T}, and \texttt{Flow--Text CLIP}.}
+\label{fig:v2_unified}
+\end{figure*}
+
+\subsection{Contrastive Flow--Text alignment and prompt-sensitivity warning}
+\label{subsec:v2_flow_text}
+Figure~\ref{fig:v2_flow_text} isolates the contribution of natural-language attack descriptions by comparing \texttt{flow\_text\_clip} against \texttt{learned\_proto\_control} (identical backbone, projection dimension, loss, and seed, minus text embeddings). Domain-aligned text semantics (\texttt{technical\_netflow}) improve every metric: MCC ($+0.0404$: $0.8496 \to 0.8900$), Macro-F1 ($+0.0261$: $0.3858 \to 0.4119$), calibrated ECE ($-1.01$\,pp), AURC ($-36\%$: $0.01055 \to 0.00679$), Cosine OOD AUROC ($+0.0547$: $0.8095 \to 0.8642$), and Energy OOD AUROC ($+0.0541$: $0.8113 \to 0.8654$). However, evaluating three neutral description templates exposes pronounced prompt sensitivity: OOD AUROC swings from $0.8642$ (\texttt{technical\_netflow}) to $0.7175$ (\texttt{behavioral\_minimal}, $4.92\%$ \emph{injection} zero-shot recall) down to $0.2567$ (\texttt{concise\_mitre}), and zero-shot UNSW-NB15 10-class naming yields only $0.0839$ Macro-F1. This confirms that frozen text prototypes sharpen closed-world representation geometry when matched to flow-level phrasing, yet single-prompt zero-shot naming claims in NIDS must not be overstated without paraphrase sensitivity audits.
+
+\begin{figure*}[width=\textwidth,pos=tp]
+\centering
+\includegraphics[width=0.92\textwidth]{fig9_flow_text_clip_ablation.pdf}
+\caption{(a) Frozen BGE-small text semantics improve MCC, Macro-F1, Cosine OOD, and Energy OOD over an identical no-text learned-prototype control. (b) Three-template paraphrase evaluation reveals substantial prompt sensitivity.}
+\label{fig:v2_flow_text}
+\end{figure*}
+
+\section{Fixing Shift Saturation and 3-Tier Selective SOC Flow--RAG Cascade}
+\label{sec:v2_flow_rag}
+
+\subsection{Mahalanobis DriftAwareGate on NF-UNSW-NB15-v2}
+\label{subsec:v2_drift_gate}
+To eliminate the bounded binary-entropy saturation observed under validation PSI drift in Stage~3, we fit a regularized class-conditional \texttt{MahalanobisOOD} detector solely on a 200k \emph{train} subsample. Without model retraining, Mahalanobis distance separates foreign \texttt{NF-UNSW-NB15-v2} flows at \textbf{0.9506 AUROC} ($0.9714$ AUPRC; $52.44\%$ flagged at $0.60\%$ in-distribution test FPR) and held-out \emph{dos}/\emph{injection} at $0.8322$ AUROC. Coupling MSP and Mahalanobis in a two-signal \texttt{DriftAwareGate} dramatically recovers UNSW shift deferral across every binary model (Figure~\ref{fig:v2_drift}): RF rises from $2.24\%$ to \textbf{82.52\%}, LightGBM rises from $0.03\%$ to \textbf{52.77\%} (rescuing $50.78\%$ of all foreign flows---${\approx}1.21$M records---that passed MSP unchecked), \texttt{FT-Transformer} rises from $5.15\%$ to \textbf{86.17\%} (rescuing $18.46\%$ at only $0.41\%$ extra in-distribution deferral cost), and \texttt{Evidential FT-T} rises from $7.64\%$ to \textbf{73.91\%} (rescuing $33.64\%$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig8_drift_aware_unsw.pdf}
+\caption{Fixing binary entropy saturation on 2.39M foreign \texttt{NF-UNSW-NB15-v2} flows using \texttt{DriftAwareGate} (\texttt{MSP + MahalanobisOOD}).}
+\label{fig:v2_drift}
+\end{figure}
+
+\subsection{Tier-3 deterministic Flow--RAG evidence module}
+\label{subsec:v2_rag}
+Rather than routing every NetFlow record through a generative LLM, TRUST-DEF deploys a fully deterministic, zero-hallucination \textbf{3-Tier Selective SOC Cascade} where \textbf{Flow--RAG} ($k=15$ Euclidean retrieval over a 50,001-flow rare-class-preserving \emph{train}-only index, built in $1.03$\,s, plus nearest MITRE description from the pinned BGE-small bank) executes \emph{exclusively} on flows deferred by Tiers~1 and~2 (Figure~\ref{fig:v2_rag}).
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Stronger non-probability OOD/shift detection:} Flow--RAG mean $k$-NN distance reaches \textbf{0.8815 AUROC} on held-out \emph{dos}/\emph{injection} ($+0.049$ over Mahalanobis) and \textbf{0.9794 AUROC} on \texttt{NF-UNSW-NB15-v2} ($63.70\%$ recall at $0.36\%$ test FPR), at $42.2\,\mu$s per deferred flow ($7.3$--$10.2\,\mu$s amortized per total flow).
+  \item \textbf{Deferred-queue rescue \& disagreement alerting:} Replacing Tier-1 predictions with Tier-3 Flow--RAG neighbor votes on deferred flows lifts deferred accuracy by \textbf{$+11.0$\,pp} on \texttt{FT-Transformer} ($74.4\% \to 85.4\%$; overall MCC $0.8985 \to 0.9316$; Macro-F1 $0.4196 \to 0.4767$) and \textbf{$+10.6$\,pp} on \texttt{Flow--Text CLIP} ($76.9\% \to 87.6\%$; MCC $0.8929 \to 0.9364$; Macro-F1 $0.4151 \to 0.4782$). Furthermore, Tier-1/Tier-3 disagreement surfaces a \textbf{$46.2\times$} error-rate enrichment ($74.1\%$ vs.\ $1.60\%$ error on \texttt{FT-Transformer}; $78.4\%$ vs.\ $1.74\%$, $45.1\times$ on \texttt{Flow--Text CLIP}), lifting error-detection AUROC from $0.9335 \to 0.9429$ and $0.9275 \to 0.9421$.
+  \item \textbf{100\% numerical faithfulness \& tamper-evident logging:} Across 2,000 generated structured SOC triage cards (conformal prediction set, shifted $z$-score features, neighbor vote, MITRE KB entry), automated verification confirms \textbf{2,000/2,000 (100.0\%) exact numerical faithfulness}. Appending 1,000 cards to the SHA-256 hash-chained \texttt{EvidenceLog} passes full chain verification in $0.024$\,s (\texttt{chain\_ok=true}; unbatched per-record append overhead $2.26$\,ms/record due to file reopen, straightforwardly reducible via buffered writes).
+\end{itemize}
+
+\begin{figure*}[width=\textwidth,pos=tp]
+\centering
+\includegraphics[width=0.92\textwidth]{fig10_flow_rag_soc_cascade.pdf}
+\caption{(a) Non-probability OOD/shift AUROC comparing Tier-2 \texttt{MahalanobisOOD} against Tier-3 \texttt{Flow--RAG} $k$-NN distance. (b) Tier-3 \texttt{Flow--RAG} neighbor voting boosts deferred-queue accuracy by $+10.6$--$+11.0$\,pp across both neural Tier-1 models.}
+\label{fig:v2_rag}
+\end{figure*}
