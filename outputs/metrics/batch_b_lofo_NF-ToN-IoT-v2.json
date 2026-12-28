@@ -1,0 +1,301 @@
+{
+  "dataset": "NF-ToN-IoT-v2",
+  "seed": 42,
+  "families": {
+    "ddos": {
+      "status": "ok",
+      "split_stats": {
+        "holdout_family": "ddos",
+        "total_rows": 16940496,
+        "excluded_overlap_rows": 4418024,
+        "excluded_pct_of_known": 0.2962281338493316,
+        "isolated_known_pairs": 31536,
+        "partition_rows": {
+          "train": 5892047,
+          "calibration": 707005,
+          "validation": 2129124,
+          "test": 1768062,
+          "unknown_holdout": 2026234
+        },
+        "zero_pair_overlap_verified": true
+      },
+      "n_train_classes": 9,
+      "models": {
+        "rf_multi": {
+          "mcc": 0.9841101236989419,
+          "macro_f1": 0.5327824256015525,
+          "weighted_f1": 0.9871171820729507,
+          "error_rate": 0.010479836114344443,
+          "err_auroc_entropy": 0.8952312824462644,
+          "err_auroc_1m_msp": 0.8881188911421992,
+          "tie_aware_aurc_msp": 0.0013803291366315238,
+          "ood_entropy": {
+            "auroc": 0.9963142773714458,
+            "auprc": 0.9968253674087847,
+            "val_threshold": 1.2190320491790771,
+            "ood_recall_at_val_fpr": 0.7940331669491283,
+            "known_fpr_realised": 0.0005163846064221729
+          },
+          "ood_1m_msp": {
+            "auroc": 0.9943730234599056,
+            "auprc": 0.995026551804476,
+            "val_threshold": 0.47910391688346654,
+            "ood_recall_at_val_fpr": 0.7444382040771204,
+            "known_fpr_realised": 0.0021667792192807717
+          },
+          "benign_absorption": 0.6554983284260357,
+          "val_gate_test": {
+            "tau": 0.763004720211029,
+            "coverage": 0.9137977061890363,
+            "risk": 0.0054615755506604025,
+            "n_accepted": 1615651,
+            "n_deferred": 152411
+          },
+          "crc_test": {
+            "tau": 0.7562621831893921,
+            "coverage": 0.9170396739480855,
+            "risk": 0.005574870342170857,
+            "n_accepted": 1621383,
+            "n_deferred": 146679
+          }
+        },
+        "lgbm_sqrt_multi": {
+          "mcc": 0.9779709648994768,
+          "macro_f1": 0.5558274813455459,
+          "weighted_f1": 0.9836726671559416,
+          "error_rate": 0.01450062271571928,
+          "err_auroc_entropy": 0.8888408194228048,
+          "err_auroc_1m_msp": 0.8910890940983918,
+          "tie_aware_aurc_msp": 0.0019197653736528308,
+          "ood_entropy": {
+            "auroc": 0.9269578530425345,
+            "auprc": 0.9329683921324561,
+            "val_threshold": 0.8031909465789795,
+            "ood_recall_at_val_fpr": 0.40478888420587156,
+            "known_fpr_realised": 0.012641525014394292
+          },
+          "ood_1m_msp": {
+            "auroc": 0.923725661415588,
+            "auprc": 0.9278766844625295,
+            "val_threshold": 0.3508946895599365,
+            "ood_recall_at_val_fpr": 0.30746399478046466,
+            "known_fpr_realised": 0.009890490265612858
+          },
+          "benign_absorption": 0.33922340657594335,
+          "val_gate_test": {
+            "tau": 0.9920095801353455,
+            "coverage": 0.6657498436140814,
+            "risk": 0.0008631477537344168,
+            "n_accepted": 1177087,
+            "n_deferred": 590975
+          },
+          "crc_test": {
+            "tau": 0.8909542560577393,
+            "coverage": 0.9385666339755054,
+            "risk": 0.0080629415635598,
+            "n_accepted": 1659444,
+            "n_deferred": 108618
+          }
+        }
+      },
+      "wall_sec": 619.4431002140045
+    },
+    "password": {
+      "status": "ok",
+      "split_stats": {
+        "holdout_family": "password",
+        "total_rows": 16940496,
+        "excluded_overlap_rows": 7492390,
+        "excluded_pct_of_known": 0.47458718543212264,
+        "isolated_known_pairs": 31525,
+        "partition_rows": {
+          "train": 4286956,
+          "calibration": 631617,
+          "validation": 1324807,
+          "test": 2051403,
+          "unknown_holdout": 1153323
+        },
+        "zero_pair_overlap_verified": true
+      },
+      "n_train_classes": 9,
+      "models": {
+        "rf_multi": {
+          "mcc": 0.7638219966757658,
+          "macro_f1": 0.4323326617705446,
+          "weighted_f1": 0.7959412463309016,
+          "error_rate": 0.1612564669155695,
+          "err_auroc_entropy": 0.8383861239594996,
+          "err_auroc_1m_msp": 0.8380362581366232,
+          "tie_aware_aurc_msp": 0.05991721870585132,
+          "ood_entropy": {
+            "auroc": 0.9306188222409767,
+            "auprc": 0.8440620048864611,
+            "val_threshold": 1.0175338983535767,
+            "ood_recall_at_val_fpr": 0.3243731374471852,
+            "known_fpr_realised": 0.02708146570907813
+          },
+          "ood_1m_msp": {
+            "auroc": 0.8988742677632185,
+            "auprc": 0.7375942883997278,
+            "val_threshold": 0.38364070653915405,
+            "ood_recall_at_val_fpr": 0.2517135269131024,
+            "known_fpr_realised": 0.07170068484836963
+          },
+          "benign_absorption": 0.9119526793448149,
+          "val_gate_test": {
+            "tau": 1.01,
+            "coverage": 0.0,
+            "risk": null,
+            "n_accepted": 0,
+            "n_deferred": 2051403
+          },
+          "crc_test": {
+            "tau": 0.8418717980384827,
+            "coverage": 0.8530045047218904,
+            "risk": 0.07409352541009084,
+            "n_accepted": 1749856,
+            "n_deferred": 301547
+          }
+        },
+        "lgbm_sqrt_multi": {
+          "mcc": 0.7406530205038547,
+          "macro_f1": 0.41560932104874204,
+          "weighted_f1": 0.7548137237984568,
+          "error_rate": 0.1788922020685355,
+          "err_auroc_entropy": 0.7914430468585386,
+          "err_auroc_1m_msp": 0.790453093294736,
+          "tie_aware_aurc_msp": 0.09059412519269881,
+          "ood_entropy": {
+            "auroc": 0.8651087826245052,
+            "auprc": 0.785735848926868,
+            "val_threshold": 0.5071212649345398,
+            "ood_recall_at_val_fpr": 0.2100062168187056,
+            "known_fpr_realised": 0.020659031891832078
+          },
+          "ood_1m_msp": {
+            "auroc": 0.8604932968702931,
+            "auprc": 0.7664351421309823,
+            "val_threshold": 0.1614534854888916,
+            "ood_recall_at_val_fpr": 0.21926294715357275,
+            "known_fpr_realised": 0.025095507806120982
+          },
+          "benign_absorption": 0.7850506753095187,
+          "val_gate_test": {
+            "tau": 0.9999999403953552,
+            "coverage": 0.019710900296041296,
+            "risk": 0.027154692716705786,
+            "n_accepted": 40435,
+            "n_deferred": 2010968
+          },
+          "crc_test": {
+            "tau": 0.9964510202407837,
+            "coverage": 0.8196073614009534,
+            "risk": 0.06415875385480074,
+            "n_accepted": 1681345,
+            "n_deferred": 370058
+          }
+        }
+      },
+      "wall_sec": 478.66421127319336
+    },
+    "scanning": {
+      "status": "ok",
+      "split_stats": {
+        "holdout_family": "scanning",
+        "total_rows": 16940496,
+        "excluded_overlap_rows": 6606677,
+        "excluded_pct_of_known": 0.5020623406945639,
+        "isolated_known_pairs": 30845,
+        "partition_rows": {
+          "train": 3203801,
+          "calibration": 405734,
+          "validation": 1942514,
+          "test": 1000351,
+          "unknown_holdout": 3781419
+        },
+        "zero_pair_overlap_verified": true
+      },
+      "n_train_classes": 9,
+      "models": {
+        "rf_multi": {
+          "mcc": 0.8953505674995738,
+          "macro_f1": 0.6577618781299054,
+          "weighted_f1": 0.9404829672551533,
+          "error_rate": 0.05677907054623832,
+          "err_auroc_entropy": 0.9362084341549175,
+          "err_auroc_1m_msp": 0.9573215221603152,
+          "tie_aware_aurc_msp": 0.004240284578660687,
+          "ood_entropy": {
+            "auroc": 0.2707853769613347,
+            "auprc": 0.756699587625419,
+            "val_threshold": 1.4563653469085693,
+            "ood_recall_at_val_fpr": 0.001256142204817821,
+            "known_fpr_realised": 0.008495018248594744
+          },
+          "ood_1m_msp": {
+            "auroc": 0.2739545481162977,
+            "auprc": 0.7605976344019941,
+            "val_threshold": 0.6299999952316284,
+            "ood_recall_at_val_fpr": 0.00043343517340977024,
+            "known_fpr_realised": 0.01268654702199528
+          },
+          "benign_absorption": 0.9937563121145792,
+          "val_gate_test": {
+            "tau": 0.9584622383117676,
+            "coverage": 0.7504495921931402,
+            "risk": 0.00130675770900468,
+            "n_accepted": 750713,
+            "n_deferred": 249638
+          },
+          "crc_test": {
+            "tau": 0.5180469155311584,
+            "coverage": 0.9475614059465127,
+            "risk": 0.024472145619657937,
+            "n_accepted": 947894,
+            "n_deferred": 52457
+          }
+        },
+        "lgbm_sqrt_multi": {
+          "mcc": 0.8994789294579347,
+          "macro_f1": 0.5684339555906397,
+          "weighted_f1": 0.9418078759972419,
+          "error_rate": 0.05460783265073954,
+          "err_auroc_entropy": 0.9615626955194544,
+          "err_auroc_1m_msp": 0.9603938814668072,
+          "tie_aware_aurc_msp": 0.003800707078369492,
+          "ood_entropy": {
+            "auroc": 0.3930852090514904,
+            "auprc": 0.7561705852215387,
+            "val_threshold": 0.8677118986845014,
+            "ood_recall_at_val_fpr": 0.0013428821296978728,
+            "known_fpr_realised": 0.028645945273209104
+          },
+          "ood_1m_msp": {
+            "auroc": 0.3891679020867303,
+            "auprc": 0.75524778664481,
+            "val_threshold": 0.4310251474380493,
+            "ood_recall_at_val_fpr": 0.001614737747919498,
+            "known_fpr_realised": 0.022503101411404595
+          },
+          "benign_absorption": 0.9944568427883819,
+          "val_gate_test": {
+            "tau": 0.9968190789222717,
+            "coverage": 0.774265232903251,
+            "risk": 0.0009721937105651168,
+            "n_accepted": 774537,
+            "n_deferred": 225814
+          },
+          "crc_test": {
+            "tau": 0.7906731963157654,
+            "coverage": 0.9458180178757256,
+            "risk": 0.031504518311050056,
+            "n_accepted": 946150,
+            "n_deferred": 54201
+          }
+        }
+      },
+      "wall_sec": 570.5657532215118
+    }
+  },
+  "elapsed_sec": 1668.887934923172
+}

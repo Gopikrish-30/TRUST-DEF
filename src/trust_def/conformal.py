@@ -182,6 +182,47 @@ def conformal_aps_sets(proba: np.ndarray, qhat: float) -> np.ndarray:
     return sets
 
 
+def randomized_aps_qhat(
+    proba_cal: np.ndarray, y_cal_idx: np.ndarray, alpha: float = 0.05, seed: int = 42
+) -> float:
+    """Randomized APS (Romano et al., NeurIPS 2020, Eq. 5) eliminating binary degeneracy."""
+    p = np.asarray(proba_cal, dtype=np.float64)
+    n = len(y_cal_idx)
+    rng = np.random.default_rng(seed)
+    u = rng.random(n)
+    order = np.argsort(-p, axis=1)
+    sorted_p = np.take_along_axis(p, order, axis=1)
+    cum_p = np.cumsum(sorted_p, axis=1)
+    true_pos = np.argmax(order == y_cal_idx[:, None], axis=1)
+    p_y = sorted_p[np.arange(n), true_pos]
+    scores = cum_p[np.arange(n), true_pos] - u * p_y
+    level = min(np.ceil((n + 1) * (1.0 - alpha)) / n, 1.0)
+    return float(np.quantile(scores, level, method="higher"))
+
+
+def randomized_aps_sets(
+    proba: np.ndarray, qhat: float, seed: int = 123, allow_empty: bool = False
+) -> np.ndarray:
+    """Generate randomized APS prediction sets with exact marginal tie-breaking."""
+    p = np.asarray(proba, dtype=np.float64)
+    n, k = p.shape
+    rng = np.random.default_rng(seed)
+    u = rng.random(n)
+    order = np.argsort(-p, axis=1)
+    sorted_p = np.take_along_axis(p, order, axis=1)
+    cum_p = np.cumsum(sorted_p, axis=1)
+    prev_cum = np.concatenate([np.zeros((n, 1)), cum_p[:, :-1]], axis=1)
+    # Include class r iff prev_cum[r] + u * p[r] <= qhat (exact inverse of score <= qhat).
+    in_set_sorted = (prev_cum + u[:, None] * sorted_p) <= qhat
+    if not allow_empty:
+        in_set_sorted[:, 0] = True
+    # Ensure prefix contiguity (if r is excluded, exclude all > r? Actually standard rule is <= qhat on randomized cumulative).
+    # In exact Romano et al. randomized APS: include first L classes where L = smallest idx with cum_p >= qhat (or L-1 with prob (cum_p - qhat)/p_L).
+    sets = np.zeros((n, k), dtype=bool)
+    np.put_along_axis(sets, order, in_set_sorted, axis=1)
+    return sets
+
+
 def summarize_conformal_sets(sets: np.ndarray, y_true_idx: np.ndarray) -> dict[str, float]:
     n = len(y_true_idx)
     covered = sets[np.arange(n), y_true_idx]

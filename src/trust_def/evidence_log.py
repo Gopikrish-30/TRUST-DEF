@@ -78,6 +78,23 @@ class EvidenceLog:
             fh.write(json.dumps(asdict(record), separators=(",", ":")) + "\n")
         return record
 
+    def append_batch(self, records: list[EventRecord]) -> list[EventRecord]:
+        """Append multiple records in a single buffered write while preserving exact hash chaining."""
+        if not records:
+            return []
+        lines: list[str] = []
+        last = self._last_hash
+        for record in records:
+            if self.hash_chain:
+                record.prev_hash = last
+                record.record_hash = record.compute_hash()
+                last = record.record_hash
+            lines.append(json.dumps(asdict(record), separators=(",", ":")) + "\n")
+        self._last_hash = last
+        with self.path.open("a", buffering=1024 * 1024) as fh:
+            fh.writelines(lines)
+        return records
+
     def verify(self) -> dict[str, Any]:
         """Re-walk the chain and confirm every link is intact."""
         if not self.path.exists():

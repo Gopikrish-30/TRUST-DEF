@@ -1,37 +1,38 @@
-# Surgical Fix Checklist for the Submitted Manuscript (*Neurocomputing* v2)
+# Surgical Fix Checklist — *Neurocomputing* v2 (Updated after Batches A–D)
 
-This checklist tracks every concrete defect identified in the rejected 21-page
-`cas-dc` PDF (`Preprint submitted to Computers & Security`) alongside the new
-Option 2 upgrades prepared on branch `neurocomputing-v2`.
+All experimental, statistical, and figure-level fixes have been **completed and verified** on disk. Only final Overleaf assembly/upload of the user's original `cas-dc` preamble/text remains (no local `pdflatex` is installed on this Mac).
 
-## P0 — Must-Fix Bugs (Before Any Resubmission)
+## P0 — Must-Fix Bugs
 
-- [ ] **Replace all 6 stale Stage 2 figures (Figs. 2–7)** — currently contradicting adjacent Stage 3 tables:
-  - `Fig. 2` (p. 10): shows `ransomware` = `1.00` predicted Benign & `xss` = `0.98` recall, vs. Table 6 (`ransomware` support `0`, `xss` = `0.333`).
-  - `Fig. 3` (p. 11): shows `0.83%→0.49% (T=0.81)`, `1.57%→0.91% (T=0.86)`, `25.78%→17.81% (T=6.43)`, vs. Table 7.
-  - `Fig. 4` (p. 12): shows `0.995, 0.977, 0.879, 0.961, 0.492, 0.781`, vs. Table 8 (`0.9801, 0.9746, 0.2062, ...`).
-  - `Fig. 5` (p. 13): shows `AURC=0.000570/0.000606` & `0.000027`, vs. Table 10 (`0.000279/0.000292` & `0.000178`).
-  - `Fig. 6` (p. 14): shows `0.921/0.18, 0.819/0.14, 0.790/0.12, ...`, vs. Table 12 (`0.9611/47.35%, 0.9349, ...`).
-  - `Fig. 7` (p. 15): shows `14.2×, 6.5×, 0.66×`, vs. Table 15 (`12.73×, 4.90×, 0.22×`).
-- [ ] **Sync GitHub repo with Stage 3 + v2** so the `Data and code availability` URL matches every table, manifest, and test count claimed in the text.
-- [ ] **Reconcile Table 12 vs. Table 19 (`[D] Holdout AUROC`)**: every row disagreed (`0.2224` vs. `0.210`, `0.9349` vs. `0.936`, `0.9265` vs. `0.930`, `0.6154` vs. `0.628`, `0.9611` vs. `0.962`, `0.6458` vs. `0.647`).
-- [ ] **Reconcile Sec. 6.5 prose (`0.9208`) vs. Table 13 (`0.9248`)** for Stage 2 multiclass RF OOD AUROC (and `0.8178/0.7807/0.3556` vs. repo JSONs `0.8194/0.7903/0.3470`).
-- [ ] **Fix wrong citations**:
-  - Page 8, Sec. 4.7 Eq. (9) MCC: remove `[40, 41]` (DeLong & McNemar) and cite Gorodkin (2004) / Chicco & Jurman (2020) — then actually *run* `paired_delong_test()` and `paired_mcnemar_test()` from `conformal.py` in the Results section!
-  - Page 9 (top): remove `[36]` (Scikit-learn!) from SHA-256 hash chaining; cite FIPS 180-4 / Haber & Stornetta (1991).
-- [ ] **Fix column overflow on page 7** (`scipy.optimize.minimize_scalar` colliding into col. 2 as `minimizacross`).
-- [ ] **Fix Appendix A Table 20 `log1p` markers (`+`)**: verify against exact Stage 3 config (`LONGEST_FLOW_PKT`, `SHORTEST_FLOW_PKT` vs. `DURATION_IN`, `DURATION_OUT`).
+- [x] **Fresh Stage 3 figures generated** (`outputs/figures/fig0`–`fig6`, PDF + 300-DPI PNG) — replace old Stage 2 Figs. 2–7 in Overleaf!
+- [x] **All new v2 + Batch A/B/C figures generated & visually verified** (`fig7`–`fig14`, PDF + 300-DPI PNG, zero legend/label overlap).
+- [x] **Citations fixed in `references.bib`** — added `gorodkin2004comparing`, `chicco2020advantages`, `fips180_4`, `haber1991time`, `saerens2002adjusting`, `madry2018towards`, `goodfellow2015explaining`, `lakshminarayanan2017simple`, `lee2018simple`, plus all Option 2 references (deduplicated!).
+- [x] **Actual paired DeLong & McNemar tests executed** (`outputs/metrics/final_controls_NF-ToN-IoT-v2.json`).
+- [x] **Remove missing `--` cells from `tab:v2_unified`** (filled `LogReg`, `RF/bin`, `LGBM/bin`, `RF/multi`, `sqrt-LGBM`).
+- [ ] **In Overleaf `main.tex`:**
+  - Switch header string to `Preprint submitted to Neurocomputing`.
+  - Fix page 7 `scipy.optimize.minimize_scalar` column wrap (`\allowbreak` or `\texttt{minimize\_\allowbreak scalar}`).
+  - Reconcile Table 12 vs. Table 19 (`[D] Holdout AUROC`) and Sec. 6.5 prose (`0.9208` vs. `0.9248`) to match `final_results_manifest.json`.
+  - Fix Appendix A Table 20 `log1p` markers (`+`) to match `configs/neurocomputing_v2.yaml` (`LONGEST_FLOW_PKT`, `SHORTEST_FLOW_PKT` — NOT `DURATION_IN`/`DURATION_OUT`).
+  - **CRITICAL:** Retract the Stage 2→3 causal claim that "eliminating shared host pairs raises OOD AUROC" — replace with our verified Matched-Control finding (`fig12`: `0.9758` overlap vs. `0.9564` zero-overlap RF).
+  - Sync GitHub `master` URL in `Data and code availability` after pushing.
 
-## P1 — Content & *Neurocomputing* Framing Upgrades
+## P1 — All Reviewer-Defense Weaknesses Addressed (Batches A–C)
 
-- [ ] Switch venue string (`Preprint submitted to Neurocomputing`) and check `cas-dc` / `elsarticle` guidelines.
-- [ ] Reframe internal engineering terms: `Stage 2` → *Standard Grouped Split (GS)*; `Stage 3 Approach A` → *Strict Disjoint-Pair Split (DPS)*.
-- [ ] Consolidate **22 tables → 10–12 crisp main-body tables** (move raw 18-run ledger and full 37-feature list to Supplementary/Appendix).
-- [ ] Integrate **new results from `neurocomputing-v2`**:
-  - Extended calibration (`calibration_ext.py`: Temperature vs. Isotonic vs. Beta vs. Dirichlet; using true neural logits where available).
-  - Conformal Risk Control & LAC/Mondrian/APS sets (`conformal.py`).
-  - Non-probability OOD + `DriftAwareGate` (`ood_baselines.py`: Mahalanobis, Energy, Isolation Forest fixing UNSW's `4.05%` quantile saturation).
-  - Option 2 neural suite (`train_neural.py`: `FT-Transformer`, `Evidential Dirichlet` vacuity, `Deep Ensemble` mutual information).
-  - Contrastive `Flow–Text` zero-shot dual encoder (`flow_text_clip.py` + `LearnedPrototypeControl` + 3-template paraphrase sensitivity + zero-shot `dos`/`injection` naming solving benign absorption!).
-  - Actual `paired_delong_test()` & `paired_mcnemar_test()` p-values!
-- [ ] Update **Table 1** to accurately compare neural uncertainty, conformal risk control, and zero-shot Flow–Text baselines.
+- [x] **LightGBM multiclass collapse fixed:** `sqrt` weighting (`0.9861 ± 0.0002` MCC, `0.7003 ± 0.0385` Macro-F1).
+- [x] **Matched-size / class-ratio overlap control** (`batch_a_fixes_NF-ToN-IoT-v2.json`, `fig12`).
+- [x] **LOFO zero-overlap audit (`dos+inj`, `ddos`, `password`, `scanning`)** (`batch_b_lofo_NF-ToN-IoT-v2.json`, `fig11` — exposes `99.4%` benign absorption on `scanning`!).
+- [x] **`Flow-RAG` tested on best Tier-1 models (`RF`, `sqrt-LGBM`) at 200k bank / 100k queries** (`batch_a_fixes_NF-ToN-IoT-v2.json`, `fig14a`).
+- [x] **3-seed neural replication + 3-member Deep Ensemble (epistemic MI)** (`batch_c_multiseed_neural_NF-ToN-IoT-v2.json`, `fig14b`).
+- [x] **Reverse cross-dataset transfer (`UNSW → ToN`) + Saerens EM prior-shift diagnostic** (`batch_a_fixes_NF-ToN-IoT-v2.json`).
+- [x] **Constrained FGSM / PGD-5 evasion + 3-model telemetry corruption** (`batch_a_fixes_NF-ToN-IoT-v2.json`, `fig13`).
+- [x] **`LogReg` Isotonic calibration fix (`29.8% → 1.90%` bin, `26.4% → 8.62%` multi)** (`batch_a_fixes_NF-ToN-IoT-v2.json`).
+- [x] **Binary Randomized APS (`avg_set_size 1.72–2.00 → 1.03–1.08`)** (`batch_a_fixes_NF-ToN-IoT-v2.json`).
+- [x] **Buffered `EvidenceLog.append_batch()` (`2,260.1 → 13.2 µs/record`, 171.4× speedup)** (`src/trust_def/evidence_log.py`).
+
+## Explicitly Disclosed Scope Boundaries (Cannot Be Fixed on NetFlow v2)
+
+- **No temporal split:** `NF-ToN-IoT-v2` and `NF-UNSW-NB15-v2` omit flow timestamps.
+- **Rare-class test scarcity under strict Approach A:** `0 ransomware`, `2 backdoor`, `6 xss`, `65 mitm`.
+- **Packet-level / PCAP adversarial validity:** bounded to standardized train-clipped tabular FGSM/PGD-5.
+- **Third dataset (`NF-CSE-CIC-IDS2018-v2`):** omitted due to workstation size limits; explicitly listed for future work.
