@@ -1,0 +1,2287 @@
+{
+  "seeds": [
+    42,
+    13,
+    2024
+  ],
+  "alphas": [
+    0.005,
+    0.01,
+    0.02,
+    0.05
+  ],
+  "ton_qp_zop": {
+    "split_stats": {
+      "method": "QP-ZOP (Quota-Preserving Zero-Overlap Bipartite Host-Pair Split)",
+      "total_rows": 16940496,
+      "known_isolated_rows": 10000108,
+      "excluded_overlap_rows": 5543314,
+      "unknown_holdout_rows": 1397074,
+      "isolated_known_pairs": 31389,
+      "holdout_pairs": 256,
+      "zero_overlap_verified": true,
+      "partition_rows": {
+        "train": 5655483,
+        "calibration": 1737879,
+        "validation": 1060205,
+        "test": 1546541,
+        "unknown_holdout": 1397074,
+        "excluded_overlap": 5543314
+      },
+      "partition_pairs": {
+        "train": 29227,
+        "calibration": 151,
+        "validation": 144,
+        "test": 1867,
+        "unknown_holdout": 256
+      },
+      "feasibility": {
+        "Benign": {
+          "rows": 5047663,
+          "isolated_pairs": 31071,
+          "feasible_all_splits": true
+        },
+        "backdoor": {
+          "rows": 16791,
+          "isolated_pairs": 15,
+          "feasible_all_splits": true
+        },
+        "ddos": {
+          "rows": 268903,
+          "isolated_pairs": 61,
+          "feasible_all_splits": true
+        },
+        "mitm": {
+          "rows": 1669,
+          "isolated_pairs": 146,
+          "feasible_all_splits": true
+        },
+        "password": {
+          "rows": 595612,
+          "isolated_pairs": 68,
+          "feasible_all_splits": true
+        },
+        "ransomware": {
+          "rows": 3425,
+          "isolated_pairs": 5,
+          "feasible_all_splits": true
+        },
+        "scanning": {
+          "rows": 3090252,
+          "isolated_pairs": 771,
+          "feasible_all_splits": true
+        },
+        "xss": {
+          "rows": 975793,
+          "isolated_pairs": 75,
+          "feasible_all_splits": true
+        }
+      },
+      "per_class_support": {
+        "Benign": {
+          "train": 3164806,
+          "calibration": 677032,
+          "validation": 474845,
+          "test": 730980,
+          "pair_counts": {
+            "train": 29179,
+            "calibration": 57,
+            "validation": 24,
+            "test": 1811
+          }
+        },
+        "backdoor": {
+          "train": 23,
+          "calibration": 136,
+          "validation": 2685,
+          "test": 13947,
+          "pair_counts": {
+            "train": 1,
+            "calibration": 12,
+            "validation": 1,
+            "test": 1
+          }
+        },
+        "ddos": {
+          "train": 118866,
+          "calibration": 47424,
+          "validation": 37030,
+          "test": 65583,
+          "pair_counts": {
+            "train": 48,
+            "calibration": 4,
+            "validation": 7,
+            "test": 2
+          }
+        },
+        "mitm": {
+          "train": 1274,
+          "calibration": 139,
+          "validation": 117,
+          "test": 139,
+          "pair_counts": {
+            "train": 1,
+            "calibration": 56,
+            "validation": 32,
+            "test": 57
+          }
+        },
+        "password": {
+          "train": 10569,
+          "calibration": 421278,
+          "validation": 39615,
+          "test": 124150,
+          "pair_counts": {
+            "train": 5,
+            "calibration": 3,
+            "validation": 54,
+            "test": 6
+          }
+        },
+        "ransomware": {
+          "train": 1934,
+          "calibration": 1382,
+          "validation": 53,
+          "test": 56,
+          "pair_counts": {
+            "train": 1,
+            "calibration": 1,
+            "validation": 2,
+            "test": 1
+          }
+        },
+        "scanning": {
+          "train": 1802699,
+          "calibration": 409068,
+          "validation": 416255,
+          "test": 462230,
+          "pair_counts": {
+            "train": 677,
+            "calibration": 80,
+            "validation": 6,
+            "test": 8
+          }
+        },
+        "xss": {
+          "train": 555312,
+          "calibration": 181420,
+          "validation": 89605,
+          "test": 149456,
+          "pair_counts": {
+            "train": 7,
+            "calibration": 3,
+            "validation": 59,
+            "test": 6
+          }
+        }
+      },
+      "seed": 42,
+      "mean_psi_vs_train": {
+        "validation": 0.5968024982062516,
+        "test": 0.4202718803924283
+      },
+      "mean_psi_vs_cal": {
+        "validation": 0.45773166091242945,
+        "test": 0.3044750228537235
+      }
+    },
+    "runs": {
+      "rf/multiclass": [
+        {
+          "seed": 42,
+          "mcc": 0.8426342074364788,
+          "macro_f1": 0.4982553971932876,
+          "balanced_acc": 0.4913667540121448,
+          "weighted_f1": 0.8633609506175745,
+          "err_auroc_ent": 0.9356382137665267,
+          "err_auroc_1m_msp": 0.911463249133696,
+          "ood_ent_auroc": 0.9193485240113625,
+          "flow_crc_test": {
+            "tau": 0.9544336795806885,
+            "n_pairs": 1867,
+            "flow_coverage": 0.7593248416951118,
+            "cond_flow_risk": 0.0008370751928551417,
+            "uncond_flow_risk": 0.0006356119883016357,
+            "pair_uncond_risk_mean": 0.0037260316561797224,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 1.0
+          },
+          "ce_crc_test": {
+            "tau": 1.01,
+            "n_pairs": 1867,
+            "flow_coverage": 0.0,
+            "cond_flow_risk": null,
+            "uncond_flow_risk": 0.0,
+            "pair_uncond_risk_mean": 0.0,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 0.0
+          },
+          "sw_ce_crc_test": {
+            "tau": 0.990189254283905,
+            "n_pairs": 1867,
+            "flow_coverage": 0.6984476971512557,
+            "cond_flow_risk": 0.0002703258166709561,
+            "uncond_flow_risk": 0.00018880844413436177,
+            "pair_uncond_risk_mean": 0.0002691225807016735,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 0.5
+          },
+          "per_class_s42": {
+            "Benign": {
+              "precision": 0.820316242326373,
+              "recall": 0.9909792333579578,
+              "f1": 0.8976076756604713,
+              "support": 730980
+            },
+            "backdoor": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 13947
+            },
+            "ddos": {
+              "precision": 0.997957939652545,
+              "recall": 0.9985209581751369,
+              "f1": 0.9982393695266114,
+              "support": 65583
+            },
+            "mitm": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 139
+            },
+            "password": {
+              "precision": 0.9972208988407179,
+              "recall": 0.10115988723318567,
+              "f1": 0.18368630433510794,
+              "support": 124150
+            },
+            "ransomware": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 56
+            },
+            "scanning": {
+              "precision": 0.9862684570551,
+              "recall": 0.9697769508686152,
+              "f1": 0.977953183649293,
+              "support": 462230
+            },
+            "xss": {
+              "precision": 0.9949145802425707,
+              "recall": 0.8704970024622631,
+              "f1": 0.9285566443748171,
+              "support": 149456
+            }
+          }
+        },
+        {
+          "seed": 13,
+          "mcc": 0.8421811401594,
+          "macro_f1": 0.49813535206168863,
+          "balanced_acc": 0.4912994912275923,
+          "weighted_f1": 0.8631028212448408,
+          "err_auroc_ent": 0.981776200684251,
+          "err_auroc_1m_msp": 0.9577939698280836,
+          "ood_ent_auroc": 0.9225916419547054,
+          "flow_crc_test": {
+            "tau": 0.9640932679176331,
+            "n_pairs": 1867,
+            "flow_coverage": 0.7529176400754976,
+            "cond_flow_risk": 0.0006432397987664223,
+            "uncond_flow_risk": 0.00048430659128985263,
+            "pair_uncond_risk_mean": 0.0038964461554695986,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 1.0
+          },
+          "ce_crc_test": {
+            "tau": 1.01,
+            "n_pairs": 1867,
+            "flow_coverage": 0.0,
+            "cond_flow_risk": null,
+            "uncond_flow_risk": 0.0,
+            "pair_uncond_risk_mean": 0.0,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 0.0
+          },
+          "sw_ce_crc_test": {
+            "tau": 1.01,
+            "n_pairs": 1867,
+            "flow_coverage": 0.0,
+            "cond_flow_risk": null,
+            "uncond_flow_risk": 0.0,
+            "pair_uncond_risk_mean": 0.0,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 0.0
+          }
+        },
+        {
+          "seed": 2024,
+          "mcc": 0.841484096865037,
+          "macro_f1": 0.497949856979043,
+          "balanced_acc": 0.4909756996151634,
+          "weighted_f1": 0.8626751941365938,
+          "err_auroc_ent": 0.9441583097313643,
+          "err_auroc_1m_msp": 0.9193977346045135,
+          "ood_ent_auroc": 0.9229852978438104,
+          "flow_crc_test": {
+            "tau": 0.9933075308799744,
+            "n_pairs": 1867,
+            "flow_coverage": 0.694419352606882,
+            "cond_flow_risk": 5.9593201905492634e-05,
+            "uncond_flow_risk": 4.1382672686983405e-05,
+            "pair_uncond_risk_mean": 3.3165904860026936e-07,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 0.00021375133594584965
+          },
+          "ce_crc_test": {
+            "tau": 0.9910888075828552,
+            "n_pairs": 1867,
+            "flow_coverage": 0.6959602105602115,
+            "cond_flow_risk": 6.131942683059394e-05,
+            "uncond_flow_risk": 4.2675881208451634e-05,
+            "pair_uncond_risk_mean": 0.0002681791418795136,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 0.5
+          },
+          "sw_ce_crc_test": {
+            "tau": 0.9910888075828552,
+            "n_pairs": 1867,
+            "flow_coverage": 0.6959602105602115,
+            "cond_flow_risk": 6.131942683059394e-05,
+            "uncond_flow_risk": 4.2675881208451634e-05,
+            "pair_uncond_risk_mean": 0.0002681791418795136,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 0.5
+          }
+        }
+      ],
+      "lgbm_sqrt/multiclass": [
+        {
+          "seed": 42,
+          "mcc": 0.7229447269175896,
+          "macro_f1": 0.38295898097831027,
+          "balanced_acc": 0.38733688320568993,
+          "weighted_f1": 0.7490848188015783,
+          "err_auroc_ent": 0.929709186969373,
+          "err_auroc_1m_msp": 0.9280264151476436,
+          "ood_ent_auroc": 0.8470897880325551,
+          "flow_crc_test": {
+            "tau": 0.9964224696159363,
+            "n_pairs": 1867,
+            "flow_coverage": 0.7873441441255034,
+            "cond_flow_risk": 0.08782993610695924,
+            "uncond_flow_risk": 0.06915238587273147,
+            "pair_uncond_risk_mean": 0.003374561057334113,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 1.0
+          },
+          "ce_crc_test": {
+            "tau": 0.9996441006660461,
+            "n_pairs": 1867,
+            "flow_coverage": 0.7034815113210707,
+            "cond_flow_risk": 0.013294569760184859,
+            "uncond_flow_risk": 0.009352484027258249,
+            "pair_uncond_risk_mean": 0.0005585676940575004,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 1.0
+          },
+          "sw_ce_crc_test": {
+            "tau": 0.9993765950202942,
+            "n_pairs": 1867,
+            "flow_coverage": 0.717400961241894,
+            "cond_flow_risk": 0.028446403302418228,
+            "uncond_flow_risk": 0.020407477073029427,
+            "pair_uncond_risk_mean": 0.0012518952241290138,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 1.0
+          },
+          "per_class_s42": {
+            "Benign": {
+              "precision": 0.7182287108099686,
+              "recall": 0.9901392650961722,
+              "f1": 0.8325448122675704,
+              "support": 730980
+            },
+            "backdoor": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 13947
+            },
+            "ddos": {
+              "precision": 0.9969739363158054,
+              "recall": 0.9996950429227086,
+              "f1": 0.9983326354257871,
+              "support": 65583
+            },
+            "mitm": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 139
+            },
+            "password": {
+              "precision": 0.9951036048822026,
+              "recall": 0.11295207410390656,
+              "f1": 0.20287611579693582,
+              "support": 124150
+            },
+            "ransomware": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 56
+            },
+            "scanning": {
+              "precision": 0.9842328177296137,
+              "recall": 0.96828851437596,
+              "f1": 0.9761955654043962,
+              "support": 462230
+            },
+            "xss": {
+              "precision": 0.9777356702984368,
+              "recall": 0.027620169146772296,
+              "f1": 0.05372271893179245,
+              "support": 149456
+            }
+          }
+        },
+        {
+          "seed": 13,
+          "mcc": 0.7229414952923068,
+          "macro_f1": 0.3905092948542474,
+          "balanced_acc": 0.391325973085743,
+          "weighted_f1": 0.7485033362346488,
+          "err_auroc_ent": 0.929886723356992,
+          "err_auroc_1m_msp": 0.9280634360396924,
+          "ood_ent_auroc": 0.8457895292478114,
+          "flow_crc_test": {
+            "tau": 0.9956426024436951,
+            "n_pairs": 1867,
+            "flow_coverage": 0.7901277754679636,
+            "cond_flow_risk": 0.08954429955031445,
+            "uncond_flow_risk": 0.07075143820952694,
+            "pair_uncond_risk_mean": 0.004495040164770009,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 1.0
+          },
+          "ce_crc_test": {
+            "tau": 0.9995930790901184,
+            "n_pairs": 1867,
+            "flow_coverage": 0.694648250515182,
+            "cond_flow_risk": 0.0002745969010576169,
+            "uncond_flow_risk": 0.00019074825691656414,
+            "pair_uncond_risk_mean": 0.000539328152278416,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 1.0
+          },
+          "sw_ce_crc_test": {
+            "tau": 0.9992156624794006,
+            "n_pairs": 1867,
+            "flow_coverage": 0.7151876348574011,
+            "cond_flow_risk": 0.02304742841075631,
+            "uncond_flow_risk": 0.016483235814634078,
+            "pair_uncond_risk_mean": 0.0007081874439477275,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 1.0
+          }
+        },
+        {
+          "seed": 2024,
+          "mcc": 0.7249463860563918,
+          "macro_f1": 0.3849049081029822,
+          "balanced_acc": 0.38834039521102115,
+          "weighted_f1": 0.7512346111824152,
+          "err_auroc_ent": 0.9297081167483574,
+          "err_auroc_1m_msp": 0.9281006950545786,
+          "ood_ent_auroc": 0.8416601304972318,
+          "flow_crc_test": {
+            "tau": 0.9960201978683472,
+            "n_pairs": 1867,
+            "flow_coverage": 0.7914733589345514,
+            "cond_flow_risk": 0.08954156951617831,
+            "uncond_flow_risk": 0.07086976678924128,
+            "pair_uncond_risk_mean": 0.004376980180524487,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 1.0
+          },
+          "ce_crc_test": {
+            "tau": 0.9990991950035095,
+            "n_pairs": 1867,
+            "flow_coverage": 0.7320795245648192,
+            "cond_flow_risk": 0.03950570177646705,
+            "uncond_flow_risk": 0.028921315374115526,
+            "pair_uncond_risk_mean": 0.0015379172866463215,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 1.0
+          },
+          "sw_ce_crc_test": {
+            "tau": 0.9990991950035095,
+            "n_pairs": 1867,
+            "flow_coverage": 0.7320795245648192,
+            "cond_flow_risk": 0.03950570177646705,
+            "uncond_flow_risk": 0.028921315374115526,
+            "pair_uncond_risk_mean": 0.0015379172866463215,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 1.0
+          }
+        }
+      ],
+      "rf/binary": [
+        {
+          "seed": 42,
+          "mcc": 0.8066990758844054,
+          "macro_f1": 0.8944615478257882,
+          "balanced_acc": 0.89978374826997,
+          "weighted_f1": 0.8942057602688271,
+          "err_auroc_ent": 0.917259250430431,
+          "err_auroc_1m_msp": 0.9172592498137331,
+          "ood_ent_auroc": 0.9159761369222664,
+          "flow_crc_test": {
+            "tau": 0.9488886594772339,
+            "n_pairs": 1867,
+            "flow_coverage": 0.7670207256063694,
+            "cond_flow_risk": 0.0011245720682937273,
+            "uncond_flow_risk": 0.0008625700838193103,
+            "pair_uncond_risk_mean": 0.002639545861946223,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 1.0
+          },
+          "ce_crc_test": {
+            "tau": 0.9977347254753113,
+            "n_pairs": 1867,
+            "flow_coverage": 0.6983177296948481,
+            "cond_flow_risk": 3.148215193471713e-05,
+            "uncond_flow_risk": 2.1984544864959932e-05,
+            "pair_uncond_risk_mean": 2.262510163712701e-07,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 0.00025839793281653745
+          },
+          "sw_ce_crc_test": {
+            "tau": 0.9977347254753113,
+            "n_pairs": 1867,
+            "flow_coverage": 0.6983177296948481,
+            "cond_flow_risk": 3.148215193471713e-05,
+            "uncond_flow_risk": 2.1984544864959932e-05,
+            "pair_uncond_risk_mean": 2.262510163712701e-07,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 0.00025839793281653745
+          }
+        },
+        {
+          "seed": 13,
+          "mcc": 0.8046106153896672,
+          "macro_f1": 0.8935341559846768,
+          "balanced_acc": 0.8988174259779246,
+          "weighted_f1": 0.8932795619331869,
+          "err_auroc_ent": 0.9221884529401742,
+          "err_auroc_1m_msp": 0.9221884629357852,
+          "ood_ent_auroc": 0.8846632620160864,
+          "flow_crc_test": {
+            "tau": 0.9568347334861755,
+            "n_pairs": 1867,
+            "flow_coverage": 0.7611495589189036,
+            "cond_flow_risk": 0.0008325199273838741,
+            "uncond_flow_risk": 0.0006336721755194334,
+            "pair_uncond_risk_mean": 0.00045124051995855695,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 0.8333333333333334
+          },
+          "ce_crc_test": {
+            "tau": 0.9974231123924255,
+            "n_pairs": 1867,
+            "flow_coverage": 0.6903522118068645,
+            "cond_flow_risk": 6.36908073559136e-05,
+            "uncond_flow_risk": 4.3969089729919863e-05,
+            "pair_uncond_risk_mean": 4.021565375656314e-07,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 0.0003445305770887166
+          },
+          "sw_ce_crc_test": {
+            "tau": 0.9974231123924255,
+            "n_pairs": 1867,
+            "flow_coverage": 0.6903522118068645,
+            "cond_flow_risk": 6.36908073559136e-05,
+            "uncond_flow_risk": 4.3969089729919863e-05,
+            "pair_uncond_risk_mean": 4.021565375656314e-07,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 0.0003445305770887166
+          }
+        },
+        {
+          "seed": 2024,
+          "mcc": 0.8056922248957006,
+          "macro_f1": 0.8939148141719054,
+          "balanced_acc": 0.8992535845321875,
+          "weighted_f1": 0.893656155910576,
+          "err_auroc_ent": 0.9111765777873243,
+          "err_auroc_1m_msp": 0.9111765778094072,
+          "ood_ent_auroc": 0.9037164736505027,
+          "flow_crc_test": {
+            "tau": 0.9168603420257568,
+            "n_pairs": 1867,
+            "flow_coverage": 0.7973477586433209,
+            "cond_flow_risk": 0.028807969307397187,
+            "uncond_flow_risk": 0.022969969758318727,
+            "pair_uncond_risk_mean": 0.006401614514063394,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 1.0
+          },
+          "ce_crc_test": {
+            "tau": 0.9929366707801819,
+            "n_pairs": 1867,
+            "flow_coverage": 0.703152389752357,
+            "cond_flow_risk": 0.006734077947205123,
+            "uncond_flow_risk": 0.004735083001355929,
+            "pair_uncond_risk_mean": 1.041083206111016e-05,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 0.01876911669292798
+          },
+          "sw_ce_crc_test": {
+            "tau": 0.9929366707801819,
+            "n_pairs": 1867,
+            "flow_coverage": 0.703152389752357,
+            "cond_flow_risk": 0.006734077947205123,
+            "uncond_flow_risk": 0.004735083001355929,
+            "pair_uncond_risk_mean": 1.041083206111016e-05,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 0.01876911669292798
+          }
+        }
+      ],
+      "lgbm/binary": [
+        {
+          "seed": 42,
+          "mcc": 0.8108808258331605,
+          "macro_f1": 0.8980991856672425,
+          "balanced_acc": 0.9028539343362986,
+          "weighted_f1": 0.8979027538911761,
+          "err_auroc_ent": 0.8494966263545517,
+          "err_auroc_1m_msp": 0.8494966693505352,
+          "ood_ent_auroc": 0.8744235549578382,
+          "flow_crc_test": {
+            "tau": 0.9828630089759827,
+            "n_pairs": 1867,
+            "flow_coverage": 0.7674280862906318,
+            "cond_flow_risk": 0.05285884843945237,
+            "uncond_flow_risk": 0.040565364901415484,
+            "pair_uncond_risk_mean": 0.003723172846143791,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 1.0
+          },
+          "ce_crc_test": {
+            "tau": 0.9962375164031982,
+            "n_pairs": 1867,
+            "flow_coverage": 0.6994693318832155,
+            "cond_flow_risk": 0.00708199061157856,
+            "uncond_flow_risk": 0.00495363524148406,
+            "pair_uncond_risk_mean": 0.0013528644311546858,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 1.0
+          },
+          "sw_ce_crc_test": {
+            "tau": 0.9962375164031982,
+            "n_pairs": 1867,
+            "flow_coverage": 0.6994693318832155,
+            "cond_flow_risk": 0.00708199061157856,
+            "uncond_flow_risk": 0.00495363524148406,
+            "pair_uncond_risk_mean": 0.0013528644311546858,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 1.0
+          }
+        },
+        {
+          "seed": 13,
+          "mcc": 0.8102960504156776,
+          "macro_f1": 0.8979945887484371,
+          "balanced_acc": 0.9026787328857075,
+          "weighted_f1": 0.8978042968437376,
+          "err_auroc_ent": 0.8481722420058442,
+          "err_auroc_1m_msp": 0.8481722476486532,
+          "ood_ent_auroc": 0.8717429612530807,
+          "flow_crc_test": {
+            "tau": 0.9653592109680176,
+            "n_pairs": 1867,
+            "flow_coverage": 0.8688977531148544,
+            "cond_flow_risk": 0.08347162420206788,
+            "uncond_flow_risk": 0.0725283067180243,
+            "pair_uncond_risk_mean": 0.004877498416704442,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 1.0
+          },
+          "ce_crc_test": {
+            "tau": 0.9985566139221191,
+            "n_pairs": 1867,
+            "flow_coverage": 0.6783053278251272,
+            "cond_flow_risk": 0.00015252228970274358,
+            "uncond_flow_risk": 0.0001034566817174585,
+            "pair_uncond_risk_mean": 0.0010733191714282291,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 1.0
+          },
+          "sw_ce_crc_test": {
+            "tau": 0.9985566139221191,
+            "n_pairs": 1867,
+            "flow_coverage": 0.6783053278251272,
+            "cond_flow_risk": 0.00015252228970274358,
+            "uncond_flow_risk": 0.0001034566817174585,
+            "pair_uncond_risk_mean": 0.0010733191714282291,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 1.0
+          }
+        },
+        {
+          "seed": 2024,
+          "mcc": 0.8152883335293665,
+          "macro_f1": 0.9002537142340836,
+          "balanced_acc": 0.9050240140698846,
+          "weighted_f1": 0.900060398655084,
+          "err_auroc_ent": 0.8425807626028974,
+          "err_auroc_1m_msp": 0.8425807516326864,
+          "ood_ent_auroc": 0.8755320095204356,
+          "flow_crc_test": {
+            "tau": 0.962251603603363,
+            "n_pairs": 1867,
+            "flow_coverage": 0.8770119899828068,
+            "cond_flow_risk": 0.08503430199766282,
+            "uncond_flow_risk": 0.07457610241176924,
+            "pair_uncond_risk_mean": 0.0050696476933604915,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 1.0
+          },
+          "ce_crc_test": {
+            "tau": 0.9959418773651123,
+            "n_pairs": 1867,
+            "flow_coverage": 0.7011511495653849,
+            "cond_flow_risk": 0.007097280513187976,
+            "uncond_flow_risk": 0.004976266390609755,
+            "pair_uncond_risk_mean": 0.0018885911930911908,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 1.0
+          },
+          "sw_ce_crc_test": {
+            "tau": 0.9959418773651123,
+            "n_pairs": 1867,
+            "flow_coverage": 0.7011511495653849,
+            "cond_flow_risk": 0.007097280513187976,
+            "uncond_flow_risk": 0.004976266390609755,
+            "pair_uncond_risk_mean": 0.0018885911930911908,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 1.0
+          }
+        }
+      ]
+    },
+    "exchangeability_500trials": {
+      "rf/multiclass": {
+        "0.005": {
+          "alpha": 0.005,
+          "n_trials": 500,
+          "n_total_pairs": 2018,
+          "n_cal_pairs": 1009,
+          "flow_crc": {
+            "mean_pair_risk": 0.014212888003829069,
+            "pair_violation_rate": 0.644,
+            "mean_flow_risk": 0.042384144653985704,
+            "flow_violation_rate": 0.46,
+            "mean_coverage": 0.760108431169726
+          },
+          "ce_crc": {
+            "mean_pair_risk": 0.0036517748809509892,
+            "pair_violation_rate": 0.242,
+            "mean_flow_risk": 0.002497367074061077,
+            "flow_violation_rate": 0.194,
+            "mean_coverage": 0.7116840464937709
+          }
+        },
+        "0.01": {
+          "alpha": 0.01,
+          "n_trials": 500,
+          "n_total_pairs": 2018,
+          "n_cal_pairs": 1009,
+          "flow_crc": {
+            "mean_pair_risk": 0.024687852034362218,
+            "pair_violation_rate": 0.798,
+            "mean_flow_risk": 0.08267382724192156,
+            "flow_violation_rate": 0.458,
+            "mean_coverage": 0.8226095424991109
+          },
+          "ce_crc": {
+            "mean_pair_risk": 0.006994290006518858,
+            "pair_violation_rate": 0.3,
+            "mean_flow_risk": 0.0031832135275736057,
+            "flow_violation_rate": 0.01,
+            "mean_coverage": 0.7299824873552005
+          }
+        },
+        "0.02": {
+          "alpha": 0.02,
+          "n_trials": 500,
+          "n_total_pairs": 2018,
+          "n_cal_pairs": 1009,
+          "flow_crc": {
+            "mean_pair_risk": 0.034059150221506435,
+            "pair_violation_rate": 0.538,
+            "mean_flow_risk": 0.1109695986425553,
+            "flow_violation_rate": 0.482,
+            "mean_coverage": 0.8587035497320372
+          },
+          "ce_crc": {
+            "mean_pair_risk": 0.017848314847205244,
+            "pair_violation_rate": 0.334,
+            "mean_flow_risk": 0.011787180474040915,
+            "flow_violation_rate": 0.2,
+            "mean_coverage": 0.7490035352222285
+          }
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "n_trials": 500,
+          "n_total_pairs": 2018,
+          "n_cal_pairs": 1009,
+          "flow_crc": {
+            "mean_pair_risk": 0.04187703542694836,
+            "pair_violation_rate": 0.354,
+            "mean_flow_risk": 0.1233427668439802,
+            "flow_violation_rate": 0.482,
+            "mean_coverage": 0.8798478725298514
+          },
+          "ce_crc": {
+            "mean_pair_risk": 0.047671955175636174,
+            "pair_violation_rate": 0.378,
+            "mean_flow_risk": 0.11023409568720202,
+            "flow_violation_rate": 0.582,
+            "mean_coverage": 0.8650499123521884
+          }
+        }
+      },
+      "lgbm_sqrt/multiclass": {
+        "0.005": {
+          "alpha": 0.005,
+          "n_trials": 500,
+          "n_total_pairs": 2018,
+          "n_cal_pairs": 1009,
+          "flow_crc": {
+            "mean_pair_risk": 0.0035429872066729544,
+            "pair_violation_rate": 0.178,
+            "mean_flow_risk": 0.031077456049356567,
+            "flow_violation_rate": 0.554,
+            "mean_coverage": 0.707842465827921
+          },
+          "ce_crc": {
+            "mean_pair_risk": 0.0037197807466515663,
+            "pair_violation_rate": 0.21,
+            "mean_flow_risk": 0.029188674635809528,
+            "flow_violation_rate": 0.736,
+            "mean_coverage": 0.7177265663839383
+          }
+        },
+        "0.01": {
+          "alpha": 0.01,
+          "n_trials": 500,
+          "n_total_pairs": 2018,
+          "n_cal_pairs": 1009,
+          "flow_crc": {
+            "mean_pair_risk": 0.00683269341118466,
+            "pair_violation_rate": 0.224,
+            "mean_flow_risk": 0.04660012197830594,
+            "flow_violation_rate": 0.572,
+            "mean_coverage": 0.7371120943679652
+          },
+          "ce_crc": {
+            "mean_pair_risk": 0.008606860694926688,
+            "pair_violation_rate": 0.342,
+            "mean_flow_risk": 0.04195112424768622,
+            "flow_violation_rate": 0.726,
+            "mean_coverage": 0.7470588268692876
+          }
+        },
+        "0.02": {
+          "alpha": 0.02,
+          "n_trials": 500,
+          "n_total_pairs": 2018,
+          "n_cal_pairs": 1009,
+          "flow_crc": {
+            "mean_pair_risk": 0.012851810549630706,
+            "pair_violation_rate": 0.224,
+            "mean_flow_risk": 0.06645332772640908,
+            "flow_violation_rate": 0.572,
+            "mean_coverage": 0.7673109707819653
+          },
+          "ce_crc": {
+            "mean_pair_risk": 0.018047410615670473,
+            "pair_violation_rate": 0.364,
+            "mean_flow_risk": 0.06278759196496893,
+            "flow_violation_rate": 0.78,
+            "mean_coverage": 0.7820943410430048
+          }
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "n_trials": 500,
+          "n_total_pairs": 2018,
+          "n_cal_pairs": 1009,
+          "flow_crc": {
+            "mean_pair_risk": 0.023345539082578002,
+            "pair_violation_rate": 0.196,
+            "mean_flow_risk": 0.0944402038098419,
+            "flow_violation_rate": 0.572,
+            "mean_coverage": 0.8107393143511327
+          },
+          "ce_crc": {
+            "mean_pair_risk": 0.04694212856550122,
+            "pair_violation_rate": 0.38,
+            "mean_flow_risk": 0.1280797980437864,
+            "flow_violation_rate": 0.822,
+            "mean_coverage": 0.8828621987495906
+          }
+        }
+      },
+      "rf/binary": {
+        "0.005": {
+          "alpha": 0.005,
+          "n_trials": 500,
+          "n_total_pairs": 2018,
+          "n_cal_pairs": 1009,
+          "flow_crc": {
+            "mean_pair_risk": 0.010317241647845442,
+            "pair_violation_rate": 0.426,
+            "mean_flow_risk": 0.03489532610499812,
+            "flow_violation_rate": 0.476,
+            "mean_coverage": 0.7601211128508819
+          },
+          "ce_crc": {
+            "mean_pair_risk": 0.002397184184199925,
+            "pair_violation_rate": 0.21,
+            "mean_flow_risk": 0.00273122126546588,
+            "flow_violation_rate": 0.208,
+            "mean_coverage": 0.7375990989287177
+          }
+        },
+        "0.01": {
+          "alpha": 0.01,
+          "n_trials": 500,
+          "n_total_pairs": 2018,
+          "n_cal_pairs": 1009,
+          "flow_crc": {
+            "mean_pair_risk": 0.0179220718146192,
+            "pair_violation_rate": 0.428,
+            "mean_flow_risk": 0.062245840024863525,
+            "flow_violation_rate": 0.476,
+            "mean_coverage": 0.8120189496799506
+          },
+          "ce_crc": {
+            "mean_pair_risk": 0.00767533892361504,
+            "pair_violation_rate": 0.304,
+            "mean_flow_risk": 0.006929175306221534,
+            "flow_violation_rate": 0.224,
+            "mean_coverage": 0.7484130255533038
+          }
+        },
+        "0.02": {
+          "alpha": 0.02,
+          "n_trials": 500,
+          "n_total_pairs": 2018,
+          "n_cal_pairs": 1009,
+          "flow_crc": {
+            "mean_pair_risk": 0.024807723015760962,
+            "pair_violation_rate": 0.316,
+            "mean_flow_risk": 0.0782977623764618,
+            "flow_violation_rate": 0.482,
+            "mean_coverage": 0.8350631686596329
+          },
+          "ce_crc": {
+            "mean_pair_risk": 0.01799370713984251,
+            "pair_violation_rate": 0.328,
+            "mean_flow_risk": 0.02860621084904034,
+            "flow_violation_rate": 0.576,
+            "mean_coverage": 0.7769164698316285
+          }
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "n_trials": 500,
+          "n_total_pairs": 2018,
+          "n_cal_pairs": 1009,
+          "flow_crc": {
+            "mean_pair_risk": 0.03449835359080637,
+            "pair_violation_rate": 0.27,
+            "mean_flow_risk": 0.09754912347906156,
+            "flow_violation_rate": 0.488,
+            "mean_coverage": 0.8609965470943518
+          },
+          "ce_crc": {
+            "mean_pair_risk": 0.04725873398348367,
+            "pair_violation_rate": 0.352,
+            "mean_flow_risk": 0.12641145372750043,
+            "flow_violation_rate": 0.784,
+            "mean_coverage": 0.927085532452974
+          }
+        }
+      },
+      "lgbm/binary": {
+        "0.005": {
+          "alpha": 0.005,
+          "n_trials": 500,
+          "n_total_pairs": 2018,
+          "n_cal_pairs": 1009,
+          "flow_crc": {
+            "mean_pair_risk": 0.0039200483253269336,
+            "pair_violation_rate": 0.17,
+            "mean_flow_risk": 0.019602183258475604,
+            "flow_violation_rate": 0.478,
+            "mean_coverage": 0.7046433595543534
+          },
+          "ce_crc": {
+            "mean_pair_risk": 0.003823406200457409,
+            "pair_violation_rate": 0.274,
+            "mean_flow_risk": 0.01869115312367798,
+            "flow_violation_rate": 0.774,
+            "mean_coverage": 0.7228655880151419
+          }
+        },
+        "0.01": {
+          "alpha": 0.01,
+          "n_trials": 500,
+          "n_total_pairs": 2018,
+          "n_cal_pairs": 1009,
+          "flow_crc": {
+            "mean_pair_risk": 0.0065841649482964865,
+            "pair_violation_rate": 0.142,
+            "mean_flow_risk": 0.033486978331823306,
+            "flow_violation_rate": 0.47,
+            "mean_coverage": 0.7413724832834401
+          },
+          "ce_crc": {
+            "mean_pair_risk": 0.008121424211928572,
+            "pair_violation_rate": 0.216,
+            "mean_flow_risk": 0.035637962263007125,
+            "flow_violation_rate": 0.808,
+            "mean_coverage": 0.7709313906026977
+          }
+        },
+        "0.02": {
+          "alpha": 0.02,
+          "n_trials": 500,
+          "n_total_pairs": 2018,
+          "n_cal_pairs": 1009,
+          "flow_crc": {
+            "mean_pair_risk": 0.013032265934882527,
+            "pair_violation_rate": 0.188,
+            "mean_flow_risk": 0.060985015471117614,
+            "flow_violation_rate": 0.558,
+            "mean_coverage": 0.7925422903924937
+          },
+          "ce_crc": {
+            "mean_pair_risk": 0.01830111927772637,
+            "pair_violation_rate": 0.36,
+            "mean_flow_risk": 0.06040909714270889,
+            "flow_violation_rate": 0.852,
+            "mean_coverage": 0.8363706708718259
+          }
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "n_trials": 500,
+          "n_total_pairs": 2018,
+          "n_cal_pairs": 1009,
+          "flow_crc": {
+            "mean_pair_risk": 0.025298792587543292,
+            "pair_violation_rate": 0.222,
+            "mean_flow_risk": 0.09139490366520431,
+            "flow_violation_rate": 0.572,
+            "mean_coverage": 0.8631674497452647
+          },
+          "ce_crc": {
+            "mean_pair_risk": 0.04721443242828593,
+            "pair_violation_rate": 0.354,
+            "mean_flow_risk": 0.12002163635177458,
+            "flow_violation_rate": 0.822,
+            "mean_coverage": 0.9219776797323698
+          }
+        }
+      }
+    },
+    "shift_crc": {
+      "rf/binary": {
+        "val_shift": {
+          "flow_crc": {
+            "tau": 0.9488886594772339,
+            "n_pairs": 144,
+            "flow_coverage": 0.8562315778552261,
+            "cond_flow_risk": 0.00642555858736854,
+            "uncond_flow_risk": 0.005501766167863762,
+            "pair_uncond_risk_mean": 0.052780159504476815,
+            "pair_uncond_risk_p95": 0.5,
+            "pair_uncond_risk_max": 1.0
+          },
+          "ce_crc": {
+            "tau": 0.9977347254753113,
+            "n_pairs": 144,
+            "flow_coverage": 0.834458430209252,
+            "cond_flow_risk": 0.0016887137630171687,
+            "uncond_flow_risk": 0.0014091614357600653,
+            "pair_uncond_risk_mean": 0.00734240490949685,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 1.0
+          },
+          "sw_ce_crc": {
+            "tau": 0.9977347254753113,
+            "n_pairs": 144,
+            "flow_coverage": 0.834458430209252,
+            "cond_flow_risk": 0.0016887137630171687,
+            "uncond_flow_risk": 0.0014091614357600653,
+            "pair_uncond_risk_mean": 0.00734240490949685,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 1.0
+          }
+        },
+        "unsw_shift": {
+          "flow_crc": {
+            "tau": 0.9488886594772339,
+            "n_pairs": 293,
+            "flow_coverage": 0.17045779251341373,
+            "cond_flow_risk": 0.08116512574826784,
+            "uncond_flow_risk": 0.013835228164123374,
+            "pair_uncond_risk_mean": 0.032851023584532346,
+            "pair_uncond_risk_p95": 0.142205051084356,
+            "pair_uncond_risk_max": 0.573174197215118
+          },
+          "ce_crc": {
+            "tau": 0.9977347254753113,
+            "n_pairs": 293,
+            "flow_coverage": 0.0072581606718892175,
+            "cond_flow_risk": 0.3214594501123984,
+            "uncond_flow_risk": 0.002333204338412944,
+            "pair_uncond_risk_mean": 0.005200669009099559,
+            "pair_uncond_risk_p95": 0.016263325118033058,
+            "pair_uncond_risk_max": 0.19869281045751633
+          },
+          "sw_ce_crc": {
+            "tau": 0.9977347254753113,
+            "n_pairs": 293,
+            "flow_coverage": 0.0072581606718892175,
+            "cond_flow_risk": 0.3214594501123984,
+            "uncond_flow_risk": 0.002333204338412944,
+            "pair_uncond_risk_mean": 0.005200669009099559,
+            "pair_uncond_risk_p95": 0.016263325118033058,
+            "pair_uncond_risk_max": 0.19869281045751633
+          }
+        }
+      },
+      "lgbm/binary": {
+        "val_shift": {
+          "flow_crc": {
+            "tau": 0.9828630089759827,
+            "n_pairs": 144,
+            "flow_coverage": 0.8944656929556076,
+            "cond_flow_risk": 0.0257993898664687,
+            "uncond_flow_risk": 0.023076669134742808,
+            "pair_uncond_risk_mean": 0.1140947699661117,
+            "pair_uncond_risk_p95": 1.0,
+            "pair_uncond_risk_max": 1.0
+          },
+          "ce_crc": {
+            "tau": 0.9962375164031982,
+            "n_pairs": 144,
+            "flow_coverage": 0.8326578350413364,
+            "cond_flow_risk": 0.008852635060739385,
+            "uncond_flow_risk": 0.007371215944086285,
+            "pair_uncond_risk_mean": 0.02276698335299017,
+            "pair_uncond_risk_p95": 0.0535658433413395,
+            "pair_uncond_risk_max": 1.0
+          },
+          "sw_ce_crc": {
+            "tau": 0.9962375164031982,
+            "n_pairs": 144,
+            "flow_coverage": 0.8326578350413364,
+            "cond_flow_risk": 0.008852635060739385,
+            "uncond_flow_risk": 0.007371215944086285,
+            "pair_uncond_risk_mean": 0.02276698335299017,
+            "pair_uncond_risk_p95": 0.0535658433413395,
+            "pair_uncond_risk_max": 1.0
+          }
+        },
+        "unsw_shift": {
+          "flow_crc": {
+            "tau": 0.9828630089759827,
+            "n_pairs": 293,
+            "flow_coverage": 0.6942569369633201,
+            "cond_flow_risk": 0.03688477913062342,
+            "uncond_flow_risk": 0.025607513779795213,
+            "pair_uncond_risk_mean": 0.06989449385302127,
+            "pair_uncond_risk_p95": 0.518871839726377,
+            "pair_uncond_risk_max": 0.772119341563786
+          },
+          "ce_crc": {
+            "tau": 0.9962375164031982,
+            "n_pairs": 293,
+            "flow_coverage": 0.2483601259269331,
+            "cond_flow_risk": 0.05658731000978693,
+            "uncond_flow_risk": 0.014054031439897082,
+            "pair_uncond_risk_mean": 0.033830511258653495,
+            "pair_uncond_risk_p95": 0.162377250605733,
+            "pair_uncond_risk_max": 0.6172248803827751
+          },
+          "sw_ce_crc": {
+            "tau": 0.9962375164031982,
+            "n_pairs": 293,
+            "flow_coverage": 0.2483601259269331,
+            "cond_flow_risk": 0.05658731000978693,
+            "uncond_flow_risk": 0.014054031439897082,
+            "pair_uncond_risk_mean": 0.033830511258653495,
+            "pair_uncond_risk_p95": 0.162377250605733,
+            "pair_uncond_risk_max": 0.6172248803827751
+          }
+        }
+      }
+    }
+  },
+  "elapsed_sec": 3995.9362738132477,
+  "unsw_qp_zop": {
+    "holdout_feasibility_audit": {
+      "Analysis": {
+        "holdout_rows": 2299,
+        "holdout_pairs": 25,
+        "excluded_known_rows": 67009,
+        "excluded_pct_known": 0.0280610022881302,
+        "remaining_other_attack_rows": 37830
+      },
+      "Backdoor": {
+        "holdout_rows": 2169,
+        "holdout_pairs": 40,
+        "excluded_known_rows": 111336,
+        "excluded_pct_known": 0.04662104613446807,
+        "remaining_other_attack_rows": 0
+      },
+      "DoS": {
+        "holdout_rows": 5794,
+        "holdout_pairs": 40,
+        "excluded_known_rows": 107711,
+        "excluded_pct_known": 0.045171674674698604,
+        "remaining_other_attack_rows": 0
+      },
+      "Exploits": {
+        "holdout_rows": 31551,
+        "holdout_pairs": 40,
+        "excluded_known_rows": 81954,
+        "excluded_pct_known": 0.03474505707323112,
+        "remaining_other_attack_rows": 0
+      },
+      "Fuzzers": {
+        "holdout_rows": 22310,
+        "holdout_pairs": 40,
+        "excluded_known_rows": 91195,
+        "excluded_pct_known": 0.038511971249575054,
+        "remaining_other_attack_rows": 0
+      },
+      "Generic": {
+        "holdout_rows": 16560,
+        "holdout_pairs": 40,
+        "excluded_known_rows": 96945,
+        "excluded_pct_known": 0.040841044523036676,
+        "remaining_other_attack_rows": 0
+      },
+      "Reconnaissance": {
+        "holdout_rows": 12779,
+        "holdout_pairs": 40,
+        "excluded_known_rows": 100726,
+        "excluded_pct_known": 0.042366422488197664,
+        "remaining_other_attack_rows": 0
+      },
+      "Shellcode": {
+        "holdout_rows": 1427,
+        "holdout_pairs": 40,
+        "excluded_known_rows": 112078,
+        "excluded_pct_known": 0.04691717514048613,
+        "remaining_other_attack_rows": 0
+      },
+      "Worms": {
+        "holdout_rows": 164,
+        "holdout_pairs": 40,
+        "excluded_known_rows": 113341,
+        "excluded_pct_known": 0.047420810163209995,
+        "remaining_other_attack_rows": 0
+      }
+    },
+    "split_stats": {
+      "method": "QP-ZOP (Quota-Preserving Zero-Overlap Bipartite Host-Pair Split)",
+      "total_rows": 2390275,
+      "known_isolated_rows": 2390275,
+      "excluded_overlap_rows": 0,
+      "unknown_holdout_rows": 0,
+      "isolated_known_pairs": 293,
+      "holdout_pairs": 0,
+      "zero_overlap_verified": true,
+      "partition_rows": {
+        "train": 1416619,
+        "calibration": 365347,
+        "validation": 244677,
+        "test": 363632,
+        "unknown_holdout": 0,
+        "excluded_overlap": 0
+      },
+      "partition_pairs": {
+        "train": 237,
+        "calibration": 21,
+        "validation": 14,
+        "test": 21,
+        "unknown_holdout": 0
+      },
+      "feasibility": {
+        "Analysis": {
+          "rows": 2299,
+          "isolated_pairs": 25,
+          "feasible_all_splits": true
+        },
+        "Backdoor": {
+          "rows": 2169,
+          "isolated_pairs": 40,
+          "feasible_all_splits": true
+        },
+        "Benign": {
+          "rows": 2295222,
+          "isolated_pairs": 293,
+          "feasible_all_splits": true
+        },
+        "DoS": {
+          "rows": 5794,
+          "isolated_pairs": 40,
+          "feasible_all_splits": true
+        },
+        "Exploits": {
+          "rows": 31551,
+          "isolated_pairs": 40,
+          "feasible_all_splits": true
+        },
+        "Fuzzers": {
+          "rows": 22310,
+          "isolated_pairs": 40,
+          "feasible_all_splits": true
+        },
+        "Generic": {
+          "rows": 16560,
+          "isolated_pairs": 40,
+          "feasible_all_splits": true
+        },
+        "Reconnaissance": {
+          "rows": 12779,
+          "isolated_pairs": 40,
+          "feasible_all_splits": true
+        },
+        "Shellcode": {
+          "rows": 1427,
+          "isolated_pairs": 40,
+          "feasible_all_splits": true
+        },
+        "Worms": {
+          "rows": 164,
+          "isolated_pairs": 40,
+          "feasible_all_splits": true
+        }
+      },
+      "per_class_support": {
+        "Analysis": {
+          "train": 858,
+          "calibration": 615,
+          "validation": 381,
+          "test": 445,
+          "pair_counts": {
+            "train": 12,
+            "calibration": 5,
+            "validation": 3,
+            "test": 5
+          }
+        },
+        "Backdoor": {
+          "train": 872,
+          "calibration": 618,
+          "validation": 312,
+          "test": 367,
+          "pair_counts": {
+            "train": 24,
+            "calibration": 6,
+            "validation": 4,
+            "test": 6
+          }
+        },
+        "Benign": {
+          "train": 1363000,
+          "calibration": 348865,
+          "validation": 233875,
+          "test": 349482,
+          "pair_counts": {
+            "train": 237,
+            "calibration": 21,
+            "validation": 14,
+            "test": 21
+          }
+        },
+        "DoS": {
+          "train": 3160,
+          "calibration": 1107,
+          "validation": 619,
+          "test": 908,
+          "pair_counts": {
+            "train": 24,
+            "calibration": 6,
+            "validation": 4,
+            "test": 6
+          }
+        },
+        "Exploits": {
+          "train": 18649,
+          "calibration": 4953,
+          "validation": 3394,
+          "test": 4555,
+          "pair_counts": {
+            "train": 24,
+            "calibration": 6,
+            "validation": 4,
+            "test": 6
+          }
+        },
+        "Fuzzers": {
+          "train": 13096,
+          "calibration": 3787,
+          "validation": 2512,
+          "test": 2915,
+          "pair_counts": {
+            "train": 24,
+            "calibration": 6,
+            "validation": 4,
+            "test": 6
+          }
+        },
+        "Generic": {
+          "train": 8557,
+          "calibration": 3010,
+          "validation": 2262,
+          "test": 2731,
+          "pair_counts": {
+            "train": 24,
+            "calibration": 6,
+            "validation": 4,
+            "test": 6
+          }
+        },
+        "Reconnaissance": {
+          "train": 7498,
+          "calibration": 2160,
+          "validation": 1158,
+          "test": 1963,
+          "pair_counts": {
+            "train": 24,
+            "calibration": 6,
+            "validation": 4,
+            "test": 6
+          }
+        },
+        "Shellcode": {
+          "train": 835,
+          "calibration": 211,
+          "validation": 145,
+          "test": 236,
+          "pair_counts": {
+            "train": 24,
+            "calibration": 6,
+            "validation": 4,
+            "test": 6
+          }
+        },
+        "Worms": {
+          "train": 94,
+          "calibration": 21,
+          "validation": 19,
+          "test": 30,
+          "pair_counts": {
+            "train": 24,
+            "calibration": 6,
+            "validation": 4,
+            "test": 6
+          }
+        }
+      },
+      "seed": 42
+    },
+    "runs": {
+      "rf/multiclass": [
+        {
+          "seed": 42,
+          "mcc": 0.830544311935148,
+          "macro_f1": 0.6598009750111575,
+          "weighted_f1": 0.9875992789310121,
+          "flow_crc_test": {
+            "tau": 0.3826815187931061,
+            "n_pairs": 21,
+            "flow_coverage": 0.996125203502442,
+            "cond_flow_risk": 0.010603964960811434,
+            "uncond_flow_risk": 0.010562876754521054,
+            "pair_uncond_risk_mean": 0.06475343451348987,
+            "pair_uncond_risk_p95": 0.2918238993710692,
+            "pair_uncond_risk_max": 0.3213939980638916
+          },
+          "ce_crc_test": {
+            "tau": 1.01,
+            "n_pairs": 21,
+            "flow_coverage": 0.0,
+            "cond_flow_risk": null,
+            "uncond_flow_risk": 0.0,
+            "pair_uncond_risk_mean": 0.0,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 0.0
+          },
+          "per_class_s42": {
+            "Analysis": {
+              "precision": 0.14237668161434977,
+              "recall": 0.5707865168539326,
+              "f1": 0.22790489008524,
+              "support": 445
+            },
+            "Backdoor": {
+              "precision": 0.25757575757575757,
+              "recall": 0.13896457765667575,
+              "f1": 0.18053097345132743,
+              "support": 367
+            },
+            "Benign": {
+              "precision": 0.9994826396872845,
+              "recall": 0.9950154800533361,
+              "f1": 0.9972440572295462,
+              "support": 349482
+            },
+            "DoS": {
+              "precision": 0.4039938556067588,
+              "recall": 0.289647577092511,
+              "f1": 0.3373957665169981,
+              "support": 908
+            },
+            "Exploits": {
+              "precision": 0.6997622965807277,
+              "recall": 0.8401756311745335,
+              "f1": 0.7635674381484437,
+              "support": 4555
+            },
+            "Fuzzers": {
+              "precision": 0.7851899138206192,
+              "recall": 0.8439108061749572,
+              "f1": 0.8134920634920635,
+              "support": 2915
+            },
+            "Generic": {
+              "precision": 0.9672406551868963,
+              "recall": 0.8432808495056756,
+              "f1": 0.901017214397496,
+              "support": 2731
+            },
+            "Reconnaissance": {
+              "precision": 0.8749292586304471,
+              "recall": 0.7875700458481916,
+              "f1": 0.8289544235924933,
+              "support": 1963
+            },
+            "Shellcode": {
+              "precision": 0.6363636363636364,
+              "recall": 0.8008474576271186,
+              "f1": 0.7091932457786116,
+              "support": 236
+            },
+            "Worms": {
+              "precision": 0.8125,
+              "recall": 0.8666666666666667,
+              "f1": 0.8387096774193549,
+              "support": 30
+            }
+          }
+        },
+        {
+          "seed": 13,
+          "mcc": 0.8297591152916636,
+          "macro_f1": 0.6598462751564195,
+          "weighted_f1": 0.9875504830380815,
+          "flow_crc_test": {
+            "tau": 0.38955992460250854,
+            "n_pairs": 21,
+            "flow_coverage": 0.9958914506974084,
+            "cond_flow_risk": 0.010565033219380458,
+            "uncond_flow_risk": 0.010521626259515113,
+            "pair_uncond_risk_mean": 0.06464694964549583,
+            "pair_uncond_risk_p95": 0.28679245283018867,
+            "pair_uncond_risk_max": 0.3291384317521781
+          },
+          "ce_crc_test": {
+            "tau": 1.01,
+            "n_pairs": 21,
+            "flow_coverage": 0.0,
+            "cond_flow_risk": null,
+            "uncond_flow_risk": 0.0,
+            "pair_uncond_risk_mean": 0.0,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 0.0
+          }
+        },
+        {
+          "seed": 2024,
+          "mcc": 0.8284429921971668,
+          "macro_f1": 0.662033616224406,
+          "weighted_f1": 0.9874315069840252,
+          "flow_crc_test": {
+            "tau": 0.38421565294265747,
+            "n_pairs": 21,
+            "flow_coverage": 0.9960372024464293,
+            "cond_flow_risk": 0.010682209110662606,
+            "uncond_flow_risk": 0.010639877678532143,
+            "pair_uncond_risk_mean": 0.06547492701956006,
+            "pair_uncond_risk_p95": 0.2914046121593291,
+            "pair_uncond_risk_max": 0.32962245885769603
+          },
+          "ce_crc_test": {
+            "tau": 1.01,
+            "n_pairs": 21,
+            "flow_coverage": 0.0,
+            "cond_flow_risk": null,
+            "uncond_flow_risk": 0.0,
+            "pair_uncond_risk_mean": 0.0,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 0.0
+          }
+        }
+      ],
+      "lgbm_sqrt/multiclass": [
+        {
+          "seed": 42,
+          "mcc": 0.8350284122015148,
+          "macro_f1": 0.6638205533900278,
+          "weighted_f1": 0.9881872900676387,
+          "flow_crc_test": {
+            "tau": 0.30237504839897156,
+            "n_pairs": 21,
+            "flow_coverage": 0.9971014652175826,
+            "cond_flow_risk": 0.010839047046428631,
+            "uncond_flow_risk": 0.0108076296915563,
+            "pair_uncond_risk_mean": 0.06733990959680092,
+            "pair_uncond_risk_p95": 0.32033542976939205,
+            "pair_uncond_risk_max": 0.34704743465634075
+          },
+          "ce_crc_test": {
+            "tau": 1.01,
+            "n_pairs": 21,
+            "flow_coverage": 0.0,
+            "cond_flow_risk": null,
+            "uncond_flow_risk": 0.0,
+            "pair_uncond_risk_mean": 0.0,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 0.0
+          },
+          "per_class_s42": {
+            "Analysis": {
+              "precision": 0.14214601769911506,
+              "recall": 0.5775280898876405,
+              "f1": 0.22814025743453173,
+              "support": 445
+            },
+            "Backdoor": {
+              "precision": 0.2564102564102564,
+              "recall": 0.16348773841961853,
+              "f1": 0.19966722129783693,
+              "support": 367
+            },
+            "Benign": {
+              "precision": 0.9995258062013054,
+              "recall": 0.9951699944489273,
+              "f1": 0.9973431444380242,
+              "support": 349482
+            },
+            "DoS": {
+              "precision": 0.3651987110633727,
+              "recall": 0.3744493392070485,
+              "f1": 0.36976617727025557,
+              "support": 908
+            },
+            "Exploits": {
+              "precision": 0.7176626323751891,
+              "recall": 0.8331503841931943,
+              "f1": 0.7711063700091435,
+              "support": 4555
+            },
+            "Fuzzers": {
+              "precision": 0.8359375,
+              "recall": 0.844253859348199,
+              "f1": 0.8400750981396142,
+              "support": 2915
+            },
+            "Generic": {
+              "precision": 0.977962577962578,
+              "recall": 0.8612229952398389,
+              "f1": 0.9158878504672897,
+              "support": 2731
+            },
+            "Reconnaissance": {
+              "precision": 0.8819767441860465,
+              "recall": 0.7727967396841569,
+              "f1": 0.8237849579147434,
+              "support": 1963
+            },
+            "Shellcode": {
+              "precision": 0.6442953020134228,
+              "recall": 0.8135593220338984,
+              "f1": 0.7191011235955056,
+              "support": 236
+            },
+            "Worms": {
+              "precision": 0.6444444444444445,
+              "recall": 0.9666666666666667,
+              "f1": 0.7733333333333333,
+              "support": 30
+            }
+          }
+        },
+        {
+          "seed": 13,
+          "mcc": 0.8355535591670689,
+          "macro_f1": 0.668114854481495,
+          "weighted_f1": 0.9882505890152569,
+          "flow_crc_test": {
+            "tau": 0.3023701310157776,
+            "n_pairs": 21,
+            "flow_coverage": 0.9968704624455493,
+            "cond_flow_risk": 0.010626382781508108,
+            "uncond_flow_risk": 0.01059312711752541,
+            "pair_uncond_risk_mean": 0.06646509978111066,
+            "pair_uncond_risk_p95": 0.3232704402515723,
+            "pair_uncond_risk_max": 0.3431752178121975
+          },
+          "ce_crc_test": {
+            "tau": 1.01,
+            "n_pairs": 21,
+            "flow_coverage": 0.0,
+            "cond_flow_risk": null,
+            "uncond_flow_risk": 0.0,
+            "pair_uncond_risk_mean": 0.0,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 0.0
+          }
+        },
+        {
+          "seed": 2024,
+          "mcc": 0.835524873029306,
+          "macro_f1": 0.6650762782983464,
+          "weighted_f1": 0.9882357385153062,
+          "flow_crc_test": {
+            "tau": 0.30235958099365234,
+            "n_pairs": 21,
+            "flow_coverage": 0.996798961587539,
+            "cond_flow_risk": 0.010555414546939316,
+            "uncond_flow_risk": 0.010521626259515113,
+            "pair_uncond_risk_mean": 0.06614258103183088,
+            "pair_uncond_risk_p95": 0.3249475890985325,
+            "pair_uncond_risk_max": 0.3441432720232333
+          },
+          "ce_crc_test": {
+            "tau": 1.01,
+            "n_pairs": 21,
+            "flow_coverage": 0.0,
+            "cond_flow_risk": null,
+            "uncond_flow_risk": 0.0,
+            "pair_uncond_risk_mean": 0.0,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 0.0
+          }
+        }
+      ],
+      "rf/binary": [
+        {
+          "seed": 42,
+          "mcc": 0.9314846109230612,
+          "macro_f1": 0.9646226753129745,
+          "weighted_f1": 0.9945276669461769,
+          "flow_crc_test": {
+            "tau": 0.5061466693878174,
+            "n_pairs": 21,
+            "flow_coverage": 0.9999917499009988,
+            "cond_flow_risk": 0.0056458643287526575,
+            "uncond_flow_risk": 0.005645817749812998,
+            "pair_uncond_risk_mean": 0.03919466788730432,
+            "pair_uncond_risk_p95": 0.23522012578616353,
+            "pair_uncond_risk_max": 0.25024201355275894
+          },
+          "ce_crc_test": {
+            "tau": 1.01,
+            "n_pairs": 21,
+            "flow_coverage": 0.0,
+            "cond_flow_risk": null,
+            "uncond_flow_risk": 0.0,
+            "pair_uncond_risk_mean": 0.0,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 0.0
+          }
+        },
+        {
+          "seed": 13,
+          "mcc": 0.9315447930198988,
+          "macro_f1": 0.9646714657574718,
+          "weighted_f1": 0.9945368267672045,
+          "flow_crc_test": {
+            "tau": 0.50050288438797,
+            "n_pairs": 21,
+            "flow_coverage": 1.0,
+            "cond_flow_risk": 0.005640317683812205,
+            "uncond_flow_risk": 0.005640317683812205,
+            "pair_uncond_risk_mean": 0.03920173854047726,
+            "pair_uncond_risk_p95": 0.23563941299790356,
+            "pair_uncond_risk_max": 0.25024201355275894
+          },
+          "ce_crc_test": {
+            "tau": 1.01,
+            "n_pairs": 21,
+            "flow_coverage": 0.0,
+            "cond_flow_risk": null,
+            "uncond_flow_risk": 0.0,
+            "pair_uncond_risk_mean": 0.0,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 0.0
+          }
+        },
+        {
+          "seed": 2024,
+          "mcc": 0.9315103280538678,
+          "macro_f1": 0.9646459475858083,
+          "weighted_f1": 0.9945321633941556,
+          "flow_crc_test": {
+            "tau": 0.5011043548583984,
+            "n_pairs": 21,
+            "flow_coverage": 0.9999972499669996,
+            "cond_flow_risk": 0.0056458332760408216,
+            "uncond_flow_risk": 0.005645817749812998,
+            "pair_uncond_risk_mean": 0.03911746952412302,
+            "pair_uncond_risk_p95": 0.23522012578616353,
+            "pair_uncond_risk_max": 0.25024201355275894
+          },
+          "ce_crc_test": {
+            "tau": 1.01,
+            "n_pairs": 21,
+            "flow_coverage": 0.0,
+            "cond_flow_risk": null,
+            "uncond_flow_risk": 0.0,
+            "pair_uncond_risk_mean": 0.0,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 0.0
+          }
+        }
+      ],
+      "lgbm/binary": [
+        {
+          "seed": 42,
+          "mcc": 0.9334561605809087,
+          "macro_f1": 0.9658044365673975,
+          "weighted_f1": 0.9947275512960276,
+          "flow_crc_test": {
+            "tau": 0.5024038553237915,
+            "n_pairs": 21,
+            "flow_coverage": 0.9999972499669996,
+            "cond_flow_risk": 0.005428580071556055,
+            "uncond_flow_risk": 0.005428565142781713,
+            "pair_uncond_risk_mean": 0.03798261837525937,
+            "pair_uncond_risk_p95": 0.2339622641509434,
+            "pair_uncond_risk_max": 0.25024201355275894
+          },
+          "ce_crc_test": {
+            "tau": 1.01,
+            "n_pairs": 21,
+            "flow_coverage": 0.0,
+            "cond_flow_risk": null,
+            "uncond_flow_risk": 0.0,
+            "pair_uncond_risk_mean": 0.0,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 0.0
+          }
+        },
+        {
+          "seed": 13,
+          "mcc": 0.9330553890016089,
+          "macro_f1": 0.9656330887709732,
+          "weighted_f1": 0.9947037466511959,
+          "flow_crc_test": {
+            "tau": 0.5002741813659668,
+            "n_pairs": 21,
+            "flow_coverage": 1.0,
+            "cond_flow_risk": 0.005450565406784881,
+            "uncond_flow_risk": 0.005450565406784881,
+            "pair_uncond_risk_mean": 0.03815183439249407,
+            "pair_uncond_risk_p95": 0.23731656184486374,
+            "pair_uncond_risk_max": 0.24975798644724104
+          },
+          "ce_crc_test": {
+            "tau": 1.01,
+            "n_pairs": 21,
+            "flow_coverage": 0.0,
+            "cond_flow_risk": null,
+            "uncond_flow_risk": 0.0,
+            "pair_uncond_risk_mean": 0.0,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 0.0
+          }
+        },
+        {
+          "seed": 2024,
+          "mcc": 0.9339360446792319,
+          "macro_f1": 0.9660371899243264,
+          "weighted_f1": 0.9947628355015737,
+          "flow_crc_test": {
+            "tau": 0.5009980797767639,
+            "n_pairs": 21,
+            "flow_coverage": 1.0,
+            "cond_flow_risk": 0.005392814713776566,
+            "uncond_flow_risk": 0.005392814713776566,
+            "pair_uncond_risk_mean": 0.03769925322965064,
+            "pair_uncond_risk_p95": 0.23438155136268343,
+            "pair_uncond_risk_max": 0.24588576960309777
+          },
+          "ce_crc_test": {
+            "tau": 1.01,
+            "n_pairs": 21,
+            "flow_coverage": 0.0,
+            "cond_flow_risk": null,
+            "uncond_flow_risk": 0.0,
+            "pair_uncond_risk_mean": 0.0,
+            "pair_uncond_risk_p95": 0.0,
+            "pair_uncond_risk_max": 0.0
+          }
+        }
+      ]
+    },
+    "exchangeability_500trials": {
+      "rf/multiclass": {
+        "0.005": {
+          "alpha": 0.005,
+          "n_trials": 500,
+          "n_total_pairs": 42,
+          "n_cal_pairs": 21,
+          "flow_crc": {
+            "mean_pair_risk": 0.029731712473398255,
+            "pair_violation_rate": 0.95,
+            "mean_flow_risk": 0.005214535404870187,
+            "flow_violation_rate": 0.174,
+            "mean_coverage": 0.9852040782442878
+          },
+          "ce_crc": {
+            "mean_pair_risk": 0.0,
+            "pair_violation_rate": 0.0,
+            "mean_flow_risk": 0.0,
+            "flow_violation_rate": 0.0,
+            "mean_coverage": 0.0
+          }
+        },
+        "0.01": {
+          "alpha": 0.01,
+          "n_trials": 500,
+          "n_total_pairs": 42,
+          "n_cal_pairs": 21,
+          "flow_crc": {
+            "mean_pair_risk": 0.05737519023461275,
+            "pair_violation_rate": 0.964,
+            "mean_flow_risk": 0.010553686259102435,
+            "flow_violation_rate": 0.28,
+            "mean_coverage": 0.9941012226513807
+          },
+          "ce_crc": {
+            "mean_pair_risk": 0.0,
+            "pair_violation_rate": 0.0,
+            "mean_flow_risk": 0.0,
+            "flow_violation_rate": 0.0,
+            "mean_coverage": 0.0
+          }
+        },
+        "0.02": {
+          "alpha": 0.02,
+          "n_trials": 500,
+          "n_total_pairs": 42,
+          "n_cal_pairs": 21,
+          "flow_crc": {
+            "mean_pair_risk": 0.07779512002906516,
+            "pair_violation_rate": 0.988,
+            "mean_flow_risk": 0.01474583854661981,
+            "flow_violation_rate": 0.196,
+            "mean_coverage": 0.9995544799402944
+          },
+          "ce_crc": {
+            "mean_pair_risk": 0.0,
+            "pair_violation_rate": 0.0,
+            "mean_flow_risk": 0.0,
+            "flow_violation_rate": 0.0,
+            "mean_coverage": 0.0
+          }
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "n_trials": 500,
+          "n_total_pairs": 42,
+          "n_cal_pairs": 21,
+          "flow_crc": {
+            "mean_pair_risk": 0.07973903586547135,
+            "pair_violation_rate": 0.908,
+            "mean_flow_risk": 0.015084235916907565,
+            "flow_violation_rate": 0.0,
+            "mean_coverage": 1.0
+          },
+          "ce_crc": {
+            "mean_pair_risk": 0.0036270915990239366,
+            "pair_violation_rate": 0.0,
+            "mean_flow_risk": 0.0006156857440630536,
+            "flow_violation_rate": 0.0,
+            "mean_coverage": 0.9721834169215712
+          }
+        }
+      },
+      "lgbm_sqrt/multiclass": {
+        "0.005": {
+          "alpha": 0.005,
+          "n_trials": 500,
+          "n_total_pairs": 42,
+          "n_cal_pairs": 21,
+          "flow_crc": {
+            "mean_pair_risk": 0.0300074446801688,
+            "pair_violation_rate": 0.994,
+            "mean_flow_risk": 0.005194381381354645,
+            "flow_violation_rate": 0.276,
+            "mean_coverage": 0.9865871331670664
+          },
+          "ce_crc": {
+            "mean_pair_risk": 0.0,
+            "pair_violation_rate": 0.0,
+            "mean_flow_risk": 0.0,
+            "flow_violation_rate": 0.0,
+            "mean_coverage": 0.0
+          }
+        },
+        "0.01": {
+          "alpha": 0.01,
+          "n_trials": 500,
+          "n_total_pairs": 42,
+          "n_cal_pairs": 21,
+          "flow_crc": {
+            "mean_pair_risk": 0.057682350277237275,
+            "pair_violation_rate": 0.938,
+            "mean_flow_risk": 0.010352241119283854,
+            "flow_violation_rate": 0.298,
+            "mean_coverage": 0.9947510255909764
+          },
+          "ce_crc": {
+            "mean_pair_risk": 0.0,
+            "pair_violation_rate": 0.0,
+            "mean_flow_risk": 0.0,
+            "flow_violation_rate": 0.0,
+            "mean_coverage": 0.0
+          }
+        },
+        "0.02": {
+          "alpha": 0.02,
+          "n_trials": 500,
+          "n_total_pairs": 42,
+          "n_cal_pairs": 21,
+          "flow_crc": {
+            "mean_pair_risk": 0.07685532821948612,
+            "pair_violation_rate": 0.988,
+            "mean_flow_risk": 0.014512226121279996,
+            "flow_violation_rate": 0.172,
+            "mean_coverage": 0.9997283020371525
+          },
+          "ce_crc": {
+            "mean_pair_risk": 0.0,
+            "pair_violation_rate": 0.0,
+            "mean_flow_risk": 0.0,
+            "flow_violation_rate": 0.0,
+            "mean_coverage": 0.0
+          }
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "n_trials": 500,
+          "n_total_pairs": 42,
+          "n_cal_pairs": 21,
+          "flow_crc": {
+            "mean_pair_risk": 0.07809537907694353,
+            "pair_violation_rate": 0.896,
+            "mean_flow_risk": 0.014744601289429475,
+            "flow_violation_rate": 0.0,
+            "mean_coverage": 1.0
+          },
+          "ce_crc": {
+            "mean_pair_risk": 0.003609522224720916,
+            "pair_violation_rate": 0.0,
+            "mean_flow_risk": 0.0006019342225194586,
+            "flow_violation_rate": 0.0,
+            "mean_coverage": 0.9717636444225406
+          }
+        }
+      },
+      "rf/binary": {
+        "0.005": {
+          "alpha": 0.005,
+          "n_trials": 500,
+          "n_total_pairs": 42,
+          "n_cal_pairs": 21,
+          "flow_crc": {
+            "mean_pair_risk": 0.026115414088934398,
+            "pair_violation_rate": 0.93,
+            "mean_flow_risk": 0.0040850030748519825,
+            "flow_violation_rate": 0.412,
+            "mean_coverage": 0.9978068005076739
+          },
+          "ce_crc": {
+            "mean_pair_risk": 0.0,
+            "pair_violation_rate": 0.0,
+            "mean_flow_risk": 0.0,
+            "flow_violation_rate": 0.0,
+            "mean_coverage": 0.0
+          }
+        },
+        "0.01": {
+          "alpha": 0.01,
+          "n_trials": 500,
+          "n_total_pairs": 42,
+          "n_cal_pairs": 21,
+          "flow_crc": {
+            "mean_pair_risk": 0.03028232894896928,
+            "pair_violation_rate": 0.982,
+            "mean_flow_risk": 0.004726152976201451,
+            "flow_violation_rate": 0.0,
+            "mean_coverage": 0.9999867372206134
+          },
+          "ce_crc": {
+            "mean_pair_risk": 0.0,
+            "pair_violation_rate": 0.0,
+            "mean_flow_risk": 0.0,
+            "flow_violation_rate": 0.0,
+            "mean_coverage": 0.0
+          }
+        },
+        "0.02": {
+          "alpha": 0.02,
+          "n_trials": 500,
+          "n_total_pairs": 42,
+          "n_cal_pairs": 21,
+          "flow_crc": {
+            "mean_pair_risk": 0.030288862036078498,
+            "pair_violation_rate": 0.846,
+            "mean_flow_risk": 0.0047274633950295415,
+            "flow_violation_rate": 0.0,
+            "mean_coverage": 1.0
+          },
+          "ce_crc": {
+            "mean_pair_risk": 0.0,
+            "pair_violation_rate": 0.0,
+            "mean_flow_risk": 0.0,
+            "flow_violation_rate": 0.0,
+            "mean_coverage": 0.0
+          }
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "n_trials": 500,
+          "n_total_pairs": 42,
+          "n_cal_pairs": 21,
+          "flow_crc": {
+            "mean_pair_risk": 0.030288862036078498,
+            "pair_violation_rate": 0.016,
+            "mean_flow_risk": 0.0047274633950295415,
+            "flow_violation_rate": 0.0,
+            "mean_coverage": 1.0
+          },
+          "ce_crc": {
+            "mean_pair_risk": 0.0052496723970296465,
+            "pair_violation_rate": 0.0,
+            "mean_flow_risk": 0.0007643925436484321,
+            "flow_violation_rate": 0.0,
+            "mean_coverage": 0.9800387176458825
+          }
+        }
+      },
+      "lgbm/binary": {
+        "0.005": {
+          "alpha": 0.005,
+          "n_trials": 500,
+          "n_total_pairs": 42,
+          "n_cal_pairs": 21,
+          "flow_crc": {
+            "mean_pair_risk": 0.025881558503521945,
+            "pair_violation_rate": 0.932,
+            "mean_flow_risk": 0.004003080172902562,
+            "flow_violation_rate": 0.336,
+            "mean_coverage": 0.9984370965716626
+          },
+          "ce_crc": {
+            "mean_pair_risk": 0.0,
+            "pair_violation_rate": 0.0,
+            "mean_flow_risk": 0.0,
+            "flow_violation_rate": 0.0,
+            "mean_coverage": 0.0
+          }
+        },
+        "0.01": {
+          "alpha": 0.01,
+          "n_trials": 500,
+          "n_total_pairs": 42,
+          "n_cal_pairs": 21,
+          "flow_crc": {
+            "mean_pair_risk": 0.028663597878891903,
+            "pair_violation_rate": 0.98,
+            "mean_flow_risk": 0.004430101389498202,
+            "flow_violation_rate": 0.0,
+            "mean_coverage": 1.0
+          },
+          "ce_crc": {
+            "mean_pair_risk": 0.0,
+            "pair_violation_rate": 0.0,
+            "mean_flow_risk": 0.0,
+            "flow_violation_rate": 0.0,
+            "mean_coverage": 0.0
+          }
+        },
+        "0.02": {
+          "alpha": 0.02,
+          "n_trials": 500,
+          "n_total_pairs": 42,
+          "n_cal_pairs": 21,
+          "flow_crc": {
+            "mean_pair_risk": 0.028663597878891903,
+            "pair_violation_rate": 0.796,
+            "mean_flow_risk": 0.004430101389498202,
+            "flow_violation_rate": 0.0,
+            "mean_coverage": 1.0
+          },
+          "ce_crc": {
+            "mean_pair_risk": 0.0,
+            "pair_violation_rate": 0.0,
+            "mean_flow_risk": 0.0,
+            "flow_violation_rate": 0.0,
+            "mean_coverage": 0.0
+          }
+        },
+        "0.05": {
+          "alpha": 0.05,
+          "n_trials": 500,
+          "n_total_pairs": 42,
+          "n_cal_pairs": 21,
+          "flow_crc": {
+            "mean_pair_risk": 0.028663597878891903,
+            "pair_violation_rate": 0.004,
+            "mean_flow_risk": 0.004430101389498202,
+            "flow_violation_rate": 0.0,
+            "mean_coverage": 1.0
+          },
+          "ce_crc": {
+            "mean_pair_risk": 0.003912995204097841,
+            "pair_violation_rate": 0.002,
+            "mean_flow_risk": 0.0005948808722776533,
+            "flow_violation_rate": 0.0,
+            "mean_coverage": 0.9837253859275809
+          }
+        }
+      }
+    }
+  }
+}
